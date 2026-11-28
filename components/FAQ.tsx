@@ -93,9 +93,9 @@ export default function FAQ({
               </h2>
 
               <p className="max-w-md text-base leading-relaxed text-muted">
-                Everything you should expect regarding our residential and
-                premium commercial cleaning frameworks across the{" "}
-                {cityName || "local"} region.
+                {cityName
+                  ? `Answers to the questions people in ${cityName} ask us most.`
+                  : "Answers to the questions our customers ask most."}
               </p>
             </motion.div>
           </div>

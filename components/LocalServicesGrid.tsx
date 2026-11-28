@@ -33,7 +33,7 @@ export default function LocalServicesGrid({
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary/5 px-3 py-1 text-primary backdrop-blur-sm">
             <Sparkles className="h-3.5 w-3.5 stroke-[2.5]" />
             <span className="text-xs font-bold tracking-widest uppercase">
-              Premium Solutions
+              What We Clean
             </span>
           </div>
           <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
@@ -43,8 +43,8 @@ export default function LocalServicesGrid({
             </span>
           </h2>
           <p className="text-base text-muted/90 max-w-xl">
-            Explore our specialized cleaning options executed by local certified
-            professionals right in {cityName}.
+            Couches, sectionals, chairs, mattresses, rugs and carpet. Our
+            technicians clean them right in your home in {cityName}.
           </p>
         </div>
 
