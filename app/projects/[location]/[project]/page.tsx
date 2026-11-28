@@ -1,5 +1,5 @@
 import { fetchStrapi } from "@/lib/strapi";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BreadcrumbItem, Project, StrapiResponse } from "@/types";
 import { generateProjectPageSeo } from "@/data/meta-data/meta-project";
 import { GalleryGrid } from "@/components/GalleryGrid";
@@ -99,9 +99,9 @@ export async function generateMetadata({
 export default async function ProjectPage({
   params,
 }: {
-  params: Promise<{ project: string }>;
+  params: Promise<{ location: string; project: string }>;
 }) {
-  const { project } = await params;
+  const { location, project } = await params;
 
   // Fetch full project data
 
@@ -112,6 +112,13 @@ export default async function ProjectPage({
 
   if (!response?.data || response.data.length === 0) notFound();
   const projectInstance = response.data[0];
+
+  // A job opened under the wrong city folder (old link, or moved to another city in Strapi)
+  // goes to its one real address, so Google never sees two URLs for the same job.
+  const realLocation = projectInstance.location_page?.slug;
+  if (realLocation && realLocation !== location) {
+    permanentRedirect(`/projects/${realLocation}/${project}`);
+  }
   const baseUrl = `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/projects/${response.data[0].location_page?.slug}/${project}`;
 
   // Generate the full SEO object (Metadata + JSON-LD)
