@@ -1,5 +1,6 @@
 import { fetchStrapi } from "@/lib/strapi";
 import { notFound } from "next/navigation";
+import { isLiveLocation } from "@/lib/live-locations";
 import { LocationPage, StrapiResponse, ServicePage } from "@/types";
 import { generateWeaponsGradeSeo } from "@/data/meta-data/meta-bones";
 import { generateBreadcrumbs } from "@/data/meta-data/jsonBreadcrumbs";
@@ -24,12 +25,13 @@ export async function generateStaticParams() {
     "location-pages",
     {
       fields: ["slug"],
+      populate: { projects: { fields: ["slug"] } },
       pagination: { page: 1, pageSize: 100 },
     },
   );
 
   return locations.data
-    .filter((location) => location.slug)
+    .filter((location) => isLiveLocation(location))
     .map((location) => ({
       slug: location.slug,
     }));
@@ -143,6 +145,7 @@ export async function getNeighboringLocations(
     fields: ["city_name", "slug", "h2_subheadning"],
     populate: {
       map_component: { fields: ["latitude", "longitude"] },
+      projects: { fields: ["slug"] },
     },
     pagination: { page: 1, pageSize: 40 },
   };
@@ -152,6 +155,7 @@ export async function getNeighboringLocations(
     const candidateLocations = response?.data || [];
 
     return candidateLocations
+      .filter((loc) => isLiveLocation(loc))
       .map((loc) => {
         const targetLat = loc.map_component?.latitude;
         const targetLng = loc.map_component?.longitude;
@@ -183,8 +187,8 @@ export async function generateMetadata({ params }: PageProps) {
     "location-pages",
     getQuery(slug),
   );
-  // Unknown or unpublished city: answer 404, not a crash (500).
-  if (!rawResponse?.data?.length) notFound();
+  // Unknown, unpublished or no-job city: answer 404, not a crash (500).
+  if (!rawResponse?.data?.length || !isLiveLocation(rawResponse.data[0])) notFound();
   const { metadata } = generateWeaponsGradeSeo(
     rawResponse,
     `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/locations/${slug}`,
@@ -197,7 +201,6 @@ export default async function Location({ params }: PageProps) {
   const pathname = `/locations/${slug}`;
   const fullUrl = `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}${pathname}`;
 
-  let rawResponse: StrapiResponse<LocationPage>;
   let allServices: ServicePage[] = [];
   let neighbors: LocationPage[] = [];
 
@@ -208,11 +211,11 @@ export default async function Location({ params }: PageProps) {
     fetchStrapi<LocationPage>("location-pages", getQuery(slug)),
     getAllServicesData(),
   ]);
-  rawResponse = locationData;
+  const rawResponse: StrapiResponse<LocationPage> = locationData;
   allServices = servicesData;
 
-  // Unknown or unpublished city: real 404 (with noindex), not a soft 200 page.
-  if (!rawResponse?.data?.length) notFound();
+  // Unknown, unpublished or no-job city: real 404 (with noindex), not a soft 200 page.
+  if (!rawResponse?.data?.length || !isLiveLocation(rawResponse.data[0])) notFound();
 
   const location = rawResponse.data[0];
 

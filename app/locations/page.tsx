@@ -1,14 +1,16 @@
 import { Breadcrumbs } from "@/components/common/BreadCrumbs";
 import { CTA } from "@/components/CTA";
-import { BUSINESS_CONFIG } from "@/data/business-config";
 import { generateLocationsListSeo } from "@/data/meta-data/locations-meta"; // Adjust path accordingly
-import { fetchStrapi } from "@/lib/strapi"; // Your fetch utility
+import { fetchStrapi } from "@/lib/strapi";
+import { isLiveLocation } from "@/lib/live-locations"; // Your fetch utility
 import { LocationPage } from "@/types";
 import Image from "next/image";
 
 // 1. Define Metadata for Next.js
 const getQuery = () => ({
   populate: ["state", "og_image", "faq", "map_component", "projects"],
+  // Strapi returns 25 per page by default: without this, cities past #25 were never listed.
+  pagination: { page: 1, pageSize: 100 },
 });
 
 const baseUrl = `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/locations`;
@@ -73,7 +75,7 @@ export default async function LocationsPage() {
               <h2 className="text-3xl font-bold mb-8 text-primary">{state}</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {cities.filter((loc) => !BUSINESS_CONFIG.hidden_locations.includes(loc.slug)).map((loc) => {
+                {cities.filter((loc) => isLiveLocation(loc)).map((loc) => {
                   const strapiBase =
                     process.env.NEXT_PUBLIC_STRAPI_URL ||
                     "https://cms.angaracleaning.com";

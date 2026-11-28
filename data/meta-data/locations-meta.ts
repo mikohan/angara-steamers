@@ -1,6 +1,7 @@
 import { LocationPage, StrapiResponse } from "../../types/index";
 import { Metadata } from "next";
 import { BUSINESS_CONFIG } from "@/data/business-config";
+import { isLiveLocation } from "@/lib/live-locations";
 import OG_IMAGE from "@/public/images/og_image.jpg";
 
 /**
@@ -11,8 +12,8 @@ export function generateLocationsListSeo(
   response: StrapiResponse<LocationPage>,
   baseUrl: string,
 ) {
-  const locations = response.data.filter(
-    (loc: LocationPage) => !BUSINESS_CONFIG.hidden_locations.includes(loc.slug),
+  const locations = response.data.filter((loc: LocationPage) =>
+    isLiveLocation(loc),
   );
   const canonical = baseUrl;
 
