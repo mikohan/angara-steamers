@@ -1,4 +1,5 @@
 import { fetchStrapi } from "@/lib/strapi";
+import { notFound } from "next/navigation";
 import { LocationPage, StrapiResponse, ServicePage } from "@/types";
 import { generateWeaponsGradeSeo } from "@/data/meta-data/meta-bones";
 import { generateBreadcrumbs } from "@/data/meta-data/jsonBreadcrumbs";
@@ -182,6 +183,8 @@ export async function generateMetadata({ params }: PageProps) {
     "location-pages",
     getQuery(slug),
   );
+  // Unknown or unpublished city: answer 404, not a crash (500).
+  if (!rawResponse?.data?.length) notFound();
   const { metadata } = generateWeaponsGradeSeo(
     rawResponse,
     `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/locations/${slug}`,
@@ -199,23 +202,17 @@ export default async function Location({ params }: PageProps) {
   let neighbors: LocationPage[] = [];
 
   // 1. Core Fetch Phase
-  try {
-    const [locationData, servicesData] = await Promise.all([
-      fetchStrapi<LocationPage>("location-pages", getQuery(slug)),
-      getAllServicesData(),
-    ]);
-    rawResponse = locationData;
-    allServices = servicesData;
-  } catch (error) {
-    console.error(error);
-    return (
-      <main className="p-10 text-red-500">Error loading page content.</main>
-    );
-  }
+  // If Strapi fails, let the error bubble up: Next keeps serving the last good
+  // cached page instead of caching an "Error loading" page as a 200 for an hour.
+  const [locationData, servicesData] = await Promise.all([
+    fetchStrapi<LocationPage>("location-pages", getQuery(slug)),
+    getAllServicesData(),
+  ]);
+  rawResponse = locationData;
+  allServices = servicesData;
 
-  if (!rawResponse?.data?.length) {
-    return <main className="p-10">No data found for this location.</main>;
-  }
+  // Unknown or unpublished city: real 404 (with noindex), not a soft 200 page.
+  if (!rawResponse?.data?.length) notFound();
 
   const location = rawResponse.data[0];
 
