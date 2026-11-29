@@ -6,6 +6,9 @@
 
 const GHL_API = "https://services.leadconnectorhq.com";
 const GHL_VERSION = "2021-07-28";
+// n8n webhook that starts the sales agent's text conversation with a new lead
+const FORM_LEAD_WEBHOOK =
+  "https://n8n.angara-lab.us/webhook/as-form-lead-94e7688ab17e9a94";
 
 // GHL custom field IDs (Angara Steamers sub-account)
 const FIELD = {
@@ -114,26 +117,38 @@ export async function sendLeadToGhl(lead: GhlLead): Promise<void> {
       `&pipeline_id=${pipelineId}&contact_id=${contactId}&status=open`;
     const searchRes = await fetch(searchUrl, { headers });
     const search = await searchRes.json();
-    if (searchRes.ok && search?.opportunities?.length > 0) return;
+    const hasOpenCard = searchRes.ok && search?.opportunities?.length > 0;
 
-    const name = `${lead.firstName} ${lead.lastName}`.trim() || lead.phone;
-    const oppRes = await fetch(`${GHL_API}/opportunities/`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        locationId,
-        pipelineId,
-        pipelineStageId: stageId,
-        contactId,
-        name: `${name} - website`,
-        status: "open",
-        monetaryValue: 0,
-        source: "Website quote form",
-      }),
-    });
-    if (!oppRes.ok) {
-      console.error("GHL: opportunity create failed", oppRes.status, await oppRes.text());
+    if (!hasOpenCard) {
+      const name = `${lead.firstName} ${lead.lastName}`.trim() || lead.phone;
+      const oppRes = await fetch(`${GHL_API}/opportunities/`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          locationId,
+          pipelineId,
+          pipelineStageId: stageId,
+          contactId,
+          name: `${name} - website`,
+          status: "open",
+          monetaryValue: 0,
+          source: "Website quote form",
+        }),
+      });
+      if (!oppRes.ok) {
+        console.error("GHL: opportunity create failed", oppRes.status, await oppRes.text());
+      }
     }
+
+    // 4. Start the text conversation right away: the sales agent in n8n sends
+    // the first text from the business number (it skips numbers that can't
+    // get texts and people already texting with us). Runs last, so the GHL
+    // conversation already exists. Never fails the form.
+    await fetch(FORM_LEAD_WEBHOOK, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contactId, message: lead.message, phone: lead.phone }),
+    }).catch((e) => console.error("GHL: sales agent start failed", e));
   } catch (error) {
     console.error("GHL: exception", error);
   }
