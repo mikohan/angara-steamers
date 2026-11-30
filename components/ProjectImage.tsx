@@ -1,5 +1,6 @@
 // components/ProjectImage.tsx
 import Image from "next/image";
+import { strapiMedia } from "@/lib/utils";
 
 export function ProjectImage({
   src,
@@ -19,7 +20,7 @@ export function ProjectImage({
       {/* Video Container */}
       <div className="overflow-hidden rounded-lg shadow-md transition-transform hover:scale-[1.02]">
         <Image
-          src={process.env.NEXT_PUBLIC_STRAPI_URL + src}
+          src={strapiMedia(src)}
           alt={alt}
           width={width}
           height={height}

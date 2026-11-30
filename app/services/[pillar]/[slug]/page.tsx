@@ -15,6 +15,7 @@ import { generateServicePageSeo } from "@/data/meta-data/meta-service";
 import { fetchStrapi } from "@/lib/strapi";
 import { ServicePage, State, StrapiResponse } from "@/types";
 import { notFound } from "next/navigation";
+import { strapiMedia } from "@/lib/utils";
 
 export async function generateStaticParams() {
   const services: StrapiResponse<ServicePage> = await fetchStrapi(
@@ -97,7 +98,7 @@ export default async function ServicePagePage({
   );
 
   const heroImageUrl = service.hero_image
-    ? process.env.NEXT_PUBLIC_STRAPI_URL + service.hero_image.url
+    ? strapiMedia(service.hero_image.url)
     : "";
   const projects = service.projects || [];
 

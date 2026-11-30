@@ -5,6 +5,7 @@ import { fetchStrapi } from "@/lib/strapi";
 import { isLiveLocation } from "@/lib/live-locations"; // Your fetch utility
 import { LocationPage } from "@/types";
 import Image from "next/image";
+import { strapiMedia } from "@/lib/utils";
 
 // 1. Define Metadata for Next.js
 const getQuery = () => ({
@@ -76,15 +77,12 @@ export default async function LocationsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {cities.filter((loc) => isLiveLocation(loc)).map((loc) => {
-                  const strapiBase =
-                    process.env.NEXT_PUBLIC_STRAPI_URL ||
-                    "https://cms.angaracleaning.com";
                   const imagePath =
                     loc.og_image?.formats?.medium?.url ||
                     loc.og_image?.formats?.small?.url ||
                     loc.og_image?.url;
                   const img = imagePath
-                    ? strapiBase + imagePath
+                    ? strapiMedia(imagePath)
                     : "/images/og_image.webp";
                   return (
                     <div

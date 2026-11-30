@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { preload } from "react-dom";
 import { Volume2, VolumeX } from "lucide-react";
+import { strapiMedia } from "@/lib/utils";
 
 type ProjectVideoProps = {
   url: string;
@@ -18,8 +19,8 @@ type ProjectVideoProps = {
  * tapping the video pauses it; a small button toggles the sound.
  */
 export function ProjectVideo({ url, type, caption, poster }: ProjectVideoProps) {
-  const fullUrl = process.env.NEXT_PUBLIC_STRAPI_URL + url;
-  const posterUrl = poster ? process.env.NEXT_PUBLIC_STRAPI_URL + poster : undefined;
+  const fullUrl = strapiMedia(url);
+  const posterUrl = poster ? strapiMedia(poster) : undefined;
   const safeCaption = caption ? caption : "Project Video";
   if (posterUrl) preload(posterUrl, { as: "image", fetchPriority: "high" });
 

@@ -17,7 +17,7 @@ import { GoogleRatingBadge } from "@/components/lp/GoogleRatingBadge";
 import { QuoteDialog } from "@/components/QuoteDialog";
 import { prices } from "@/data/prices";
 import { fetchStrapi } from "@/lib/strapi";
-import { splitMedia } from "@/lib/utils";
+import { splitMedia, strapiMedia } from "@/lib/utils";
 import { ServicePage, StrapiResponse } from "@/types";
 import VladAtWork from "@/public/oldMedia/couch/hero-me-color.png";
 import VladAndVasilii from "@/public/images/me_vasya.webp";
@@ -137,8 +137,6 @@ function GetPriceButton({
 export default async function CarpetCleaningLandingPage() {
   const services = await getCarpetServices();
   const service = services.find((s) => s.slug === "carpet-cleaning");
-  const strapiUrl =
-    process.env.NEXT_PUBLIC_STRAPI_URL || "https://cms.angaracleaning.com";
 
   // Real photos from carpet and rug jobs, newest jobs first.
   const seen = new Set<string>();
@@ -159,7 +157,7 @@ export default async function CarpetCleaningLandingPage() {
       splitMedia(p.media_gallery)
         .images.slice(0, 3)
         .map((m) => ({
-          url: `${strapiUrl}${m.url}`,
+          url: strapiMedia(m.url),
           alt: m.alternativeText || p.title || "Carpet cleaning job",
         })),
     )

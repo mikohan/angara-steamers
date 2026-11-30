@@ -1,7 +1,7 @@
 import { Project, StrapiMedia, StrapiResponse } from "@/types";
 import { BUSINESS_CONFIG } from "@/data/business-config";
 import { Metadata } from "next";
-import { isImageMedia } from "@/lib/utils";
+import { isImageMedia, strapiMedia } from "@/lib/utils";
 
 export function generateProjectPageSeo(
   response: StrapiResponse<Project>,
@@ -19,8 +19,6 @@ export function generateProjectPageSeo(
     ? baseUrl
     : `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}${baseUrl}`;
   const loc = data.location_page;
-  const cmsBase =
-    process.env.NEXT_PUBLIC_STRAPI_URL || "https://cms.angaracleaning.com";
 
   const servicePath = data.service_page
     ? `/services/${data.service_page.service_hub?.slug}/${data.service_page.slug}`
@@ -44,7 +42,7 @@ export function generateProjectPageSeo(
 
         // Only prepend the base URL if a valid path exists
         const fullUrl = path
-          ? `${process.env.NEXT_PUBLIC_STRAPI_URL}${path}`
+          ? strapiMedia(path)
           : "/images/og_image.webp";
 
         return {
@@ -122,7 +120,7 @@ export function generateProjectPageSeo(
           .filter(isImageMedia)
           .map(
             (img: StrapiMedia) =>
-              `${cmsBase}${img.formats?.small?.url || img.url}`,
+              strapiMedia(img.formats?.small?.url || img.url),
           ),
         mainEntity: {
           "@type": "Service",

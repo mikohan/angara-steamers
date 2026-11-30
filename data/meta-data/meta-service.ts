@@ -1,6 +1,7 @@
 import { ServicePage, State, StrapiResponse } from "../../types/index";
 import { BUSINESS_CONFIG } from "@/data/business-config";
 import { Metadata } from "next";
+import { strapiMedia } from "@/lib/utils";
 
 export function generateServicePageSeo(
   response: StrapiResponse<ServicePage>,
@@ -50,7 +51,7 @@ export function generateServicePageSeo(
       images: [
         {
           url: data.og_image?.url
-            ? process.env.NEXT_PUBLIC_STRAPI_URL + data.og_image.url
+            ? strapiMedia(data.og_image.url)
             : "/images/og_image.webp",
           width: 1200,
           height: 630,
@@ -88,7 +89,7 @@ export function generateServicePageSeo(
           "@id": process.env.NEXT_PUBLIC_COMPANY_WEBSITE + "/#organization",
         },
         image: data.hero_image?.url
-          ? process.env.NEXT_PUBLIC_STRAPI_URL + data.hero_image.url
+          ? strapiMedia(data.hero_image.url)
           : process.env.NEXT_PUBLIC_COMPANY_WEBSITE + "/images/og_image.webp",
         priceRange: "$$",
         description: data.meta_description,

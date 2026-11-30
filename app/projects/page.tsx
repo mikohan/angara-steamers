@@ -3,7 +3,7 @@ import { Project, StrapiResponse } from "@/types";
 import { generateProjectsListSeo } from "@/data/meta-data/meta-projects";
 import Image from "next/image";
 import { Breadcrumbs } from "@/components/common/BreadCrumbs";
-import { firstImage } from "@/lib/utils";
+import { firstImage, strapiMedia } from "@/lib/utils";
 import { LogoTicker } from "@/components/LogoTicker";
 import { CTA } from "@/components/CTA";
 
@@ -69,7 +69,7 @@ export default async function ProjectsPage() {
               >
                 {firstImage(project.media_gallery) && (
                   <Image
-                    src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${firstImage(project.media_gallery)!.url}`}
+                    src={strapiMedia(firstImage(project.media_gallery)!.url)}
                     alt={
                       firstImage(project.media_gallery)!.alternativeText ||
                       project.title

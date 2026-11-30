@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image, { StaticImageData } from "next/image";
-import { cn } from "@/lib/utils";
+import { cn, strapiMedia } from "@/lib/utils";
 import { ServicePage } from "@/types";
 
 interface ServiceServiceLinksProps {
@@ -34,7 +34,7 @@ export function ServiceServiceLinks({
           {/* Image Container */}
           <div className="relative w-20 h-20 shrink-0 rounded-md overflow-hidden bg-muted/10">
             <Image
-              src={process.env.NEXT_PUBLIC_STRAPI_URL + service.hero_image.url}
+              src={strapiMedia(service.hero_image.url)}
               alt={
                 service.hero_image.alternativeText || "Service " + service.title
               }

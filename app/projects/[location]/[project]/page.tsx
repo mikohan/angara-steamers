@@ -7,7 +7,7 @@ import { ProjectImage } from "@/components/ProjectImage";
 import { ProjectVideo } from "@/components/ProjectVideo";
 import GoogleMap from "@/components/GoogleMap";
 import { RichTextRenderer } from "@/components/common/RichTextRenderer";
-import { formatDate, splitMedia, videoCover } from "@/lib/utils";
+import { formatDate, splitMedia, videoCover, strapiMedia } from "@/lib/utils";
 import { CTA } from "@/components/CTA";
 import { LogoTicker } from "@/components/LogoTicker";
 import DefaultServiceImage from "@/public/images/og_image.webp";
@@ -123,20 +123,18 @@ export default async function ProjectPage({
 
   // Generate the full SEO object (Metadata + JSON-LD)
   const { jsonLd } = generateProjectPageSeo(response, baseUrl);
-  const strapi =
-    process.env.NEXT_PUBLIC_STRAPI_URL || "https://cms.angaracleaning.com";
 
   // 1. Safely resolve service image
   const servicePath =
     projectInstance.service_page?.hero_image?.formats?.small?.url;
   const serviceImageUrl = servicePath
-    ? `${strapi}${servicePath}`
+    ? strapiMedia(servicePath)
     : DefaultServiceImage;
 
   // 2. Safely resolve location image
   const locationPath = projectInstance.location_page?.og_image?.url;
   const locationImageUrl = locationPath
-    ? `${strapi}${locationPath}`
+    ? strapiMedia(locationPath)
     : DefaultServiceImage;
 
   // Construct segments only if the parent data exists

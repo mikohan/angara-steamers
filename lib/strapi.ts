@@ -1,5 +1,6 @@
 import { StrapiResponse } from "@/types";
 import qs from "qs";
+import { absolutizeMedia } from "@/lib/utils";
 
 const STRAPI_URL =
   process.env.NEXT_PUBLIC_STRAPI_URL?.replace(/\/$/, "") ||
@@ -44,7 +45,8 @@ export async function fetchStrapi<T>(
       );
     }
 
-    return data;
+    // Media paths become full CMS URLs here, so no "/uploads/..." path reaches a page
+    return absolutizeMedia(data);
   } catch (error) {
     console.error("Fetch Error:", error);
     throw error;

@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
       // City pages outside the service area (LA County + Orange County)
       { source: "/locations/riverside", destination: "/locations", permanent: true },
       { source: "/locations/rancho-cucamonga", destination: "/locations", permanent: true },
+      // A job first published under Chatsworth, now filed under Sylmar with a new slug
+      // (Search Console 404, Nov 30, 2026): same job, so send the old URL to it
+      {
+        source: "/projects/chatsworth/gray-sectional-cleaning-chatsworth-nov-2026",
+        destination: "/projects/sylmar/gray-sectional-cleaning-sylmar-nov-2026",
+        permanent: true,
+      },
     ];
   },
   images: {

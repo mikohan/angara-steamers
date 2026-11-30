@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { strapiMedia } from "@/lib/utils";
 import { ServicePage } from "@/types"; // Adjust import to your actual type definition
 
 interface ServiceGridProps {
   services?: ServicePage[];
   parentSlug: string;
 }
-const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
 export function ServiceGrid({ services, parentSlug }: ServiceGridProps) {
   if (!services || services.length === 0) {
     return (
@@ -25,7 +25,7 @@ export function ServiceGrid({ services, parentSlug }: ServiceGridProps) {
           {service.hero_image?.url && (
             <div className="relative h-48 w-full mb-4 overflow-hidden rounded-lg">
               <Image
-                src={strapiUrl + service.hero_image.url}
+                src={strapiMedia(service.hero_image.url)}
                 alt={service.title}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"

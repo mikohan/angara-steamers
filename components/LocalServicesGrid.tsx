@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { ServicePage } from "@/types";
+import { strapiMedia } from "@/lib/utils";
 
 interface LocalServicesGridProps {
   services: ServicePage[];
@@ -17,8 +18,6 @@ export default function LocalServicesGrid({
 }: LocalServicesGridProps) {
   if (!services?.length) return null;
 
-  const strapiUrl =
-    process.env.NEXT_PUBLIC_STRAPI_URL || "https://cms.angaracleaning.com";
 
   // Sort services cleanly by their ordered weight property assigned in Strapi
   const sortedServices = [...services].sort(
@@ -54,7 +53,7 @@ export default function LocalServicesGrid({
             // Safe Image Compilation
             const imgTarget = service.hero_image || service.og_image;
             const thumbnailUrl = imgTarget?.url
-              ? `${strapiUrl}${imgTarget.url}`
+              ? strapiMedia(imgTarget.url)
               : "/images/placeholder-service.webp";
 
             // Advanced Dynamic URL Assembly matching: /services/[hub-slug]/[service-slug]

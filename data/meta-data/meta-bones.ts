@@ -3,6 +3,7 @@ import { RichTextValue } from "@/types/common";
 import { Metadata } from "next";
 import OG_IMAGE from "@/public/images/og_image.jpg";
 import { BUSINESS_CONFIG } from "@/data/business-config";
+import { strapiMedia } from "@/lib/utils";
 // -------------------------------------
 // CONFIGURATION
 // -------------------------------------
@@ -29,7 +30,7 @@ export function generateWeaponsGradeSeo(
 
   // og_image is optional in Strapi: fall back to the site-wide default image.
   const ogImageUrl = data.og_image
-    ? `${process.env.NEXT_PUBLIC_STRAPI_URL}${data.og_image.url}`
+    ? strapiMedia(data.og_image.url)
     : `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}${OG_IMAGE.src}`;
 
   // 1. Next.js Metadata

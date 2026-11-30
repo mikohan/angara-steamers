@@ -15,6 +15,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/BreadCrumbs";
 import { RichTextRenderer } from "@/components/common/RichTextRenderer";
 import { StrapiBlock } from "@/types";
+import { strapiMedia } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -256,7 +257,7 @@ export default async function Location({ params }: PageProps) {
             subheader={location.h2_subheadning}
             heroImage={
               location.og_image
-                ? process.env.NEXT_PUBLIC_STRAPI_URL + location.og_image.url
+                ? strapiMedia(location.og_image.url)
                 : undefined
             }
           />

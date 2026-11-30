@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, ArrowUpRight } from "lucide-react";
-import { formatDate, firstImage } from "@/lib/utils";
+import { formatDate, firstImage, strapiMedia } from "@/lib/utils";
 import { Project } from "@/types";
 
 interface LatestProjectsProps {
@@ -20,8 +20,6 @@ export function LatestProjects({
 }: LatestProjectsProps) {
   if (!projects?.length) return null;
 
-  const strapiUrl =
-    process.env.NEXT_PUBLIC_STRAPI_URL || "https://cms.angaracleaning.com";
 
   return (
     <section className="relative overflow-hidden bg-background transition-colors duration-300">
@@ -57,7 +55,7 @@ export function LatestProjects({
             // Securely grab the first image out of the media gallery as your thumbnail
             const thumbnailMedia = firstImage(project.media_gallery);
             const thumbnailUrl = thumbnailMedia
-              ? `${strapiUrl}${thumbnailMedia.url}`
+              ? strapiMedia(thumbnailMedia.url)
               : "/images/og_image.webp";
             const projectLink = `/projects/${locationSlug}/${project.slug}`;
 
