@@ -13,8 +13,17 @@ const config = {
     "/thank-you",
     "/locations/riverside",
     "/locations/rancho-cucamonga",
+    // Job and city pages come from the CMS and change daily. They are listed
+    // in /sitemap-places.xml (built on request), so the build-time list never
+    // goes stale or stops at one page of CMS results.
+    "/projects/*",
+    "/locations/*",
+    "/sitemap-places.xml",
   ],
   robotsTxtOptions: {
+    additionalSitemaps: [
+      `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE ?? "https://angarasteamers.com"}/sitemap-places.xml`,
+    ],
     policies: [
       {
         userAgent: "*",

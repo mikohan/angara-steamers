@@ -1,4 +1,4 @@
-import { fetchStrapi } from "@/lib/strapi";
+import { fetchStrapi, fetchStrapiAll } from "@/lib/strapi";
 import { notFound, permanentRedirect } from "next/navigation";
 import { BreadcrumbItem, Project, StrapiResponse } from "@/types";
 import { generateProjectPageSeo } from "@/data/meta-data/meta-project";
@@ -59,12 +59,14 @@ const getQuery = (slug: string) => ({
 });
 // 2. Add your generateStaticParams here to enable SSG
 export async function generateStaticParams() {
-  const response = await fetchStrapi("/projects", {
+  // Every job, page by page (one request returned only 25, so newer jobs were
+  // never prerendered and never reached the sitemap)
+  const projects = await fetchStrapiAll<Project>("/projects", {
     fields: ["slug"],
     populate: { location_page: { fields: ["slug"] } },
   });
 
-  const params = (response.data as Project[]).map((project) => ({
+  const params = projects.map((project) => ({
     location: project.location_page?.slug || "general",
     project: project.slug,
   }));

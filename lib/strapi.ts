@@ -52,3 +52,22 @@ export async function fetchStrapi<T>(
     throw error;
   }
 }
+/**
+ * Every item of a Strapi collection, read page by page (Strapi returns 25
+ * items unless asked, and at most 100 per page). Throws if Strapi is down.
+ * Lists that must be complete (sitemap, static params) use this.
+ */
+export async function fetchStrapiAll<T>(
+  path: string,
+  urlParamsObject: Record<string, unknown> = {},
+): Promise<T[]> {
+  const all: T[] = [];
+  for (let page = 1; ; page++) {
+    const res = await fetchStrapi<T>(path, {
+      ...urlParamsObject,
+      pagination: { page, pageSize: 100 },
+    });
+    all.push(...(res.data || []));
+    if (page >= (res.meta?.pagination?.pageCount ?? 1)) return all;
+  }
+}
