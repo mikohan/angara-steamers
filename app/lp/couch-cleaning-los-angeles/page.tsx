@@ -73,14 +73,6 @@ const couchRows = COUCH_TYPES.map(([category, item, name, note]) => ({
   price: websitePrice(category, item),
 }));
 
-const formOptions = [
-  ...couchRows.map((r) => ({
-    label: `${r.name} ($${r.price})`,
-    value: `${r.name}, ${r.note} ($${r.price} on the website)`,
-  })),
-  { label: "I am not sure", value: "Couch, type not sure" },
-];
-
 const steps = [
   {
     title: "Send a photo of your couch",
@@ -114,6 +106,17 @@ const questions = [
 // Real Google reviews that talk about a couch.
 const REVIEWERS = ["Luis Ortiz", "Betsy Brooks", "Dias Sarbay"];
 
+// Button that jumps to the form on the first screen.
+function Cta() {
+  return (
+    <div>
+      <a href={FORM} className="btn-primary w-full sm:w-auto">
+        {BUTTON}
+      </a>
+    </div>
+  );
+}
+
 function SectionHead({ title, lead }: { title: string; lead?: string }) {
   return (
     <div className="ds-stack max-w-2xl">
@@ -132,9 +135,9 @@ export default function CouchCleaningLandingPage() {
     <div className="light pb-24 md:pb-0">
       <DsTopBar formHref={FORM} button={BUTTON} />
 
-      {/* 1. First screen: what we do, the prices, the form, the video slot */}
+      {/* 1. First screen: what we do, proof, the form. No price list here. */}
       <section className="ds-container pb-16 pt-8 md:pb-24 md:pt-16">
-        <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+        <div className="grid items-start gap-8 md:grid-cols-2 md:gap-12">
           <div className="ds-group">
             <div className="ds-stack">
               <span className="ds-label">Angara Steamers · Los Angeles</span>
@@ -142,33 +145,29 @@ export default function CouchCleaningLandingPage() {
                 Couch cleaning in Los Angeles that gets the dirt and stains out
               </h1>
               <p className="ds-lead">
-                We clean your couch at your home. You see the price before we
-                come, and it is the price you pay at your door.
+                We clean your couch at your home. You know the price before we
+                come.
               </p>
               <Stars />
             </div>
-            <PriceList items={couchRows} />
-          </div>
-          <div className="ds-group">
             <div id="get-price" className="scroll-mt-20">
               <LeadForm
                 title="Get the exact price for your couch"
                 button={BUTTON}
-                options={formOptions}
                 idPrefix="top"
               />
             </div>
-            <VideoPlaceholder />
           </div>
+          <VideoPlaceholder />
         </div>
       </section>
 
-      {/* 2. Real jobs: before and after, couch type, city, website price */}
+      {/* 2. Proof: real jobs, before and after */}
       <section className="ds-section bg-surface">
         <div className="ds-container ds-group">
           <SectionHead
             title="Couches we cleaned"
-            lead="These photos are from our own jobs. Under each one you see the website price for that couch type."
+            lead="These photos are from our own jobs."
           />
           <div className="grid gap-8 md:grid-cols-2">
             <BeforeAfter
@@ -218,23 +217,43 @@ export default function CouchCleaningLandingPage() {
               }
             />
           </div>
+          <Cta />
         </div>
       </section>
 
-      {/* 3. Pain point: "I tried myself and made it worse" */}
+      {/* 3. The main fear, "it will not come out": the stain check */}
       <section className="ds-section">
+        <div className="ds-container ds-stack max-w-2xl">
+          <h2 className="ds-title">We check every stain before we start</h2>
+          <p className="ds-body">
+            Before he starts, the technician looks at every stain with you. He
+            tells you which will come out, which will fade and which will
+            stay.
+          </p>
+          <p className="ds-body font-semibold">
+            If he says a stain will come out and it is still there at the end,
+            that piece is free.
+          </p>
+        </div>
+      </section>
+
+      {/* 4. Pain point: "I tried myself and made it worse" */}
+      <section className="ds-section bg-surface">
         <div className="ds-container grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <div className="ds-stack max-w-xl">
-            <h2 className="ds-title">Tried it yourself?</h2>
-            <p className="ds-body">
-              A store spray often leaves a ring around the spot. It wets the
-              top of the fabric, and the dirt stays inside.
-            </p>
-            <p className="ds-body">
-              We wash the fabric with hot water and pull the water and the
-              dirt back out. The photo shows one cushion with only half of it
-              cleaned.
-            </p>
+          <div className="ds-group max-w-xl">
+            <div className="ds-stack">
+              <h2 className="ds-title">Tried it yourself?</h2>
+              <p className="ds-body">
+                A store spray often leaves a ring around the spot. It wets the
+                top of the fabric, and the dirt stays inside.
+              </p>
+              <p className="ds-body">
+                We wash the fabric with hot water and pull the water and the
+                dirt back out. The photo shows one cushion with only half of
+                it cleaned.
+              </p>
+            </div>
+            <Cta />
           </div>
           <figure className="ds-stack">
             <Photo>
@@ -250,18 +269,6 @@ export default function CouchCleaningLandingPage() {
               One cushion, half cleaned. Huntington Beach.
             </figcaption>
           </figure>
-        </div>
-      </section>
-
-      {/* 4. Clean or replace */}
-      <section className="ds-section bg-surface">
-        <div className="ds-container ds-stack max-w-2xl">
-          <h2 className="ds-title">Thinking about a new couch?</h2>
-          <p className="ds-lead">You know what your couch cost.</p>
-          <p className="ds-lead">
-            Cleaning a 3-seat sofa costs{" "}
-            <span className="ds-price">${sofaPrice}</span>.
-          </p>
         </div>
       </section>
 
@@ -283,19 +290,24 @@ export default function CouchCleaningLandingPage() {
         </div>
       </section>
 
-      {/* 6. The stain check: answers "it will not come out" */}
+      {/* 6. Prices, with the clean-or-replace thought */}
       <section className="ds-section bg-surface">
-        <div className="ds-container ds-stack max-w-2xl">
-          <h2 className="ds-title">We check every stain before we start</h2>
-          <p className="ds-body">
-            Before he starts, the technician looks at every stain with you. He
-            tells you which will come out, which will fade and which will
-            stay.
-          </p>
-          <p className="ds-body font-semibold">
-            If he says a stain will come out and it is still there at the end,
-            that piece is free.
-          </p>
+        <div className="ds-container grid items-start gap-8 md:grid-cols-2 md:gap-12">
+          <div className="ds-group">
+            <SectionHead
+              title="What it costs"
+              lead="You know what your couch cost. This is what it costs to clean it."
+            />
+            <div className="hidden md:block">
+              <Cta />
+            </div>
+          </div>
+          <div className="ds-group">
+            <PriceList items={couchRows} />
+            <div className="md:hidden">
+              <Cta />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -331,12 +343,7 @@ export default function CouchCleaningLandingPage() {
             title="Get the exact price for your couch"
             lead="Send the form and we will text you. You reply with a photo and get your price."
           />
-          <LeadForm
-            title="Your couch"
-            button={BUTTON}
-            options={formOptions}
-            idPrefix="bottom"
-          />
+          <LeadForm title="Your details" button={BUTTON} idPrefix="bottom" />
         </div>
       </section>
 

@@ -11,11 +11,13 @@ function LeadFormInner({
   title,
   button,
   options,
+  message = "Couch cleaning (landing page form)",
   idPrefix,
 }: {
   title: string;
   button: string;
-  options: LeadFormOption[];
+  options?: LeadFormOption[];
+  message?: string;
   idPrefix: string;
 }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -122,22 +124,27 @@ function LeadFormInner({
           minLength={14}
         />
       </label>
-      <label className="ds-stack gap-1" htmlFor={`${idPrefix}-item`}>
-        <span className="ds-small font-semibold text-foreground">Your couch</span>
-        <select
-          id={`${idPrefix}-item`}
-          className="ds-field"
-          name="message"
-          defaultValue={options[0]?.value}
-          required
-        >
-          {options.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      {options?.length ? (
+        <label className="ds-stack gap-1" htmlFor={`${idPrefix}-item`}>
+          <span className="ds-small font-semibold text-foreground">Your couch</span>
+          <select
+            id={`${idPrefix}-item`}
+            className="ds-field"
+            name="message"
+            defaultValue={options[0].value}
+            required
+          >
+            {options.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : (
+        // No couch picker: fewer fields. The lead still says where it came from.
+        <input type="hidden" name="message" value={message} />
+      )}
       <button
         type="submit"
         disabled={status === "loading"}
@@ -164,7 +171,8 @@ function LeadFormInner({
 export function LeadForm(props: {
   title: string;
   button: string;
-  options: LeadFormOption[];
+  options?: LeadFormOption[];
+  message?: string;
   idPrefix: string;
 }) {
   return (
