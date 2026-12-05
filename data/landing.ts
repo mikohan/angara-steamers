@@ -4,4 +4,5 @@ export const NO_CHROME_PATHS = [
   "/lp/carpet-cleaning-los-angeles",
   "/lp/couch-cleaning-los-angeles",
   "/lp/couch-cleaning-los-angeles-video",
+  "/lp/carpet-cleaning-la",
 ];

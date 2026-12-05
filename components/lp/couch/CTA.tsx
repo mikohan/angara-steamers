@@ -1,5 +1,5 @@
 "use client";
-// TEMPORARY COPY for the couch landing page only (/lp/couch-cleaning-los-angeles).
+// TEMPORARY COPY for the ad landing pages only (couch and carpet, under /lp).
 // Copied from components/CTA.tsx on Dec 4, 2026, then fixed: 16 px side margin on phones,
 // smaller gaps, no borders. The original block and the main page are untouched.
 import { Suspense, useState, ChangeEvent } from "react";
@@ -10,7 +10,13 @@ import { cn } from "@/lib/utils";
 import { submitQuoteRequest } from "@/app/api/email/actions";
 import BeforeImage from "@/public/images/before-after-1.jpg";
 
-function CTAForm({ className }: { className?: string }) {
+function CTAForm({
+  className,
+  title = "Send a photo of your couch. Get the exact price.",
+}: {
+  className?: string;
+  title?: string;
+}) {
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [phone, setPhone] = useState("");
 
@@ -136,7 +142,7 @@ function CTAForm({ className }: { className?: string }) {
                 className="w-full flex flex-col gap-6"
               >
                 <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                  Send a photo of your couch. Get the exact price.
+                  {title}
                 </h2>
                 <p className="text-xl text-muted">
                   You know the price before anyone comes to your home.
@@ -203,10 +209,16 @@ function CTAForm({ className }: { className?: string }) {
   );
 }
 
-export function CTA({ className }: { className?: string }) {
+export function CTA({
+  className,
+  title,
+}: {
+  className?: string;
+  title?: string;
+}) {
   return (
     <Suspense fallback={null}>
-      <CTAForm className={className} />
+      <CTAForm className={className} title={title} />
     </Suspense>
   );
 }

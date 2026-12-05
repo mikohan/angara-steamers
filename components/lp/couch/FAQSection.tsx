@@ -1,5 +1,5 @@
 "use client";
-// TEMPORARY COPY for the couch landing page only (/lp/couch-cleaning-los-angeles).
+// TEMPORARY COPY for the ad landing pages only (couch and carpet, under /lp).
 // Copied from components/FAQSection.tsx on Dec 4, 2026, then fixed: 16 px side margin on phones,
 // smaller gaps, no borders. The original block and the main page are untouched.
 import React from "react";
@@ -11,9 +11,11 @@ import {
 } from "@/components/ui/accordion";
 import { HOME_FAQ } from "@/data/faq-home";
 
-const FAQ_DATA = HOME_FAQ;
+type FaqItem = { question: string; answer: string };
 
-export function FAQSection() {
+// items: the questions to show. The main page questions when omitted.
+export function FAQSection({ items }: { items?: FaqItem[] } = {}) {
+  const FAQ_DATA = items && items.length > 0 ? items : HOME_FAQ;
   // Split the data into two halves for the grid
   const half = Math.ceil(FAQ_DATA.length / 2);
   const leftColumn = FAQ_DATA.slice(0, half);

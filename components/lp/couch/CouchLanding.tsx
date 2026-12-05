@@ -59,7 +59,7 @@ const steps = [
 ];
 
 // The site's own main button, opening the site's own quote form.
-function GetPriceButton() {
+export function GetPriceButton() {
   return (
     <QuoteDialog>
       <ButtonShiny
@@ -72,7 +72,7 @@ function GetPriceButton() {
 }
 
 // Text next to a photo, in the look of the main page's sections.
-function StoryBlock({
+export function StoryBlock({
   title,
   children,
   image,
@@ -111,7 +111,7 @@ function StoryBlock({
   );
 }
 
-function BeforeAfterPair({
+export function BeforeAfterPair({
   before,
   after,
   beforeAlt,
@@ -119,6 +119,8 @@ function BeforeAfterPair({
   couch,
   city,
   price,
+  afterLabel = "After",
+  tall = false,
 }: {
   before: typeof HuntingtonBefore;
   after: typeof HuntingtonBefore;
@@ -126,11 +128,13 @@ function BeforeAfterPair({
   afterAlt: string;
   couch: string;
   city: string;
-  price: number;
+  price?: number; // shown only when the website has a price for this exact job
+  afterLabel?: string;
+  tall?: boolean; // 3:4 photos, for stairs and hallways
 }) {
   const photos = [
     { src: before, alt: beforeAlt, label: "Before" },
-    { src: after, alt: afterAlt, label: "After" },
+    { src: after, alt: afterAlt, label: afterLabel },
   ];
   return (
     <figure>
@@ -138,7 +142,7 @@ function BeforeAfterPair({
         {photos.map((p) => (
           <div
             key={p.label}
-            className="relative aspect-4/3 overflow-hidden rounded-2xl shadow-md"
+            className={`relative overflow-hidden rounded-2xl shadow-md ${tall ? "aspect-3/4" : "aspect-4/3"}`}
           >
             <Image
               src={p.src}
@@ -158,7 +162,9 @@ function BeforeAfterPair({
           <span className="block text-lg font-bold">{couch}</span>
           <span className="block text-sm text-muted">{city}</span>
         </span>
-        <span className="text-2xl font-black text-primary">${price}</span>
+        {price !== undefined && (
+          <span className="text-2xl font-black text-primary">${price}</span>
+        )}
       </figcaption>
     </figure>
   );
