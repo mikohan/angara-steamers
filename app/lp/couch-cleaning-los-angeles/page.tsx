@@ -1,24 +1,24 @@
 // Landing page for the job "Get my couch clean again" (dirt and stains).
-// Built from the main page's own blocks, unchanged in look, in the order of
-// the customer story. Story blocks the main page does not have are written
+// Built from copies of the main page's blocks (components/lp/couch), fixed
+// for spacing and with no borders, in the order of the customer story. Story blocks the main page does not have are written
 // here in the same style. Plan: Notion "New lead campaign: one job to be done".
 // Prices come from data/prices.ts, the same list as angarasteamers.com/prices.
 import { Metadata } from "next";
 import Image from "next/image";
 import { Hero } from "@/components/Hero";
-import { Testimonials } from "@/components/Testimonials";
-import { VideoReviews } from "@/components/oldComponents/VideoReviews";
-import SafeShampoos from "@/components/SafeShampoos";
-import { SectionWrapper } from "@/components/common/SectionWrapper";
-import { FAQSection } from "@/components/FAQSection";
-import { CTA } from "@/components/CTA";
-import { PriceCard } from "@/components/PriceCard";
+import { Testimonials } from "@/components/lp/couch/Testimonials";
+import { VideoReviews } from "@/components/lp/couch/VideoReviews";
+import SafeShampoos from "@/components/lp/couch/SafeShampoos";
+import { SectionWrapper } from "@/components/lp/couch/SectionWrapper";
+import { FAQSection } from "@/components/lp/couch/FAQSection";
+import { CTA } from "@/components/lp/couch/CTA";
+import { PriceCard } from "@/components/lp/couch/PriceCard";
 import { QuoteDialog } from "@/components/QuoteDialog";
 import { ButtonShiny } from "@/components/common/ButtonShiny";
 import { LpTopBar } from "@/components/lp/LpTopBar";
-import { LpStickyBar } from "@/components/lp/LpStickyBar";
-import { LpCartBar } from "@/components/lp/LpCartBar";
-import { LpFooter } from "@/components/lp/LpFooter";
+import { LpStickyBar } from "@/components/lp/couch/LpStickyBar";
+import { LpCartBar } from "@/components/lp/couch/LpCartBar";
+import { LpFooter } from "@/components/lp/couch/LpFooter";
 import { prices } from "@/data/prices";
 import HuntingtonBefore from "@/public/images/lp/couch/huntington-beach-before.webp";
 import HuntingtonAfter from "@/public/images/lp/couch/huntington-beach-after.webp";
@@ -256,9 +256,11 @@ export default function CouchCleaningLandingPage() {
           <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
             You know what your couch cost. This is what it costs to clean it.
           </p>
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
             {couchPrices.map((p) => (
-              <PriceCard key={p.item} {...p} />
+              <div key={p.item} className="w-[78%] shrink-0 snap-center sm:w-auto">
+                <PriceCard {...p} />
+              </div>
             ))}
           </div>
           <LpCartBar />
@@ -327,7 +329,7 @@ export default function CouchCleaningLandingPage() {
         <Testimonials only={COUCH_REVIEWS} />
       </SectionWrapper>
 
-      <section className="mb-16">
+      <section className="py-16 md:py-24">
         <VideoReviews />
       </section>
 
@@ -338,7 +340,7 @@ export default function CouchCleaningLandingPage() {
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className="flex gap-4 rounded-2xl border border-muted/20 p-5 md:block"
+              className="flex gap-4 rounded-2xl bg-background p-5 shadow-md md:block"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white">
                 {i + 1}
@@ -359,12 +361,7 @@ export default function CouchCleaningLandingPage() {
       <FAQSection />
 
       {/* 10. The ask */}
-      <section className="mx-auto mb-16 max-w-6xl">
-        <CTA
-          title="Send a photo of your couch. Get the exact price."
-          lead="You know the price before anyone comes to your home."
-        />
-      </section>
+      <CTA />
 
       <LpFooter />
       <LpStickyBar />

@@ -7,15 +7,7 @@ import { cn } from "@/lib/utils";
 import { submitQuoteRequest } from "@/app/api/email/actions";
 import BeforeImage from "@/public/images/before-after-1.jpg";
 
-// `title` and `lead` let a landing page put its own words in this block.
-// Left out, the block shows its usual text. The look does not change.
-type CTAProps = {
-  className?: string;
-  title?: React.ReactNode;
-  lead?: React.ReactNode;
-};
-
-function CTAForm({ className, title, lead }: CTAProps) {
+function CTAForm({ className }: { className?: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [phone, setPhone] = useState("");
 
@@ -141,20 +133,12 @@ function CTAForm({ className, title, lead }: CTAProps) {
                 className="w-full flex flex-col gap-6"
               >
                 <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                  {title ?? (
-                    <>
-                      Exact price before we start. Re-clean on the spot before
-                      we leave.
-                    </>
-                  )}
+                  Exact price before we start. Re-clean on the spot before we
+                  leave.
                 </h2>
                 <p className="text-xl text-muted">
-                  {lead ?? (
-                    <>
-                      Deep steam clean, <strong>safe for kids and pets</strong>{" "}
-                      the same day.
-                    </>
-                  )}
+                  Deep steam clean, <strong>safe for kids and pets</strong> the
+                  same day.
                 </p>
                 <form
                   action={handleSubmit}
@@ -218,10 +202,10 @@ function CTAForm({ className, title, lead }: CTAProps) {
   );
 }
 
-export function CTA(props: CTAProps) {
+export function CTA({ className }: { className?: string }) {
   return (
     <Suspense fallback={null}>
-      <CTAForm {...props} />
+      <CTAForm className={className} />
     </Suspense>
   );
 }
