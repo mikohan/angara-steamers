@@ -69,7 +69,13 @@ async function getCarpetQuestions() {
   }
 }
 
-export async function CarpetLanding() {
+// heroVideo: false shows the half-cleaned carpet photo, true shows the
+// site's own hero video. The rest of the page is the same on both routes.
+export async function CarpetLanding({
+  heroVideo = false,
+}: {
+  heroVideo?: boolean;
+}) {
   const questions = await getCarpetQuestions();
 
   return (
@@ -80,12 +86,16 @@ export async function CarpetLanding() {
       <section>
         <Hero
           className="max-w-6xl md:px-4"
-          video={false}
+          video={heroVideo}
           heroImage={HalfCleanedTall.src}
           showProcessButton={false}
           ctaText={BUTTON}
           header="Carpet cleaning in Los Angeles that gets the dirt and stains out"
-          subheader="This is one carpet with half of it cleaned. Send a photo of your carpet and get the exact price."
+          subheader={
+            heroVideo
+              ? "Watch how we clean. Send a photo of your carpet and get the exact price."
+              : "This is one carpet with half of it cleaned. Send a photo of your carpet and get the exact price."
+          }
         />
       </section>
 
