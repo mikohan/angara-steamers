@@ -48,7 +48,8 @@ export const metadata: Metadata = {
   },
 };
 
-const BUTTON = "Get my exact price";
+// Same words as the buttons in the top bar and the bottom bar.
+const BUTTON = "Get exact price";
 
 // Real Google reviews that talk about a couch.
 const COUCH_REVIEWS = ["Luis Ortiz", "Betsy Brooks", "Dias Sarbay"];
@@ -68,7 +69,7 @@ function websitePrice(category: string, item: string): number {
 const steps = [
   {
     title: "Send a photo",
-    text: "Tap “Get my exact price” and leave your number. We text you, and you reply with a photo of your couch.",
+    text: "Tap “Get exact price” and leave your number. We text you, and you reply with a photo of your couch.",
   },
   {
     title: "Get your exact price",
@@ -195,8 +196,9 @@ export default function CouchCleaningLandingPage() {
       <LpTopBar />
 
       {/* 1. First screen: the picture that makes a person see their own couch */}
-      <section className="px-4">
+      <section>
         <Hero
+          className="max-w-6xl md:px-4"
           video={false}
           heroImage={HuntingtonHalfTall.src}
           showProcessButton={false}
@@ -207,7 +209,7 @@ export default function CouchCleaningLandingPage() {
       </section>
 
       {/* 2. The situation: it happened slowly */}
-      <SectionWrapper>
+      <section className="bg-primary/10 py-16 md:py-24">
         <StoryBlock
           title="It did not happen in one day"
           image={HuntingtonBefore}
@@ -223,7 +225,7 @@ export default function CouchCleaningLandingPage() {
             bought.
           </p>
         </StoryBlock>
-      </SectionWrapper>
+      </section>
 
       {/* 3. The failed try */}
       <section className="py-16 md:py-24">
@@ -265,11 +267,11 @@ export default function CouchCleaningLandingPage() {
 
       {/* 5. The fear, "it will not come out": the stain check */}
       <section className="py-16 md:py-24">
-        <div className="mx-auto max-w-3xl px-4 text-center">
+        <div className="mx-auto max-w-6xl px-4">
           <h2 className="heading-h2">
             Afraid the stains will not come out?
           </h2>
-          <div className="mt-6 space-y-4 text-lg text-muted md:text-xl">
+          <div className="mt-6 max-w-3xl space-y-4 text-lg text-muted md:text-xl">
             <p>
               Before he starts, the technician looks at every stain with you.
               He tells you which will come out, which will fade and which will
@@ -280,7 +282,7 @@ export default function CouchCleaningLandingPage() {
               end, that piece is free.
             </p>
           </div>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex">
             <GetPriceButton />
           </div>
         </div>
@@ -330,7 +332,7 @@ export default function CouchCleaningLandingPage() {
       </section>
 
       {/* 8. How it works */}
-      <section className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
         <h2 className="heading-h2">How it works</h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-3">
           {steps.map((s, i) => (
@@ -348,7 +350,7 @@ export default function CouchCleaningLandingPage() {
             </li>
           ))}
         </ol>
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex">
           <GetPriceButton />
         </div>
       </section>
@@ -357,7 +359,7 @@ export default function CouchCleaningLandingPage() {
       <FAQSection />
 
       {/* 10. The ask */}
-      <section className="mx-auto mb-16 max-w-6xl px-4">
+      <section className="mx-auto mb-16 max-w-6xl">
         <CTA
           title="Send a photo of your couch. Get the exact price."
           lead="You know the price before anyone comes to your home."
