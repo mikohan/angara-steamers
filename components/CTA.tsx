@@ -7,7 +7,15 @@ import { cn } from "@/lib/utils";
 import { submitQuoteRequest } from "@/app/api/email/actions";
 import BeforeImage from "@/public/images/before-after-1.jpg";
 
-function CTAForm({ className }: { className?: string }) {
+// `title` and `lead` let a landing page put its own words in this block.
+// Left out, the block shows its usual text. The look does not change.
+type CTAProps = {
+  className?: string;
+  title?: React.ReactNode;
+  lead?: React.ReactNode;
+};
+
+function CTAForm({ className, title, lead }: CTAProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [phone, setPhone] = useState("");
 
@@ -133,12 +141,20 @@ function CTAForm({ className }: { className?: string }) {
                 className="w-full flex flex-col gap-6"
               >
                 <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                  Exact price before we start. Re-clean on the spot before we
-                  leave.
+                  {title ?? (
+                    <>
+                      Exact price before we start. Re-clean on the spot before
+                      we leave.
+                    </>
+                  )}
                 </h2>
                 <p className="text-xl text-muted">
-                  Deep steam clean, <strong>safe for kids and pets</strong> the
-                  same day.
+                  {lead ?? (
+                    <>
+                      Deep steam clean, <strong>safe for kids and pets</strong>{" "}
+                      the same day.
+                    </>
+                  )}
                 </p>
                 <form
                   action={handleSubmit}
@@ -202,10 +218,10 @@ function CTAForm({ className }: { className?: string }) {
   );
 }
 
-export function CTA({ className }: { className?: string }) {
+export function CTA(props: CTAProps) {
   return (
     <Suspense fallback={null}>
-      <CTAForm className={className} />
+      <CTAForm {...props} />
     </Suspense>
   );
 }

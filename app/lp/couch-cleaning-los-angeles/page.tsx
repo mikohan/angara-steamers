@@ -1,33 +1,35 @@
 // Landing page for the job "Get my couch clean again" (dirt and stains).
-// Built on the design system: Notion "Design system: angarasteamers.com".
-// Plan and structure: Notion "New lead campaign: one job to be done".
+// Built from the main page's own blocks, unchanged in look, in the order of
+// the customer story. Story blocks the main page does not have are written
+// here in the same style. Plan: Notion "New lead campaign: one job to be done".
 // Prices come from data/prices.ts, the same list as angarasteamers.com/prices.
 import { Metadata } from "next";
 import Image from "next/image";
-import {
-  BeforeAfter,
-  Photo,
-  PriceList,
-  Questions,
-  ReviewCard,
-  Stars,
-  VideoPlaceholder,
-} from "@/components/ds/parts";
-import { LeadForm } from "@/components/ds/LeadForm";
-import { DsStickyBar, DsTopBar } from "@/components/ds/LpBars";
+import { Hero } from "@/components/Hero";
+import { Testimonials } from "@/components/Testimonials";
+import { VideoReviews } from "@/components/oldComponents/VideoReviews";
+import SafeShampoos from "@/components/SafeShampoos";
+import { SectionWrapper } from "@/components/common/SectionWrapper";
+import { FAQSection } from "@/components/FAQSection";
+import { CTA } from "@/components/CTA";
+import { PriceCard } from "@/components/PriceCard";
+import { QuoteDialog } from "@/components/QuoteDialog";
+import { ButtonShiny } from "@/components/common/ButtonShiny";
+import { LpTopBar } from "@/components/lp/LpTopBar";
+import { LpStickyBar } from "@/components/lp/LpStickyBar";
+import { LpCartBar } from "@/components/lp/LpCartBar";
 import { LpFooter } from "@/components/lp/LpFooter";
 import { prices } from "@/data/prices";
-import { testimonials } from "@/data/data";
 import HuntingtonBefore from "@/public/images/lp/couch/huntington-beach-before.webp";
 import HuntingtonAfter from "@/public/images/lp/couch/huntington-beach-after.webp";
-import HuntingtonHalf from "@/public/images/lp/couch/huntington-beach-half-cleaned.webp";
+import HuntingtonHalfTall from "@/public/images/lp/couch/huntington-beach-half-cleaned-tall.webp";
 import WestCovinaBefore from "@/public/images/lp/couch/west-covina-before.webp";
 import WestCovinaAfter from "@/public/images/lp/couch/west-covina-after.webp";
 
 const PATH = "/lp/couch-cleaning-los-angeles";
 const TITLE = "Couch Cleaning in Los Angeles | Angara Steamers";
 const DESCRIPTION =
-  "Couch cleaning in Los Angeles that gets the dirt and stains out. See the price for your couch before we come.";
+  "Couch cleaning in Los Angeles that gets the dirt and stains out. Send a photo of your couch and get the exact price.";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -46,8 +48,14 @@ export const metadata: Metadata = {
   },
 };
 
-const FORM = "#get-price";
 const BUTTON = "Get my exact price";
+
+// Real Google reviews that talk about a couch.
+const COUCH_REVIEWS = ["Luis Ortiz", "Betsy Brooks", "Dias Sarbay"];
+
+const couchPrices = prices.filter((p) =>
+  ["Sofas", "L-Shaped Couch", "Large Sectional"].includes(p.category),
+);
 
 // Website price for one couch type. Fails the build if the list changes,
 // so the page can never show a price that is not on the website.
@@ -57,29 +65,13 @@ function websitePrice(category: string, item: string): number {
   return found.priceAfter;
 }
 
-// Plain names for the couch rows. The prices themselves come from the list.
-const COUCH_TYPES: [category: string, item: string, name: string, note: string][] = [
-  ["Sofas", "Love Seat", "Loveseat", "2 seats"],
-  ["Sofas", "3 seat Sofa", "3-seat sofa", "3 seats"],
-  ["L-Shaped Couch", "3-4 Seater", "Small L-shape", "3 to 4 seats"],
-  ["L-Shaped Couch", "5-6 seater", "L-shape", "5 to 6 seats"],
-  ["Large Sectional", "7-8 Seater", "Sectional", "7 to 8 seats"],
-  ["Large Sectional", "9+ Seater", "Large sectional", "9 or more seats"],
-];
-
-const couchRows = COUCH_TYPES.map(([category, item, name, note]) => ({
-  name,
-  note,
-  price: websitePrice(category, item),
-}));
-
 const steps = [
   {
-    title: "Send a photo of your couch",
-    text: "Fill in the form. We text you, and you reply with a photo.",
+    title: "Send a photo",
+    text: "Tap “Get my exact price” and leave your number. We text you, and you reply with a photo of your couch.",
   },
   {
-    title: "Get the price",
+    title: "Get your exact price",
     text: "We send you the price for your couch. It does not change at your door.",
   },
   {
@@ -88,267 +80,292 @@ const steps = [
   },
 ];
 
-const questions = [
-  {
-    q: "How long does the couch take to dry?",
-    a: "5 to 10 hours. Fans cost $49 and bring it down to 1 to 3 hours.",
-  },
-  {
-    q: "Do you clean my fabric?",
-    a: "Yes, we clean any fabric.",
-  },
-  {
-    q: "Is this the full price?",
-    a: "Yes. The price for your couch type is the full price for cleaning it. Pet hair removal and pill removal are $50 each, and only if you want them.",
-  },
-];
-
-// Real Google reviews that talk about a couch.
-const REVIEWERS = ["Luis Ortiz", "Betsy Brooks", "Dias Sarbay"];
-
-// Button that jumps to the form on the first screen.
-function Cta() {
+// The site's own main button, opening the site's own quote form.
+function GetPriceButton() {
   return (
-    <div>
-      <a href={FORM} className="btn-primary w-full sm:w-auto">
-        {BUTTON}
-      </a>
+    <QuoteDialog>
+      <ButtonShiny
+        text={BUTTON}
+        size="lg"
+        className="rounded-full px-8 text-white text-lg font-bold"
+      />
+    </QuoteDialog>
+  );
+}
+
+// Text next to a photo, in the look of the main page's sections.
+function StoryBlock({
+  title,
+  children,
+  image,
+  alt,
+  caption,
+  flip = false,
+}: {
+  title: string;
+  children: React.ReactNode;
+  image: typeof HuntingtonBefore;
+  alt: string;
+  caption: string;
+  flip?: boolean;
+}) {
+  return (
+    <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2 md:gap-12">
+      <div className={flip ? "md:order-2" : undefined}>
+        <h2 className="heading-h2">{title}</h2>
+        <div className="mt-6 space-y-4 text-lg text-muted md:text-xl">
+          {children}
+        </div>
+      </div>
+      <figure className={flip ? "md:order-1" : undefined}>
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl shadow-2xl">
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            sizes="(max-width: 768px) 100vw, 560px"
+            className="object-cover"
+          />
+        </div>
+        <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
+      </figure>
     </div>
   );
 }
 
-function SectionHead({ title, lead }: { title: string; lead?: string }) {
+function BeforeAfterPair({
+  before,
+  after,
+  beforeAlt,
+  afterAlt,
+  couch,
+  city,
+  price,
+}: {
+  before: typeof HuntingtonBefore;
+  after: typeof HuntingtonBefore;
+  beforeAlt: string;
+  afterAlt: string;
+  couch: string;
+  city: string;
+  price: number;
+}) {
+  const photos = [
+    { src: before, alt: beforeAlt, label: "Before" },
+    { src: after, alt: afterAlt, label: "After" },
+  ];
   return (
-    <div className="ds-stack max-w-2xl">
-      <h2 className="ds-title">{title}</h2>
-      {lead && <p className="ds-lead">{lead}</p>}
-    </div>
+    <figure>
+      <div className="grid grid-cols-2 gap-2">
+        {photos.map((p) => (
+          <div
+            key={p.label}
+            className="relative aspect-4/3 overflow-hidden rounded-2xl shadow-md"
+          >
+            <Image
+              src={p.src}
+              alt={p.alt}
+              fill
+              sizes="(max-width: 768px) 50vw, 280px"
+              className="object-cover"
+            />
+            <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
+              {p.label}
+            </span>
+          </div>
+        ))}
+      </div>
+      <figcaption className="mt-3 flex items-baseline justify-between gap-4">
+        <span>
+          <span className="block text-lg font-bold">{couch}</span>
+          <span className="block text-sm text-muted">{city}</span>
+        </span>
+        <span className="text-2xl font-black text-primary">${price}</span>
+      </figcaption>
+    </figure>
   );
 }
 
 export default function CouchCleaningLandingPage() {
   const sofaPrice = websitePrice("Sofas", "3 seat Sofa");
   const smallLShapePrice = websitePrice("L-Shaped Couch", "3-4 Seater");
-  const reviews = testimonials.filter((t) => REVIEWERS.includes(t.userName));
 
   return (
-    <div className="light pb-24 md:pb-0">
-      <DsTopBar formHref={FORM} button={BUTTON} />
+    <div className="mx-auto">
+      <LpTopBar />
 
-      {/* 1. First screen: what we do, proof, the form. No price list here. */}
-      <section className="ds-container pb-16 pt-8 md:pb-24 md:pt-16">
-        <div className="grid items-start gap-8 md:grid-cols-2 md:gap-12">
-          <div className="ds-group">
-            <div className="ds-stack">
-              <span className="ds-label">Angara Steamers · Los Angeles</span>
-              <h1 className="ds-display">
-                Couch cleaning in Los Angeles that gets the dirt and stains out
-              </h1>
-              <p className="ds-lead">
-                We clean your couch at your home. You know the price before we
-                come.
-              </p>
-              <Stars />
-            </div>
-            <div id="get-price" className="scroll-mt-20">
-              <LeadForm
-                title="Get the exact price for your couch"
-                button={BUTTON}
-                idPrefix="top"
-              />
-            </div>
+      {/* 1. First screen: the picture that makes a person see their own couch */}
+      <section className="px-4">
+        <Hero
+          video={false}
+          heroImage={HuntingtonHalfTall.src}
+          showProcessButton={false}
+          ctaText={BUTTON}
+          header="Couch cleaning in Los Angeles that gets the dirt and stains out"
+          subheader="This is one cushion with half of it cleaned. Send a photo of your couch and get the exact price."
+        />
+      </section>
+
+      {/* 2. The situation: it happened slowly */}
+      <SectionWrapper>
+        <StoryBlock
+          title="It did not happen in one day"
+          image={HuntingtonBefore}
+          alt="Cream 3-seat sofa with brown stains on the back cushion"
+          caption="A 3-seat sofa in Huntington Beach, before cleaning."
+        >
+          <p>
+            Nobody spilled a glass of wine on it. It happened slowly. The kids
+            ate on it and the dog slept on it, and you stopped seeing it.
+          </p>
+          <p>
+            Then one day you looked at it, and it was not the couch you
+            bought.
+          </p>
+        </StoryBlock>
+      </SectionWrapper>
+
+      {/* 3. The failed try */}
+      <section className="py-16 md:py-24">
+        <StoryBlock
+          flip
+          title="You already tried to fix it"
+          image={WestCovinaBefore}
+          alt="Light gray L-shaped couch with dried rings on the chaise"
+          caption="Dried rings on a couch in West Covina, before cleaning."
+        >
+          <p>
+            You used dish soap, a spray from the store or a small machine. The
+            spot got wet and you waited. When it dried, there was a ring, and
+            the ring was bigger than the stain.
+          </p>
+          <p>
+            A spray wets the top of the fabric, and the dirt stays inside. We
+            wash the fabric with hot water and pull the water and the dirt
+            back out.
+          </p>
+        </StoryBlock>
+      </section>
+
+      {/* 4. The new couch thought, next to the prices */}
+      <section className="bg-primary/10 py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="heading-h2">Thinking about a new couch?</h2>
+          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+            You know what your couch cost. This is what it costs to clean it.
+          </p>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {couchPrices.map((p) => (
+              <PriceCard key={p.item} {...p} />
+            ))}
           </div>
-          <VideoPlaceholder />
+          <LpCartBar />
         </div>
       </section>
 
-      {/* 2. Proof: real jobs, before and after */}
-      <section className="ds-section bg-surface">
-        <div className="ds-container ds-group">
-          <SectionHead
-            title="Couches we cleaned"
-            lead="These photos are from our own jobs."
-          />
-          <div className="grid gap-8 md:grid-cols-2">
-            <BeforeAfter
+      {/* 5. The fear, "it will not come out": the stain check */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-3xl px-4 text-center">
+          <h2 className="heading-h2">
+            Afraid the stains will not come out?
+          </h2>
+          <div className="mt-6 space-y-4 text-lg text-muted md:text-xl">
+            <p>
+              Before he starts, the technician looks at every stain with you.
+              He tells you which will come out, which will fade and which will
+              stay.
+            </p>
+            <p className="font-bold text-foreground">
+              If he says a stain will come out and it is still there at the
+              end, that piece is free.
+            </p>
+          </div>
+          <div className="mt-10 flex justify-center">
+            <GetPriceButton />
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Safe for kids and pets */}
+      <SectionWrapper>
+        <SafeShampoos />
+      </SectionWrapper>
+
+      {/* 7. Proof: real jobs, then reviews */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="heading-h2">Couches we cleaned</h2>
+          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+            These photos are from our own jobs.
+          </p>
+          <div className="mt-10 grid gap-10 md:grid-cols-2">
+            <BeforeAfterPair
+              before={HuntingtonBefore}
+              after={HuntingtonAfter}
+              beforeAlt="Cream 3-seat sofa with brown stains on the back cushion before cleaning"
+              afterAlt="The same cream 3-seat sofa in Huntington Beach after cleaning"
               couch="3-seat sofa"
               city="Huntington Beach"
               price={sofaPrice}
-              before={
-                <Image
-                  src={HuntingtonBefore}
-                  alt="Cream 3-seat sofa with brown stains on the back cushion before cleaning"
-                  fill
-                  sizes="(min-width: 768px) 280px, 50vw"
-                  className="object-cover"
-                />
-              }
-              after={
-                <Image
-                  src={HuntingtonAfter}
-                  alt="The same cream 3-seat sofa in Huntington Beach after cleaning"
-                  fill
-                  sizes="(min-width: 768px) 280px, 50vw"
-                  className="object-cover"
-                />
-              }
             />
-            <BeforeAfter
+            <BeforeAfterPair
+              before={WestCovinaBefore}
+              after={WestCovinaAfter}
+              beforeAlt="Light gray L-shaped couch with dried rings on the chaise before cleaning"
+              afterAlt="The same light gray L-shaped couch in West Covina after cleaning"
               couch="Small L-shape, 3 to 4 seats"
               city="West Covina"
               price={smallLShapePrice}
-              before={
-                <Image
-                  src={WestCovinaBefore}
-                  alt="Light gray L-shaped couch with dried rings on the chaise before cleaning"
-                  fill
-                  sizes="(min-width: 768px) 280px, 50vw"
-                  className="object-cover"
-                />
-              }
-              after={
-                <Image
-                  src={WestCovinaAfter}
-                  alt="The same light gray L-shaped couch in West Covina after cleaning"
-                  fill
-                  sizes="(min-width: 768px) 280px, 50vw"
-                  className="object-cover"
-                />
-              }
             />
           </div>
-          <Cta />
         </div>
       </section>
 
-      {/* 3. The main fear, "it will not come out": the stain check */}
-      <section className="ds-section">
-        <div className="ds-container ds-stack max-w-2xl">
-          <h2 className="ds-title">We check every stain before we start</h2>
-          <p className="ds-body">
-            Before he starts, the technician looks at every stain with you. He
-            tells you which will come out, which will fade and which will
-            stay.
-          </p>
-          <p className="ds-body font-semibold">
-            If he says a stain will come out and it is still there at the end,
-            that piece is free.
-          </p>
+      <SectionWrapper>
+        <Testimonials only={COUCH_REVIEWS} />
+      </SectionWrapper>
+
+      <section className="mb-16">
+        <VideoReviews />
+      </section>
+
+      {/* 8. How it works */}
+      <section className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+        <h2 className="heading-h2">How it works</h2>
+        <ol className="mt-10 grid gap-4 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li
+              key={s.title}
+              className="flex gap-4 rounded-2xl border border-muted/20 p-5 md:block"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-lg font-bold md:mt-4">{s.title}</h3>
+                <p className="mt-1 text-muted">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10 flex justify-center">
+          <GetPriceButton />
         </div>
       </section>
 
-      {/* 4. Pain point: "I tried myself and made it worse" */}
-      <section className="ds-section bg-surface">
-        <div className="ds-container grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <div className="ds-group max-w-xl">
-            <div className="ds-stack">
-              <h2 className="ds-title">Tried it yourself?</h2>
-              <p className="ds-body">
-                A store spray often leaves a ring around the spot. It wets the
-                top of the fabric, and the dirt stays inside.
-              </p>
-              <p className="ds-body">
-                We wash the fabric with hot water and pull the water and the
-                dirt back out. The photo shows one cushion with only half of
-                it cleaned.
-              </p>
-            </div>
-            <Cta />
-          </div>
-          <figure className="ds-stack">
-            <Photo>
-              <Image
-                src={HuntingtonHalf}
-                alt="Cream seat cushion with one half cleaned and a clear line between the clean and the dirty side"
-                fill
-                sizes="(min-width: 768px) 560px, 100vw"
-                className="object-cover"
-              />
-            </Photo>
-            <figcaption className="ds-small">
-              One cushion, half cleaned. Huntington Beach.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+      {/* 9. Questions */}
+      <FAQSection />
 
-      {/* 5. How it works */}
-      <section className="ds-section">
-        <div className="ds-container ds-group">
-          <SectionHead title="How it works" />
-          <ol className="grid gap-4 md:grid-cols-3">
-            {steps.map((step, i) => (
-              <li key={step.title} className="ds-card ds-stack">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-white">
-                  {i + 1}
-                </span>
-                <h3 className="ds-body font-bold">{step.title}</h3>
-                <p className="ds-body text-muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 6. Prices, with the clean-or-replace thought */}
-      <section className="ds-section bg-surface">
-        <div className="ds-container grid items-start gap-8 md:grid-cols-2 md:gap-12">
-          <div className="ds-group">
-            <SectionHead
-              title="What it costs"
-              lead="You know what your couch cost. This is what it costs to clean it."
-            />
-            <div className="hidden md:block">
-              <Cta />
-            </div>
-          </div>
-          <div className="ds-group">
-            <PriceList items={couchRows} />
-            <div className="md:hidden">
-              <Cta />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Reviews */}
-      <section className="ds-section">
-        <div className="ds-container ds-group">
-          <div className="ds-stack">
-            <h2 className="ds-title">What customers say</h2>
-            <Stars />
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {reviews.map((r) => (
-              <ReviewCard key={r.userName} name={r.userName} text={r.text} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Questions */}
-      <section className="ds-section bg-surface">
-        <div className="ds-container ds-group">
-          <SectionHead title="Questions" />
-          <div className="max-w-2xl">
-            <Questions items={questions} />
-          </div>
-        </div>
-      </section>
-
-      {/* 9. The form again */}
-      <section className="ds-section">
-        <div className="ds-container grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <SectionHead
-            title="Get the exact price for your couch"
-            lead="Send the form and we will text you. You reply with a photo and get your price."
-          />
-          <LeadForm title="Your details" button={BUTTON} idPrefix="bottom" />
-        </div>
+      {/* 10. The ask */}
+      <section className="mx-auto mb-16 max-w-6xl px-4">
+        <CTA
+          title="Send a photo of your couch. Get the exact price."
+          lead="You know the price before anyone comes to your home."
+        />
       </section>
 
       <LpFooter />
-      <DsStickyBar formHref={FORM} button={BUTTON} />
+      <LpStickyBar />
     </div>
   );
 }
