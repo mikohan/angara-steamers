@@ -52,8 +52,8 @@
     --background: oklch(98% 0.01 var(--base-hue));
     --surface: #ffffff;
     --foreground: oklch(12% 0.03 var(--base-hue));
-    /* The one brand color: #3F91EE. */
-    --primary: #3f91ee;
+    /* Old pages keep this blue until they are moved to the design system. */
+    --primary: oklch(57% 0.145 var(--base-hue));
     /* Darker shade of the same blue, for small blue text and links. */
     --primary-800: oklch(43% 0.103 var(--base-hue));
     --muted: oklch(45% 0.02 var(--base-hue));
@@ -65,14 +65,16 @@
     --background: oklch(12% 0.03 var(--base-hue));
     --surface: oklch(17% 0.03 var(--base-hue));
     --foreground: oklch(98% 0.01 var(--base-hue));
-    --primary: #3f91ee;
+    --primary: oklch(65% 0.16 var(--base-hue));
     --primary-800: oklch(86% 0.052 var(--base-hue));
     --muted: oklch(70% 0.02 var(--base-hue));
     --line: oklch(98% 0.01 var(--base-hue) / 0.14);
     --price-green: oklch(0.579 0.179 145);
   }
 
+  /* Design system pages (wrapped in .light) use the one brand blue: #3F91EE. */
   .light {
+    --primary: #3f91ee;
     color-scheme: light;
     background: var(--background);
     color: var(--foreground);
