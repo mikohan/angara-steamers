@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import "./styles/buttons.css";
 import "./globals.css";
 import { LoadingBar } from "@/components/common/LoadingBar";
@@ -17,8 +17,9 @@ import ScrollToTop from "@/components/common/ScrollToTop";
 
 const GTM = process.env.NEXT_PUBLIC_GTM || "GTM-TJF7Q4JF";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Design system: Inter is the one font for the site, videos and covers.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -63,7 +64,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
       <GoogleTagManager gtmId={GTM} />
       <body className="min-h-full flex flex-col">
