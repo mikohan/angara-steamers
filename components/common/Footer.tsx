@@ -1,9 +1,13 @@
 import Link from "next/link";
-import { ServiceHub } from "@/types";
+import { LocationPage, ServiceHub } from "@/types";
+import { fetchStrapiAll } from "@/lib/strapi";
+import { isLiveLocation } from "@/lib/live-locations";
 import { STATIC_PAGES } from "@/data/links";
 import { WaveDivider } from "./WaveDivider";
 
 // Main city pages (LA County + Orange County). Full list on /locations.
+// Only live cities are shown: a city with no published job is offline (404),
+// and a footer link to it puts a 404 on every page of the site.
 const FOOTER_AREAS = [
   { slug: "downtown-los-angeles", name: "Downtown Los Angeles" },
   { slug: "santa-monica", name: "Santa Monica" },
@@ -23,7 +27,14 @@ interface FooterProps {
   navItems: ServiceHub[];
 }
 
-export function Footer({ navItems }: FooterProps) {
+export async function Footer({ navItems }: FooterProps) {
+  const locations = await fetchStrapiAll<LocationPage>("location-pages", {
+    fields: ["slug"],
+    populate: { projects: { fields: ["slug"] } },
+  });
+  const live = new Set(locations.filter(isLiveLocation).map((l) => l.slug));
+  const areas = FOOTER_AREAS.filter((a) => live.has(a.slug));
+
   return (
     <footer className="relative pt-16 md:pt-32 px-12 md:px-4">
       <div className="absolute top-0 left-0 -z-10 h-[30%] w-full bg-linear-180 from-primary/20 to-background"></div>
@@ -82,7 +93,7 @@ export function Footer({ navItems }: FooterProps) {
             Service Areas
           </h3>
           <nav className="flex flex-col gap-2">
-            {FOOTER_AREAS.map((a) => (
+            {areas.map((a) => (
               <Link
                 key={a.slug}
                 href={`/locations/${a.slug}`}
