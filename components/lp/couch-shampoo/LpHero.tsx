@@ -83,7 +83,7 @@ function LpHero({
             <h1 className="mt-4 md:mt-12 text-3xl md:text-6xl font-bold tracking-tight">
               {h1}
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mt-4 md:mt-8">
+            <p className="text-lg md:text-xl text-muted mt-4 md:mt-8">
               {h2}
             </p>
 
@@ -141,7 +141,7 @@ function LpHero({
               )}
             </div>
             {ctaNote && (
-              <p className="mt-3 w-full text-center text-sm text-muted-foreground md:text-left">
+              <p className="mt-3 w-full text-center text-sm text-muted md:text-left">
                 {ctaNote}
               </p>
             )}
