@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { GoogleStars } from "@/components/oldComponents/GoogleStars";
 import { BUSINESS_CONFIG } from "@/data/business-config";
-import { AvatarGroup } from "@/components/oldComponents/AvatarGroup";
+import { AvatarGroup } from "@/components/lp/couch-shampoo/AvatarGroup";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 import {
@@ -35,6 +35,8 @@ interface IProps {
   ctaText?: string; // main button text; ButtonShiny default when omitted
   showProcessButton?: boolean; // "Watch Our Process" button (image hero only)
   starsLabel?: string; // text next to the stars; the site rating when omitted
+  rating?: string; // number next to the stars, for example "5.0"; the site rating when omitted
+  avatarsExtra?: string; // text in the last circle of the photo row, for example "+8"
   ctaNote?: string; // small line under the main button
   tags?: string[]; // short labels shown on the photo or video
 }
@@ -50,6 +52,8 @@ function LpHero({
   starsLabel,
   ctaNote,
   tags,
+  rating,
+  avatarsExtra,
 }: IProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -71,10 +75,10 @@ function LpHero({
       <div className="md:flex justify-center w-full items-center gap-12">
         <div className="md:flex-1">
           <div className="inline-flex gap-2 w-full justify-center md:justify-start">
-            {!starsLabel && <AvatarGroup />}
+            {!starsLabel && <AvatarGroup extra={avatarsExtra} />}
             <GoogleStars
               starsCount={5}
-              rating={starsLabel ?? BUSINESS_CONFIG.rating}
+              rating={starsLabel ?? rating ?? BUSINESS_CONFIG.rating}
               text=""
             />
           </div>
