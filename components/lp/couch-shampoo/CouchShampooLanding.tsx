@@ -165,8 +165,9 @@ export async function CouchShampooLanding({
       <LpTopBar />
 
       {/* 1. First screen. The review line is the site's own: customer photos,
-          five stars and the rating (Vlad, Dec 9, 2026). */}
-      <section>
+          five stars and the rating (Vlad, Dec 9, 2026).
+          data-google-reviews says where the numbers came from: "live" or "fallback". */}
+      <section data-google-reviews={reviews.live ? "live" : "fallback"}>
         <LpHero
           className="max-w-6xl md:px-4"
           video={heroVideo}
