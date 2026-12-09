@@ -261,50 +261,63 @@ export function CouchShampooLanding({
         </div>
       </section>
 
-      {/* 5. Fixed price guarantee: what is in the price */}
-      <section className="py-16 md:py-24">
+      {/* 5. Fixed price guarantee: what is in the price, and what costs extra.
+          Desktop: two panels side by side. Phones: one card, like a receipt,
+          with the included items on top and the add-ons under a dashed line. */}
+      <section id="fixed-price" className="py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="heading-h2">Fixed price guarantee.</h2>
           <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
             We set your price before the visit. That is the price you pay. It
             does not change at your door.
           </p>
-          <h3 className="mt-10 text-xl font-bold">
-            Every couch cleaning includes:
-          </h3>
-          <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {INCLUDED.map((item) => (
-              <li
-                key={item.title}
-                className="flex gap-4 rounded-2xl bg-background p-5 shadow-md"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-white">
-                  <Check className="h-5 w-5" aria-hidden />
-                </span>
-                <div>
-                  <h4 className="text-lg font-bold">{item.title}</h4>
-                  <p className="mt-1 text-muted">{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-10 text-xl font-bold">Only if you ask</h3>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-3">
-            {EXTRAS.map((e) => (
-              <li
-                key={e.name}
-                className="flex items-baseline justify-between gap-4 rounded-2xl bg-background p-5 shadow-md"
-              >
-                <span className="text-lg font-bold">{e.name}</span>
-                <span className="text-2xl font-black text-primary">
-                  ${e.price}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-muted">
-            Your couch dries on its own in 5 to 10 hours. Fans make it faster.
-          </p>
+
+          <div className="mt-10 overflow-hidden rounded-2xl bg-background shadow-md md:grid md:grid-cols-5 md:gap-6 md:overflow-visible md:rounded-none md:bg-transparent md:shadow-none">
+            {/* Included */}
+            <div className="p-5 md:col-span-3 md:rounded-2xl md:bg-background md:p-8 md:shadow-md">
+              <h3 className="text-sm font-bold uppercase tracking-wide text-primary">
+                Included in your price
+              </h3>
+              <ul className="mt-4 divide-y divide-foreground/10">
+                {INCLUDED.map((item) => (
+                  <li key={item.title} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                      <Check className="h-4 w-4" aria-hidden />
+                    </span>
+                    <div>
+                      <h4 className="text-lg font-bold">{item.title}</h4>
+                      <p className="mt-1 text-muted">{item.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Add-ons */}
+            <div className="border-t-2 border-dashed border-foreground/20 bg-primary/5 p-5 md:col-span-2 md:self-start md:rounded-2xl md:border-2 md:p-8">
+              <h3 className="text-sm font-bold uppercase tracking-wide text-muted">
+                Add-ons, only if you ask
+              </h3>
+              <ul className="mt-4 divide-y divide-foreground/10">
+                {EXTRAS.map((e) => (
+                  <li
+                    key={e.name}
+                    className="flex items-baseline justify-between gap-4 py-4 first:pt-0"
+                  >
+                    <span className="text-lg font-bold">{e.name}</span>
+                    <span className="text-xl font-black tabular-nums text-foreground">
+                      +${e.price}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm text-muted">
+                Your couch dries on its own in 5 to 10 hours. Fans make it
+                faster.
+              </p>
+            </div>
+          </div>
+
           <p className="mt-8 text-lg font-bold text-foreground md:text-xl">
             You pay after the job, when you have seen the couch.
           </p>
