@@ -172,10 +172,7 @@ export function CouchShampooLanding({
           header={`Sofa and Couch Shampoo at Your Home in ${city}`}
           subheader={`We wash the stains, the dirt and the smell out. Fixed price, from $${FROM_PRICE}. ${GUARANTEE}`}
           ctaNote="We text you in minutes."
-          tags={[
-            { text: "Safe for kids and pets", icon: "leaf" },
-            { text: "Insured and bonded", icon: "shield" },
-          ]}
+          tags={["Safe for kids and pets", "Insured and bonded"]}
         />
       </section>
 
