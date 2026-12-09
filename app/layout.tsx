@@ -12,6 +12,8 @@ import { NavbarClient } from "@/components/NavbarClient";
 import { Footer } from "@/components/common/Footer";
 import { HideOnPaths } from "@/components/common/HideOnPaths";
 import { NO_CHROME_PATHS } from "@/data/landing";
+import { getGoogleReviews } from "@/lib/google-reviews";
+import { GoogleReviewsProvider } from "@/components/common/GoogleReviewsProvider";
 import { STATIC_PAGES } from "@/data/links";
 import ScrollToTop from "@/components/common/ScrollToTop";
 
@@ -55,11 +57,14 @@ const navData: StrapiResponse<ServiceHub> = await fetchStrapi("service-hubs", {
   populate: ["service_pages"],
 });
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Google rating and review count, read once a day, for every page.
+  const googleReviews = await getGoogleReviews();
+
   return (
     <html
       lang="en"
@@ -70,6 +75,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <LoadingBar />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <GoogleReviewsProvider value={googleReviews}>
           <SmoothScroll>
             <HideOnPaths paths={NO_CHROME_PATHS}>
               <NavbarClient
@@ -84,6 +90,7 @@ export default function RootLayout({
             {/* On every page. Landing pages get it above their bottom bar. */}
             <ScrollToTop raisedOnPaths={NO_CHROME_PATHS} />
           </SmoothScroll>
+          </GoogleReviewsProvider>
         </ThemeProvider>
         <div id="portal-root"></div>
       </body>

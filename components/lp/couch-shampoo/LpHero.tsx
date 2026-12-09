@@ -6,8 +6,7 @@
 
 import { useState } from "react";
 import { GoogleStars } from "@/components/oldComponents/GoogleStars";
-import { BUSINESS_CONFIG } from "@/data/business-config";
-import { AvatarGroup } from "@/components/lp/couch-shampoo/AvatarGroup";
+import { AvatarGroup } from "@/components/oldComponents/AvatarGroup";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 import {
@@ -25,6 +24,8 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { cn } from "@/lib/utils";
 import { ButtonShiny } from "@/components/common/ButtonShiny";
 import { QuoteDialog } from "@/components/QuoteDialog";
+import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider";
+import { ratingLabel } from "@/lib/google-reviews";
 
 interface IProps {
   className?: string;
@@ -35,8 +36,6 @@ interface IProps {
   ctaText?: string; // main button text; ButtonShiny default when omitted
   showProcessButton?: boolean; // "Watch Our Process" button (image hero only)
   starsLabel?: string; // text next to the stars; the site rating when omitted
-  rating?: string; // number next to the stars, for example "5.0"; the site rating when omitted
-  avatarsExtra?: string; // text in the last circle of the photo row, for example "+8"
   ctaNote?: string; // small line under the main button
   tags?: string[]; // short labels shown on the photo or video
 }
@@ -52,10 +51,9 @@ function LpHero({
   starsLabel,
   ctaNote,
   tags,
-  rating,
-  avatarsExtra,
 }: IProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const googleReviews = useGoogleReviews();
 
   const h1 = header
     ? header
@@ -75,10 +73,10 @@ function LpHero({
       <div className="md:flex justify-center w-full items-center gap-12">
         <div className="md:flex-1">
           <div className="inline-flex gap-2 w-full justify-center md:justify-start">
-            {!starsLabel && <AvatarGroup extra={avatarsExtra} />}
+            {!starsLabel && <AvatarGroup />}
             <GoogleStars
               starsCount={5}
-              rating={starsLabel ?? rating ?? BUSINESS_CONFIG.rating}
+              rating={starsLabel ?? ratingLabel(googleReviews.rating)}
               text=""
             />
           </div>

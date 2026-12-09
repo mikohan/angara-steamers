@@ -1,8 +1,10 @@
+"use client";
 import Image from "next/image";
+import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider";
+import { ratingLabel } from "@/lib/google-reviews";
 import Star from "@/public/oldMedia/couch/star.svg";
 import BriannaVilla from "@/public/oldMedia/couch/avatars/brianna-villa.png";
 import BankrollBombshell from "@/public/oldMedia/couch/avatars/bankroll-bombshell.png";
-import { BUSINESS_CONFIG } from "@/data/business-config";
 
 // Google rating badge: real Angara reviewers' faces (the ones with photos), stars, rating and a
 // link to the Google Business Profile.
@@ -17,6 +19,7 @@ export function GoogleRatingBadge({
   const gmb =
     process.env.NEXT_PUBLIC_COMPANY_GMB || "https://www.google.com/maps?cid=3436468599603043178";
   const faces = [BriannaVilla, BankrollBombshell];
+  const { rating } = useGoogleReviews();
 
   return (
     <a
@@ -45,7 +48,7 @@ export function GoogleRatingBadge({
             ))}
           </span>
           <span className="text-sm font-bold text-foreground">
-            {BUSINESS_CONFIG.rating}
+            {ratingLabel(rating)}
           </span>
           <span className="text-sm text-muted">on</span>
           {googleIcon ? (

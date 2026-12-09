@@ -39,9 +39,11 @@ export const BUSINESS_CONFIG = {
     "Professional fabric fiber maintenance",
     "Sanitization of heavily used home furniture",
   ],
-  // Real numbers from Angara Steamers' own Google Business Profile. Update as reviews come in.
+  // Fallback only. The site reads the live rating and review count from Google once a day
+  // (lib/google-reviews.ts). These two are shown when Google does not answer.
+  // Checked by hand on Dec 9, 2026.
   rating: "5.0",
-  review_count: "2",
+  review_count: "11",
   priceRange: "$$",
   // City pages outside our service area (LA County + Orange County): hidden and redirected.
   hidden_locations: ["riverside", "rancho-cucamonga"],

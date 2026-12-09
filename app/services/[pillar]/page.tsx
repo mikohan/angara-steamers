@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { ServiceGrid } from "@/components/ServiseGrid";
 import { Testimonials } from "@/components/Testimonials";
 import { generateHubSeo } from "@/data/meta-data/meta-services";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { fetchStrapi } from "@/lib/strapi";
 import { StrapiResponse, ServiceHub } from "@/types";
 import { notFound } from "next/navigation";
@@ -85,7 +86,11 @@ export default async function ServicesPage({
   const servicesData = await response.data[0];
 
   const baseUrl = `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/services/${pillar}`;
-  const { jsonLd } = generateHubSeo(response, baseUrl);
+  const { jsonLd } = generateHubSeo(
+    response,
+    baseUrl,
+    await getGoogleReviews(),
+  );
 
   const breadcrumbSegments = [
     { label: "Home", path: "/" },

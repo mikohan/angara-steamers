@@ -3,10 +3,12 @@ import { BUSINESS_CONFIG } from "@/data/business-config";
 import { Metadata } from "next";
 import { strapiMedia } from "@/lib/utils";
 
+import { aggregateRatingSchema, GoogleReviews } from "@/lib/google-reviews";
 export function generateServicePageSeo(
   response: StrapiResponse<ServicePage>,
   baseUrl: string,
   states?: StrapiResponse<State>,
+  reviews?: GoogleReviews, // from getGoogleReviews(); the fallback numbers when omitted
 ) {
   const data = response.data[0];
   const canonical = baseUrl;
@@ -94,13 +96,7 @@ export function generateServicePageSeo(
         priceRange: "$$",
         description: data.meta_description,
         knowsAbout: BUSINESS_CONFIG.knowsAbout,
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: BUSINESS_CONFIG.rating,
-          reviewCount: BUSINESS_CONFIG.review_count,
-          bestRating: 5,
-          worstRating: 1,
-        },
+        aggregateRating: aggregateRatingSchema(reviews),
         areaServed: statesData.map((state) => ({
           "@type": "State",
           name: state.name,

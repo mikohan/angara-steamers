@@ -3,9 +3,11 @@ import { BUSINESS_CONFIG } from "@/data/business-config";
 import { Metadata } from "next";
 import { isImageMedia, strapiMedia } from "@/lib/utils";
 
+import { aggregateRatingSchema, GoogleReviews } from "@/lib/google-reviews";
 export function generateProjectPageSeo(
   response: StrapiResponse<Project>,
   baseUrl: string,
+  reviews?: GoogleReviews, // from getGoogleReviews(); the fallback numbers when omitted
 ) {
   if (!response?.data || response.data.length === 0) {
     return {
@@ -86,11 +88,7 @@ export function generateProjectPageSeo(
         priceRange: "$$",
         knowsAbout: BUSINESS_CONFIG.knowsAbout,
         openingHoursSpecification: BUSINESS_CONFIG.opening_hours,
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: BUSINESS_CONFIG.rating,
-          reviewCount: BUSINESS_CONFIG.review_count,
-        },
+        aggregateRating: aggregateRatingSchema(reviews),
         // Dynamically inject location/geo data if it exists
         ...(loc && {
           areaServed: { "@type": "City", name: loc.city_name },

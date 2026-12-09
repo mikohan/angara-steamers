@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { GoogleStars } from "./oldComponents/GoogleStars";
-import { BUSINESS_CONFIG } from "@/data/business-config";
 import { AvatarGroup } from "./oldComponents/AvatarGroup";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
@@ -21,6 +20,8 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { cn } from "@/lib/utils";
 import { ButtonShiny } from "./common/ButtonShiny";
 import { QuoteDialog } from "./QuoteDialog";
+import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider";
+import { ratingLabel } from "@/lib/google-reviews";
 
 interface IProps {
   className?: string;
@@ -42,6 +43,7 @@ function Hero({
   showProcessButton = true,
 }: IProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const googleReviews = useGoogleReviews();
 
   const h1 = header
     ? header
@@ -64,7 +66,7 @@ function Hero({
             <AvatarGroup />
             <GoogleStars
               starsCount={5}
-              rating={BUSINESS_CONFIG.rating}
+              rating={ratingLabel(googleReviews.rating)}
               text=""
             />
           </div>

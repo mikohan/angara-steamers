@@ -20,9 +20,11 @@ import { strapiMedia } from "@/lib/utils";
 // -------------------------------------
 // SEO GENERATOR (Accepts StrapiResponse)
 // -------------------------------------
+import { aggregateRatingSchema, GoogleReviews } from "@/lib/google-reviews";
 export function generateWeaponsGradeSeo(
   response: StrapiResponse<LocationPage>,
   baseUrl: string,
+  reviews?: GoogleReviews, // from getGoogleReviews(); the fallback numbers when omitted
 ) {
   const data = response.data[0];
   const canonical =
@@ -105,13 +107,7 @@ export function generateWeaponsGradeSeo(
       data.state?.name && { "@type": "State", name: data.state.name },
     ].filter(Boolean),
     sameAs: data.same_as ?? BUSINESS_CONFIG.same_as,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: BUSINESS_CONFIG.rating,
-      reviewCount: BUSINESS_CONFIG.review_count,
-      bestRating: 5,
-      worstRating: 1,
-    },
+    aggregateRating: aggregateRatingSchema(reviews),
   };
 
   // 3. FAQ

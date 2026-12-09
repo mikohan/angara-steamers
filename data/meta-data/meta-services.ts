@@ -1,9 +1,11 @@
 import { ServiceHub, ServicePage, StrapiResponse } from "@/types";
 import { BUSINESS_CONFIG } from "@/data/business-config";
 
+import { aggregateRatingSchema, GoogleReviews } from "@/lib/google-reviews";
 export function generateHubSeo(
   hub: StrapiResponse<ServiceHub>,
   baseUrl: string,
+  reviews?: GoogleReviews, // from getGoogleReviews(); the fallback numbers when omitted
 ) {
   // 1. Defensively check for data to prevent "Cannot read properties of undefined"
   if (!hub?.data || hub.data.length === 0) {
@@ -114,11 +116,7 @@ export function generateHubSeo(
           addressRegion: "CA",
           addressCountry: "US",
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: BUSINESS_CONFIG.rating,
-          reviewCount: BUSINESS_CONFIG.review_count,
-        },
+        aggregateRating: aggregateRatingSchema(reviews),
         sameAs: BUSINESS_CONFIG.same_as,
         knowsAbout: BUSINESS_CONFIG.knowsAbout,
       },

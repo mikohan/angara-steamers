@@ -12,6 +12,7 @@ import { WhyUs } from "@/components/oldComponents/WhyUs";
 import { ServiceServiceLinks } from "@/components/ServiceServiceLinks";
 import { Testimonials } from "@/components/Testimonials";
 import { generateServicePageSeo } from "@/data/meta-data/meta-service";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { fetchStrapi } from "@/lib/strapi";
 import { ServicePage, State, StrapiResponse } from "@/types";
 import { notFound } from "next/navigation";
@@ -95,6 +96,7 @@ export default async function ServicePagePage({
     data,
     `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/services/${pillar}/${slug}`,
     statesData,
+    await getGoogleReviews(),
   );
 
   const heroImageUrl = service.hero_image

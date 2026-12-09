@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLiveLocation } from "@/lib/live-locations";
 import { LocationPage, StrapiResponse, ServicePage } from "@/types";
 import { generateWeaponsGradeSeo } from "@/data/meta-data/meta-bones";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { generateBreadcrumbs } from "@/data/meta-data/jsonBreadcrumbs";
 import { Hero } from "@/components/Hero";
 import { LogoTicker } from "@/components/LogoTicker";
@@ -227,7 +228,11 @@ export default async function Location({ params }: PageProps) {
     console.error("Non-blocking neighbor resolution failure:", error);
   }
 
-  const { jsonLd } = generateWeaponsGradeSeo(rawResponse, fullUrl);
+  const { jsonLd } = generateWeaponsGradeSeo(
+    rawResponse,
+    fullUrl,
+    await getGoogleReviews(),
+  );
   const schema = generateBreadcrumbs(pathname);
   const combinedSchema = JSON.stringify(
     [...jsonLd, schema].filter(Boolean),

@@ -27,7 +27,7 @@ import { LpCartBar } from "@/components/lp/couch/LpCartBar";
 import { LpTopBar } from "@/components/lp/couch-shampoo/LpTopBar";
 import { prices } from "@/data/prices";
 import { COUCH_SHAMPOO_FAQ } from "@/data/faq-couch-shampoo-lp";
-import { getGoogleReviews, ratingLabel, starsLine } from "@/lib/google-reviews";
+import { getGoogleReviews, starsLine } from "@/lib/google-reviews";
 import HuntingtonBefore from "@/public/images/lp/couch/huntington-beach-before.webp";
 import HuntingtonAfter from "@/public/images/lp/couch/huntington-beach-after.webp";
 import HuntingtonHalfTall from "@/public/images/lp/couch/huntington-beach-half-cleaned-tall.webp";
@@ -37,9 +37,6 @@ import TeamPhoto from "@/public/oldMedia/couch/me-vasya-bottom.png";
 
 // Same words as the buttons in the top bar and the bottom bar.
 const BUTTON = "Get exact price";
-
-// The row of customer photos in the hero shows three faces.
-const HERO_FACES = 3;
 
 const GUARANTEE = "Don’t like the result? We clean it again, free.";
 
@@ -158,7 +155,6 @@ export async function CouchShampooLanding({
   // Rating and review count from the Google Business Profile, refreshed daily.
   const reviews = await getGoogleReviews();
   const STARS_LINE = starsLine(reviews);
-  const moreReviewers = Math.max(reviews.count - HERO_FACES, 0);
 
   return (
     <div className="mx-auto">
@@ -174,8 +170,6 @@ export async function CouchShampooLanding({
           heroImage={HuntingtonHalfTall.src}
           showProcessButton={false}
           ctaText={BUTTON}
-          rating={ratingLabel(reviews.rating)}
-          avatarsExtra={moreReviewers > 0 ? `+${moreReviewers}` : undefined}
           header={`Sofa and Couch Shampoo at Your Home in ${city}`}
           subheader={`We wash the stains, the dirt and the smell out. Fixed price, from $${FROM_PRICE}. ${GUARANTEE}`}
           ctaNote="We text you in minutes."

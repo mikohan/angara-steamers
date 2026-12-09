@@ -2,6 +2,7 @@ import { fetchStrapi, fetchStrapiAll } from "@/lib/strapi";
 import { notFound, permanentRedirect } from "next/navigation";
 import { BreadcrumbItem, Project, StrapiResponse } from "@/types";
 import { generateProjectPageSeo } from "@/data/meta-data/meta-project";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { ProjectImage } from "@/components/ProjectImage";
 import { ProjectVideo } from "@/components/ProjectVideo";
@@ -124,7 +125,11 @@ export default async function ProjectPage({
   const baseUrl = `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/projects/${response.data[0].location_page?.slug}/${project}`;
 
   // Generate the full SEO object (Metadata + JSON-LD)
-  const { jsonLd } = generateProjectPageSeo(response, baseUrl);
+  const { jsonLd } = generateProjectPageSeo(
+    response,
+    baseUrl,
+    await getGoogleReviews(),
+  );
 
   // 1. Safely resolve service image
   const servicePath =
