@@ -126,8 +126,8 @@ function LpHero({
                     <div className="relative w-full aspect-9/16 bg-black rounded-2xl overflow-hidden max-w-[90%] md:max-w-full">
                       {isOpen && (
                         <VideoComponent
-                          source_webm="/videos/land_process.webm"
-                          source_mp4="/videos/land_process.mp4"
+                          source_webm="/videos/land_process_720.webm"
+                          source_mp4="/videos/land_process_720.mp4"
                           className="w-full h-full"
                           autoPlay={true}
                           muted={true}
@@ -180,8 +180,8 @@ function LpHero({
           {video && (
             <div className="relative aspect-9/16 w-full max-w-sm h-auto rounded-2xl overflow-hidden shadow-2xl">
               <VideoComponent
-                source_mp4="/videos/land_process.mp4"
-                source_webm="/videos/land_process.webm"
+                source_mp4="/videos/land_process_720.mp4"
+                source_webm="/videos/land_process_720.webm"
                 className="w-full h-full"
                 autoPlay={true}
                 muted={true}
