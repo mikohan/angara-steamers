@@ -24,7 +24,7 @@ import { FAQSection } from "@/components/lp/couch/FAQSection";
 import { PriceCard } from "@/components/lp/couch/PriceCard";
 import { LpStickyBar } from "@/components/lp/couch/LpStickyBar";
 import { LpCartBar } from "@/components/lp/couch/LpCartBar";
-import { LpTopBar } from "@/components/lp/LpTopBar";
+import { LpTopBar } from "@/components/lp/couch-shampoo/LpTopBar";
 import { prices } from "@/data/prices";
 import { COUCH_SHAMPOO_FAQ } from "@/data/faq-couch-shampoo-lp";
 import HuntingtonBefore from "@/public/images/lp/couch/huntington-beach-before.webp";
@@ -160,7 +160,8 @@ export function CouchShampooLanding({
     <div className="mx-auto">
       <LpTopBar />
 
-      {/* 1. First screen */}
+      {/* 1. First screen. The review line is the site's own: customer photos,
+          five stars and the rating (Vlad, Dec 9, 2026). */}
       <section>
         <LpHero
           className="max-w-6xl md:px-4"
@@ -168,7 +169,6 @@ export function CouchShampooLanding({
           heroImage={HuntingtonHalfTall.src}
           showProcessButton={false}
           ctaText={BUTTON}
-          starsLabel={STARS_LINE}
           header={`Sofa and Couch Shampoo at Your Home in ${city}`}
           subheader={`We wash the stains, the dirt and the smell out. Fixed price, from $${FROM_PRICE}. ${GUARANTEE}`}
           ctaNote="We text you in minutes."
