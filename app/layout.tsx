@@ -81,9 +81,8 @@ export default function RootLayout({
             <HideOnPaths paths={NO_CHROME_PATHS}>
               <Footer navItems={navData.data} />
             </HideOnPaths>
-            <HideOnPaths paths={NO_CHROME_PATHS}>
-              <ScrollToTop />
-            </HideOnPaths>
+            {/* On every page. Landing pages get it above their bottom bar. */}
+            <ScrollToTop raisedOnPaths={NO_CHROME_PATHS} />
           </SmoothScroll>
         </ThemeProvider>
         <div id="portal-root"></div>
