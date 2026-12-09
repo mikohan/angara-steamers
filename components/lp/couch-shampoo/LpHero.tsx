@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { GoogleStars } from "@/components/oldComponents/GoogleStars";
 import { BUSINESS_CONFIG } from "@/data/business-config";
-import { AvatarGroup } from "@/components/oldComponents/AvatarGroup";
+import { AvatarGroup } from "@/components/lp/couch-shampoo/AvatarGroup";
 import { Button } from "@/components/ui/button";
 import { X } from "lucide-react";
 import {
