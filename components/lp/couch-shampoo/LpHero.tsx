@@ -25,6 +25,7 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { cn } from "@/lib/utils";
 import { ButtonShiny } from "@/components/common/ButtonShiny";
 import { QuoteDialog } from "@/components/QuoteDialog";
+import { Stamp, StampData } from "@/components/lp/couch-shampoo/Stamp";
 
 interface IProps {
   className?: string;
@@ -36,7 +37,7 @@ interface IProps {
   showProcessButton?: boolean; // "Watch Our Process" button (image hero only)
   starsLabel?: string; // text next to the stars; the site rating when omitted
   ctaNote?: string; // small line under the main button
-  tags?: string[]; // short labels shown on the photo or video
+  tags?: StampData[]; // round stamps shown on the photo or video (two at most)
 }
 
 function LpHero({
@@ -83,7 +84,7 @@ function LpHero({
             <h1 className="mt-4 md:mt-12 text-3xl md:text-6xl font-bold tracking-tight">
               {h1}
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mt-4 md:mt-8">
+            <p className="text-lg md:text-xl text-muted mt-4 md:mt-8">
               {h2}
             </p>
 
@@ -141,7 +142,7 @@ function LpHero({
               )}
             </div>
             {ctaNote && (
-              <p className="mt-3 w-full text-center text-sm text-muted-foreground md:text-left">
+              <p className="mt-3 w-full text-center text-sm text-muted md:text-left">
                 {ctaNote}
               </p>
             )}
@@ -161,17 +162,12 @@ function LpHero({
                 fill
                 sizes="(max-width: 768px) 100vw, 500px"
               />
-              {tags && tags.length > 0 && (
-                <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2">
-                  {tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-foreground shadow-md"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+              {/* Stamps hang over the bottom corners of the photo, slightly turned. */}
+              {tags?.[0] && (
+                <Stamp {...tags[0]} className="absolute -bottom-6 -left-2 -rotate-12 md:-left-8" />
+              )}
+              {tags?.[1] && (
+                <Stamp {...tags[1]} className="absolute -bottom-6 -right-2 rotate-12 md:-right-8" />
               )}
             </div>
           )}
@@ -184,17 +180,12 @@ function LpHero({
                 autoPlay={true}
                 muted={true}
               />
-              {tags && tags.length > 0 && (
-                <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2">
-                  {tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-foreground shadow-md"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+              {/* On the video the stamps sit in the top corners, clear of the controls. */}
+              {tags?.[0] && (
+                <Stamp {...tags[0]} className="absolute left-3 top-3 -rotate-12" />
+              )}
+              {tags?.[1] && (
+                <Stamp {...tags[1]} className="absolute right-3 top-3 rotate-12" />
               )}
             </div>
           )}
