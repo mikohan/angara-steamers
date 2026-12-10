@@ -68,6 +68,8 @@ export async function generateMetadata({
   const { metadata } = generateServicePageSeo(
     response,
     `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/services/${pillar}/${slug}`,
+    undefined,
+    await getGoogleReviews(),
   );
 
   return metadata;

@@ -49,7 +49,11 @@ export async function generateMetadata({ params }: PageProps) {
     }
 
     const baseUrl = `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/services/${pillar}`;
-    const { metadata } = generateHubSeo(response, baseUrl);
+    const { metadata } = generateHubSeo(
+      response,
+      baseUrl,
+      await getGoogleReviews(),
+    );
     return metadata;
   } catch (error) {
     console.error("Metadata fetch failed for:", pillar, error);

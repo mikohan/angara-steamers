@@ -93,7 +93,11 @@ export async function generateMetadata({
 
   // const baseUrl = `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/projects/${response.data[0].location_page?.slug}/${project}`;
   const baseUrl = `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/projects/${location}/${project}`;
-  const { metadata } = generateProjectPageSeo(response, baseUrl);
+  const { metadata } = generateProjectPageSeo(
+    response,
+    baseUrl,
+    await getGoogleReviews(),
+  );
 
   return metadata;
 }

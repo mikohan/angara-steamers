@@ -13,34 +13,45 @@ import { CarpetSliderPerks } from "@/components/games/CarpetSliderPerks";
 import { CTA } from "@/components/CTA";
 import { FAQSection } from "@/components/FAQSection";
 import { HOME_FAQ } from "@/data/faq-home";
+import {
+  aggregateRatingSchema,
+  getGoogleReviews,
+  withReviews,
+} from "@/lib/google-reviews";
 
-export const metadata: Metadata = {
-  title:
-    "Professional Upholstery & Carpet Cleaning Service in LA | Angara Steamers",
-  description:
-    "Restore your furniture's freshness with Angara Steamers. Top-rated, safe, and professional upholstery and carpet cleaning across Los Angeles. Fast, reliable results for families and pets.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_COMPANY_WEBSITE || "https://angarasteamers.com",
-  ),
-  openGraph: {
-    title: "Angara Steamers | Professional Upholstery Cleaning in LA",
+export async function generateMetadata(): Promise<Metadata> {
+  const reviews = await getGoogleReviews();
+  return {
+    title:
+      "Professional Upholstery & Carpet Cleaning Service in LA | Angara Steamers",
     description:
-      "Expert eco-friendly steam cleaning for couches, carpets, and mattresses. Serving all of Los Angeles.",
-    url: process.env.NEXT_PUBLIC_COMPANY_WEBSITE,
-    siteName: process.env.NEXT_PUBLIC_COMPANY_NAME,
-    images: [
-      {
-        url: "/images/og_image.webp",
-        width: 1200,
-        height: 630,
-        alt: "Angara Steamers Professional Upholstery Cleaning",
-      },
-    ],
-    type: "website",
-  },
-};
+      "Restore your furniture's freshness with Angara Steamers. Top-rated, safe, and professional upholstery and carpet cleaning across Los Angeles. Fast, reliable results for families and pets.",
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_COMPANY_WEBSITE || "https://angarasteamers.com",
+    ),
+    openGraph: {
+      title: "Angara Steamers | Professional Upholstery Cleaning in LA",
+      description: withReviews(
+        "Expert eco-friendly steam cleaning for couches, carpets, and mattresses. Serving all of Los Angeles.",
+        reviews,
+      ),
+      url: process.env.NEXT_PUBLIC_COMPANY_WEBSITE,
+      siteName: process.env.NEXT_PUBLIC_COMPANY_NAME,
+      images: [
+        {
+          url: "/images/og_image.webp",
+          width: 1200,
+          height: 630,
+          alt: "Angara Steamers Professional Upholstery Cleaning",
+        },
+      ],
+      type: "website",
+    },
+  };
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  const reviews = await getGoogleReviews();
   return (
     <div className="mx-auto">
       <script
@@ -64,7 +75,7 @@ export default function HomePage() {
             "@context": "https://schema.org",
             "@type": "ProfessionalService",
             name: process.env.NEXT_PUBLIC_COMPANY_NAME,
-            image: "https://angarasteamers.com/og_image.jpg",
+            image: "https://angarasteamers.com/images/og_image.jpg",
             url: process.env.NEXT_PUBLIC_COMPANY_WEBSITE,
             telephone: process.env.NEXT_PUBLIC_COMPANY_PHONE,
             email: process.env.NEXT_PUBLIC_COMPANY_EMAIL,
@@ -86,6 +97,7 @@ export default function HomePage() {
               process.env.NEXT_PUBLIC_COMPANY_YT,
               process.env.NEXT_PUBLIC_COMPANY_GMB,
             ].filter(Boolean),
+            aggregateRating: aggregateRatingSchema(reviews),
           }),
         }}
       />

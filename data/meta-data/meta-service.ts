@@ -3,7 +3,11 @@ import { BUSINESS_CONFIG } from "@/data/business-config";
 import { Metadata } from "next";
 import { strapiMedia } from "@/lib/utils";
 
-import { aggregateRatingSchema, GoogleReviews } from "@/lib/google-reviews";
+import {
+  aggregateRatingSchema,
+  GoogleReviews,
+  withReviews,
+} from "@/lib/google-reviews";
 export function generateServicePageSeo(
   response: StrapiResponse<ServicePage>,
   baseUrl: string,
@@ -48,7 +52,7 @@ export function generateServicePageSeo(
       type: "website",
       url: canonical,
       title: data.meta_title,
-      description: data.meta_description,
+      description: withReviews(data.meta_description, reviews),
       siteName: BUSINESS_CONFIG.business_name,
       images: [
         {

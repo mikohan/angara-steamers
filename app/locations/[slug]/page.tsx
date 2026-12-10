@@ -194,6 +194,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { metadata } = generateWeaponsGradeSeo(
     rawResponse,
     `${process.env.NEXT_PUBLIC_COMPANY_WEBSITE}/locations/${slug}`,
+    await getGoogleReviews(),
   );
   return metadata;
 }

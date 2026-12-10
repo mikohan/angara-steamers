@@ -20,7 +20,11 @@ import { strapiMedia } from "@/lib/utils";
 // -------------------------------------
 // SEO GENERATOR (Accepts StrapiResponse)
 // -------------------------------------
-import { aggregateRatingSchema, GoogleReviews } from "@/lib/google-reviews";
+import {
+  aggregateRatingSchema,
+  GoogleReviews,
+  withReviews,
+} from "@/lib/google-reviews";
 export function generateWeaponsGradeSeo(
   response: StrapiResponse<LocationPage>,
   baseUrl: string,
@@ -44,7 +48,7 @@ export function generateWeaponsGradeSeo(
       type: "website",
       url: canonical,
       title: data.meta_title,
-      description: data.meta_description,
+      description: withReviews(data.meta_description, reviews),
       siteName: BUSINESS_CONFIG.business_name,
       images: [
         data.og_image

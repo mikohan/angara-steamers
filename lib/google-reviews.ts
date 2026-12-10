@@ -67,6 +67,15 @@ export function starsLine({ rating, count }: { rating: number; count: number }) 
   return `${stars} stars from ${count} Google reviews`;
 }
 
+// "★ 5.0 from 11 Google reviews." Put in front of the link preview text (Open Graph),
+// so the rating shows when someone shares a page in a chat or on Facebook.
+export function withReviews(
+  description: string,
+  reviews: GoogleReviews = GOOGLE_REVIEWS_FALLBACK,
+): string {
+  return `★ ${ratingLabel(reviews.rating)} from ${reviews.count} Google reviews. ${description}`;
+}
+
 // The rating block for the search markup (JSON-LD) on every page type.
 export function aggregateRatingSchema(
   reviews: GoogleReviews = GOOGLE_REVIEWS_FALLBACK,

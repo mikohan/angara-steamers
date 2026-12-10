@@ -1,7 +1,11 @@
 import { ServiceHub, ServicePage, StrapiResponse } from "@/types";
 import { BUSINESS_CONFIG } from "@/data/business-config";
 
-import { aggregateRatingSchema, GoogleReviews } from "@/lib/google-reviews";
+import {
+  aggregateRatingSchema,
+  GoogleReviews,
+  withReviews,
+} from "@/lib/google-reviews";
 export function generateHubSeo(
   hub: StrapiResponse<ServiceHub>,
   baseUrl: string,
@@ -33,7 +37,10 @@ export function generateHubSeo(
       title:
         root?.meta_title ||
         `${root?.title || "Our Services"} | ${BUSINESS_CONFIG.business_name}`,
-      description: root?.meta_description || BUSINESS_CONFIG.slogan,
+      description: withReviews(
+        root?.meta_description || BUSINESS_CONFIG.slogan,
+        reviews,
+      ),
       url: baseUrl,
       siteName: siteName,
       type: "website",

@@ -3,7 +3,11 @@ import { BUSINESS_CONFIG } from "@/data/business-config";
 import { Metadata } from "next";
 import { isImageMedia, strapiMedia } from "@/lib/utils";
 
-import { aggregateRatingSchema, GoogleReviews } from "@/lib/google-reviews";
+import {
+  aggregateRatingSchema,
+  GoogleReviews,
+  withReviews,
+} from "@/lib/google-reviews";
 export function generateProjectPageSeo(
   response: StrapiResponse<Project>,
   baseUrl: string,
@@ -36,7 +40,7 @@ export function generateProjectPageSeo(
       type: "article",
       url: canonical,
       title: data.meta_title,
-      description: data.meta_description,
+      description: withReviews(data.meta_description, reviews),
       siteName: BUSINESS_CONFIG.business_name,
       images: (data.media_gallery || []).filter(isImageMedia).map((img) => {
         // Safely extract the path, preferring medium, then original, or empty
