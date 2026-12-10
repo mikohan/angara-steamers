@@ -19,6 +19,9 @@ const config = {
     "/projects/*",
     "/locations/*",
     "/sitemap-places.xml",
+    // Ad landing pages are noindex (app/lp/layout.tsx), so they stay out of the sitemap too.
+    "/lp",
+    "/lp/*",
   ],
   robotsTxtOptions: {
     additionalSitemaps: [
