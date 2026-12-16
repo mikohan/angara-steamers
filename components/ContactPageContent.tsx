@@ -76,7 +76,7 @@ export function ContactPageContent() {
             </div>
             <div className="flex items-center gap-3">
               <span className="text-primary font-semibold">Service Area:</span>
-              <span>Los Angeles County and Orange County</span>
+              <span>Los Angeles County</span>
             </div>
             <div className="flex items-center gap-3">
               <span className="text-primary font-semibold">Phone:</span>

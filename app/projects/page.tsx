@@ -54,8 +54,8 @@ export default async function ProjectsPage() {
               <p>
                 Real jobs by Angara Steamers technicians, with photos from
                 every couch, sectional and carpet we cleaned. From Beverly
-                Hills to Playa Vista and Orange County, see how each one looks
-                new again.
+                Hills to Playa Vista and the Valley, see how each one looks new
+                again.
               </p>
             </div>
           </header>

@@ -22,7 +22,7 @@ export const COUCH_SHAMPOO_FAQ = [
   {
     question: "Will the stains come out?",
     answer:
-      "Everyday stains like food, drinks, dirt and pet accidents usually come out completely. Very old or dye stains can sometimes only be lightened, and we tell you honestly before we start. If you don’t like the result, we clean it again, free.",
+      "Everyday stains like food, drinks and dirt usually come out. Very old or dye stains can sometimes only fade, and the technician tells you which ones before the work starts. If you don’t like the result, we clean it again, free.",
   },
   {
     question: "How do you clean a couch?",
@@ -37,7 +37,7 @@ export const COUCH_SHAMPOO_FAQ = [
   {
     question: "Which areas do you serve?",
     answer:
-      "All of Los Angeles County and Orange County: from Santa Clarita and the San Fernando Valley to the Westside, the South Bay and the OC coast.",
+      "All of Los Angeles County: from Santa Clarita and the San Fernando Valley to the Westside, Downtown, the South Bay and Long Beach.",
   },
   {
     question: "How do I get a price?",

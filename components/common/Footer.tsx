@@ -5,7 +5,7 @@ import { isLiveLocation } from "@/lib/live-locations";
 import { STATIC_PAGES } from "@/data/links";
 import { WaveDivider } from "./WaveDivider";
 
-// Main city pages (LA County + Orange County). Full list on /locations.
+// Main city pages (Los Angeles County only; Orange County gets its own pages later, Vlad Dec 16, 2026). Full list on /locations.
 // Only live cities are shown: a city with no published job is offline (404),
 // and a footer link to it puts a 404 on every page of the site.
 const FOOTER_AREAS = [
@@ -19,8 +19,6 @@ const FOOTER_AREAS = [
   { slug: "santa-clarita-ca", name: "Santa Clarita" },
   { slug: "torrance", name: "Torrance" },
   { slug: "rancho-palos-verdes", name: "Rancho Palos Verdes" },
-  { slug: "irvine-central-oc", name: "Irvine" },
-  { slug: "orange-county-coastal", name: "Coastal Orange County" },
 ];
 
 interface FooterProps {

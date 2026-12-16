@@ -1,3 +1,4 @@
+import { jobsDoneLine } from "@/lib/jobs-count";
 // Copy for the new couch shampoo landing pages only (/lp/sofa-couch-shampoo and its video version).
 // Made on Dec 9, 2026 so the existing landing pages and the main page stay untouched.
 // Copied from components/lp/couch/VideoReviews.tsx, with optional text settings added.
@@ -10,7 +11,7 @@ import Test1Poster from "@/public/oldMedia/couch/test1.jpg";
 // captions: one line under each video, in the customer's words.
 export const VideoReviews = ({
   title = "What people say about us",
-  subtitle = "Helped 1000+ families - fast, safe, professional",
+  subtitle = jobsDoneLine(),
   captions = [],
 }: {
   title?: string | null;

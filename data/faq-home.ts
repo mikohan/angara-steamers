@@ -34,7 +34,7 @@ export const HOME_FAQ = [
   {
     question: "Which areas do you serve?",
     answer:
-      "All of Los Angeles County and Orange County: from Santa Clarita and the San Fernando Valley to the Westside, the South Bay and the OC coast.",
+      "All of Los Angeles County: from Santa Clarita and the San Fernando Valley to the Westside, Downtown, the South Bay and Long Beach.",
   },
   {
     question: "Are you insured and certified?",

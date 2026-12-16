@@ -10,14 +10,14 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Angara Steamers | Expert Upholstery & Carpet Cleaning",
   description:
-    "Angara Steamers pulls dirt and odor out of couches so they look new again, at a fixed price, paid only after you see the result. Insured, bonded, IICRC certified. LA and Orange County.",
+    "Angara Steamers pulls dirt and odor out of couches so they look new again, at a fixed price, paid only after you see the result. Insured, bonded, IICRC certified technicians in Los Angeles.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Angara Steamers | Expert Upholstery & Carpet Cleaning",
     description:
-      "Couch and carpet cleaning in LA and Orange County since 2023. Fixed price, pay after you see the result, free re-clean.",
+      "Couch and carpet cleaning in Los Angeles since 2023. Fixed price, pay after you see the result, free re-clean.",
     url: "/about",
     siteName: "Angara Steamers",
     type: "website",

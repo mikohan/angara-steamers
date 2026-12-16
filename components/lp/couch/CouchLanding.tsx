@@ -232,8 +232,7 @@ export function CouchLanding({ heroVideo = false }: { heroVideo?: boolean }) {
           </p>
           <p>
             A spray wets the top of the fabric, and the dirt stays inside. We
-            wash the fabric with hot water and pull the water and the dirt
-            back out.
+            wash the fabric and pull the water and the dirt back out.
           </p>
         </StoryBlock>
       </section>

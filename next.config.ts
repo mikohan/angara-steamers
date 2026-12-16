@@ -15,9 +15,20 @@ const nextConfig: NextConfig = {
       { source: "/service/:path*", destination: "/services/:path*", permanent: true },
       { source: "/service", destination: "/services/upholstery", permanent: true },
       { source: "/services", destination: "/services/upholstery", permanent: true },
-      // City pages outside the service area (LA County + Orange County)
+      // City pages outside the service area (Los Angeles County only)
       { source: "/locations/riverside", destination: "/locations", permanent: true },
       { source: "/locations/rancho-cucamonga", destination: "/locations", permanent: true },
+      // Orange County city pages: hidden for now (Vlad, Dec 16, 2026), dedicated OC pages
+      // come later. Temporary redirects, so Google keeps the URLs for when they return.
+      { source: "/locations/orange-county-coastal", destination: "/locations", permanent: false },
+      { source: "/locations/north-oc", destination: "/locations", permanent: false },
+      { source: "/locations/south-oc", destination: "/locations", permanent: false },
+      { source: "/locations/surf-beach-cities", destination: "/locations", permanent: false },
+      { source: "/locations/huntington-beach", destination: "/locations", permanent: false },
+      { source: "/locations/anaheim", destination: "/locations", permanent: false },
+      { source: "/locations/irvine-central-oc", destination: "/locations", permanent: false },
+      { source: "/locations/westminster", destination: "/locations", permanent: false },
+      { source: "/locations/buena-park", destination: "/locations", permanent: false },
       // A job first published under Chatsworth, now filed under Sylmar with a new slug
       // (Search Console 404, Nov 30, 2026): same job, so send the old URL to it
       {

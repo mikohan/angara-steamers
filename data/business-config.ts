@@ -45,6 +45,20 @@ export const BUSINESS_CONFIG = {
   rating: "5.0",
   review_count: "11",
   priceRange: "$$",
-  // City pages outside our service area (LA County + Orange County): hidden and redirected.
-  hidden_locations: ["riverside", "rancho-cucamonga"],
+  // City pages outside our service area: hidden and redirected (see next.config.ts).
+  // The site covers Los Angeles County only (Vlad, Dec 16, 2026). Orange County pages are
+  // hidden until we build dedicated OC pages; take a slug out of this list to bring it back.
+  hidden_locations: [
+    "riverside",
+    "rancho-cucamonga",
+    "orange-county-coastal",
+    "north-oc",
+    "south-oc",
+    "surf-beach-cities",
+    "huntington-beach",
+    "anaheim",
+    "irvine-central-oc",
+    "westminster",
+    "buena-park",
+  ],
 };

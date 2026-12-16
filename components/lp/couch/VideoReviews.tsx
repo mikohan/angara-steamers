@@ -1,3 +1,4 @@
+import { jobsDoneLine } from "@/lib/jobs-count";
 // TEMPORARY COPY for the couch landing page only (/lp/couch-cleaning-los-angeles).
 // Copied from components/oldComponents/VideoReviews.tsx on Dec 4, 2026, then fixed: 16 px side margin on phones,
 // smaller gaps, no borders. The original block and the main page are untouched.
@@ -16,7 +17,7 @@ export const VideoReviews = () => {
             What people say about us
           </h2>
           <h3 className="heading-h3 mt-2">
-            Helped 1000+ families - fast, safe, professional
+            {jobsDoneLine()}
           </h3>
           {/* Common container */}
           <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 pt-8 md:mx-0 md:justify-center md:gap-8 md:overflow-visible md:px-0 md:pt-12">

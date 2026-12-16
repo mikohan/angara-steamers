@@ -12,7 +12,7 @@ const ADVANTAGES = [
   { icon: MessageCircle, text: "We Answer in Seconds, Day or Night" },
   { icon: Clock, text: "Exact Arrival Time" },
   { icon: Leaf, text: "Non-Toxic Shampoo" },
-  { icon: MapPin, text: "LA & Orange County" },
+  { icon: MapPin, text: "All of Los Angeles County" },
 ]
 interface Props {
   className?: string

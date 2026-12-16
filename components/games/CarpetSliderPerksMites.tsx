@@ -14,21 +14,21 @@ import { ShieldCheck, HeartHandshake, Sparkles } from "lucide-react";
 const perks = [
   {
     icon: ShieldCheck,
-    title: "1. Eliminate Hidden Threats",
+    title: "1. Dust and Dirt Out",
     description:
-      "We extract dust mites, allergens, and mold spores from deep within fabrics — contaminants that regular cleaning leaves behind. Constant exposure to them sustains chronic immune inflammation.",
+      "We wash the fabric and pull out the dust and dirt that a vacuum leaves deep inside.",
   },
   {
     icon: HeartHandshake,
     title: "2. Safety for Children and Pets",
     description:
-      "We select cleaning solutions based on the type of material, taking into account the safety of your entire family and pets.",
+      "Non-toxic shampoo, safe as dish soap. Kids and pets can sit on it once it is dry.",
   },
   {
     icon: Sparkles,
     title: "3. Visibly Fresher Furniture in One Visit",
     description:
-      "We remove deeply embedded dirt and stains, restoring freshness and a well-maintained appearance to your fabrics. You'll see for yourself just how many hidden contaminants we've extracted.",
+      "We treat every stain and wash the whole piece so it looks new again. You pay after you see the result.",
   },
 ];
 

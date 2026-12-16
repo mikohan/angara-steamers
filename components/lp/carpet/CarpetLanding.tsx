@@ -135,8 +135,8 @@ export async function CarpetLanding({
           </p>
           <p>
             A vacuum takes the dust from the top, and the dirt stays deep in
-            the carpet. We wash the carpet with hot water and pull the water
-            and the dirt back out.
+            the carpet. We wash the carpet and pull the water and the dirt
+            back out.
           </p>
         </StoryBlock>
       </section>

@@ -102,7 +102,7 @@ const steps = [
   },
   {
     title: "We steam clean",
-    text: "Pet hair out, stains treated, then hot steam pulls dirt, dust mites and odors out of the fibers.",
+    text: "Pet hair out, stains treated, then a top-tier pro machine pulls the dirt and odor out of the fibers.",
   },
   {
     title: "Walk the room with us",
@@ -183,8 +183,8 @@ export default async function CarpetCleaningLandingPage() {
               start.
             </h1>
             <p className="mt-4 text-lg text-muted md:text-xl">
-              Hot steam pulls dirt, dust mites and pet odors out of your
-              carpet. Safe for kids and pets the same day. Pet hair removal
+              A top-tier pro machine pulls the dirt and pet odor out of your
+              carpet. Safe for kids and pets once it is dry. Pet hair removal
               free ($50 value).
             </p>
             <div className="mt-6 hidden md:block">

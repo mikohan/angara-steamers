@@ -18,14 +18,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   title: "Stop Asthma & Allergy Triggers | Angara Steamers Los Angeles",
   description:
-    "Stop asthma & allergy triggers hiding in your carpets & furniture. One high-pressure hot water extraction in Los Angeles removes dust mites, mold spores, and contaminants.",
+    "One deep cleaning in Los Angeles pulls dust, dirt and odor out of your couch and carpet. Non-toxic shampoo, safe for kids and pets once dry. Fixed price, paid after you see the result.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_COMPANY_WEBSITE || "https://angarasteamers.com",
   ),
   openGraph: {
     title: "Stop Asthma & Allergy Triggers | Angara Steamers Los Angeles",
     description:
-      "Stop asthma & allergy triggers hiding in your carpets & furniture. One high-pressure hot water extraction in Los Angeles removes dust mites, mold spores, and contaminants.",
+      "One deep cleaning in Los Angeles pulls dust, dirt and odor out of your couch and carpet. Non-toxic shampoo, safe for kids and pets once dry. Fixed price, paid after you see the result.",
     url: process.env.NEXT_PUBLIC_COMPANY_WEBSITE,
     siteName: process.env.NEXT_PUBLIC_COMPANY_NAME,
     images: [
@@ -73,7 +73,7 @@ export default function HomePage() {
         <Hero
           video={true}
           header="Stop Asthma & Allergy Triggers Hiding in Your Carpets & Furniture."
-          subheader="One high-pressure hot water extraction in Los Angeles removes dust mites, mold spores, and deep-seated contaminants regular cleaning misses."
+          subheader="One deep cleaning pulls the dust, dirt and odor out that a vacuum leaves behind. Non-toxic shampoo, safe for kids and pets once dry."
         />
       </section>
       <section className="py-8 md:py-16">

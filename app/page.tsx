@@ -23,16 +23,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const reviews = await getGoogleReviews();
   return {
     title:
-      "Couch & Carpet Cleaning in Los Angeles and Orange County | Angara Steamers",
+      "Couch & Carpet Cleaning in Los Angeles | Angara Steamers",
     description:
-      "We pull dirt and odor out of couches and carpets in LA and Orange County so they look new again. Fixed price, pay after you see the result, free re-clean. Insured, bonded, IICRC certified.",
+      "We pull dirt and odor out of couches and carpets in Los Angeles so they look new again. Fixed price, pay after you see the result, free re-clean. Insured, bonded, IICRC certified.",
     metadataBase: new URL(
       process.env.NEXT_PUBLIC_COMPANY_WEBSITE || "https://angarasteamers.com",
     ),
     openGraph: {
-      title: "Angara Steamers | Couch & Carpet Cleaning in LA and OC",
+      title: "Angara Steamers | Couch & Carpet Cleaning in Los Angeles",
       description: withReviews(
-        "Couch and carpet cleaning in LA and Orange County. Fixed price, pay after you see the result, free re-clean.",
+        "Couch and carpet cleaning in Los Angeles. Fixed price, pay after you see the result, free re-clean.",
         reviews,
       ),
       url: process.env.NEXT_PUBLIC_COMPANY_WEBSITE,
@@ -87,7 +87,6 @@ export default async function HomePage() {
             },
             areaServed: [
               { "@type": "AdministrativeArea", name: "Los Angeles County, CA" },
-              { "@type": "AdministrativeArea", name: "Orange County, CA" },
               { "@type": "City", name: "Los Angeles" },
             ],
             priceRange: "$$",

@@ -20,4 +20,5 @@ export const CERTIFIED = "IICRC Certified Technicians (CCT & UCT)";
 export const CERTIFIED_LONG =
   "Our technicians are IICRC certified in carpet cleaning (CCT) and upholstery cleaning (UCT).";
 
-export const SERVICE_AREA = "Los Angeles County and Orange County";
+// Los Angeles only (Vlad, Dec 16, 2026). Orange County and other areas get their own pages later.
+export const SERVICE_AREA = "Los Angeles County";

@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/common/BreadCrumbs";
 export const metadata: Metadata = {
   title: "Text Us | Angara Steamers",
   description:
-    "Send Angara Steamers a text about upholstery, carpet or rug cleaning in Los Angeles and Orange County.",
+    "Send Angara Steamers a text about upholstery, carpet or rug cleaning in Los Angeles.",
   alternates: {
     canonical: "/text-us",
   },
