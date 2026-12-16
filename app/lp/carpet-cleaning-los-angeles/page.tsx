@@ -8,6 +8,7 @@ import { PriceCard } from "@/components/PriceCard";
 import { AddOns } from "@/components/AddOns";
 import { SectionWrapper } from "@/components/common/SectionWrapper";
 import { VideoComponentTestimonials } from "@/components/oldComponents/VideoComponentTestimonials";
+import { VIDEO_REVIEWS } from "@/data/video-reviews";
 import { LpTopBar } from "@/components/lp/LpTopBar";
 import { LpStickyBar } from "@/components/lp/LpStickyBar";
 import { LpCartBar } from "@/components/lp/LpCartBar";
@@ -112,9 +113,9 @@ const steps = [
 ];
 
 const videoReviews = [
-  { mp4: "/videos/rev1.mp4", webm: "/videos/rev1.webm", poster: Review1Poster.src },
-  { mp4: "/videos/rev2.mp4", webm: "/videos/rev2.webm", poster: Review2Poster.src },
-  { mp4: "/videos/rev3.mp4", webm: "/videos/rev3.webm", poster: Review3Poster.src },
+  { ...VIDEO_REVIEWS[0], poster: Review1Poster.src },
+  { ...VIDEO_REVIEWS[1], poster: Review2Poster.src },
+  { ...VIDEO_REVIEWS[2], poster: Review3Poster.src },
 ];
 
 function GetPriceButton({
@@ -309,9 +310,7 @@ export default async function CarpetCleaningLandingPage() {
                 <VideoComponentTestimonials
                   source_mp4={v.mp4}
                   source_webm={v.webm}
-                  autoPlay={false}
-                  muted={false}
-                  loop={false}
+                  cues={v.cues}
                   poster={v.poster}
                 />
               </div>

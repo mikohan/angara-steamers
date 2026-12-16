@@ -6,6 +6,7 @@ import { VideoComponentTestimonials } from "@/components/oldComponents/VideoComp
 import Test3Poster from "@/public/oldMedia/couch/test3.jpg";
 import Test2Poster from "@/public/oldMedia/couch/test2.jpg";
 import Test1Poster from "@/public/oldMedia/couch/test1.jpg";
+import { VIDEO_REVIEWS } from "@/data/video-reviews";
 
 export const VideoReviews = () => {
   return (
@@ -23,30 +24,26 @@ export const VideoReviews = () => {
           <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 pt-8 md:mx-0 md:justify-center md:gap-8 md:overflow-visible md:px-0 md:pt-12">
             <div className="w-[70%] shrink-0 snap-center md:w-auto md:max-w-[23%]">
               <VideoComponentTestimonials
-                source_mp4="/videos/rev1.mp4"
-                source_webm="/videos/rev1.webm"
-                autoPlay={false}
-                muted={false}
+                source_mp4={VIDEO_REVIEWS[0].mp4}
+                source_webm={VIDEO_REVIEWS[0].webm}
+                cues={VIDEO_REVIEWS[0].cues}
                 poster={Test1Poster.src}
               />
             </div>
 
             <div className="w-[70%] shrink-0 snap-center md:w-auto md:max-w-[23%]">
               <VideoComponentTestimonials
-                loop={false}
-                source_mp4="/videos/rev2.mp4"
-                source_webm="/videos/rev2.webm"
-                autoPlay={false}
-                muted={false}
+                source_mp4={VIDEO_REVIEWS[1].mp4}
+                source_webm={VIDEO_REVIEWS[1].webm}
+                cues={VIDEO_REVIEWS[1].cues}
                 poster={Test2Poster.src}
               />
             </div>
             <div className="w-[70%] shrink-0 snap-center md:w-auto md:max-w-[23%]">
               <VideoComponentTestimonials
-                source_mp4="/videos/rev3.mp4"
-                source_webm="/videos/rev3.webm"
-                autoPlay={false}
-                muted={false}
+                source_mp4={VIDEO_REVIEWS[2].mp4}
+                source_webm={VIDEO_REVIEWS[2].webm}
+                cues={VIDEO_REVIEWS[2].cues}
                 poster={Test3Poster.src}
               />
             </div>
