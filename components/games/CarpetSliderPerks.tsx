@@ -36,7 +36,13 @@ const perks = [
   },
 ];
 
-export const CarpetSliderPerks = () => {
+// before/after: image paths for the slider (same size, same framing). note: small line under the slider,
+// e.g. "Example image" for AI pictures. Defaults keep the current rug photos.
+export const CarpetSliderPerks = ({
+  before = "/images/rug-before.jpg",
+  after = "/images/rug-after.jpg",
+  note,
+}: { before?: string; after?: string; note?: string } = {}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
@@ -71,9 +77,9 @@ export const CarpetSliderPerks = () => {
     clean.onload = handleLoad;
     dirty.onload = handleLoad;
 
-    clean.src = "/images/rug-after.jpg";
-    dirty.src = "/images/rug-before.jpg";
-  }, []);
+    clean.src = after;
+    dirty.src = before;
+  }, [before, after]);
 
   // 2. Responsive Resizing Based on Dynamic Aspect Ratio
   useEffect(() => {
@@ -178,6 +184,7 @@ export const CarpetSliderPerks = () => {
           onTouchMove={handleMove}
           className="w-full h-auto cursor-ew-resize rounded-2xl shadow-2xl border-4 border-primary/20 block"
         />
+        {note && <p className="mt-2 text-center text-xs text-muted">{note}</p>}
       </div>
 
       <div className="w-full md:w-1/2 space-y-10">

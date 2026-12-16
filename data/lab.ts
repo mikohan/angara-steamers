@@ -1,0 +1,162 @@
+// The Lab: our idea bank and test log. Shown on the hidden page /lab (not for customers, not for Google).
+// Add every headline, subheader and hero idea here so nothing gets lost.
+// When an idea goes into a test, change its status and add the test id. Put the result numbers in `result`.
+// Public text rules: plain 5th-grade English, no dashes, no "hot water" or degrees, no stain guarantee.
+
+export type LabStatus = "Idea" | "Testing" | "Winner" | "Lost" | "Live now";
+
+export type HeadlineIdea = {
+  id: string; // short code to name it in chat, e.g. "H-A"
+  headline: string;
+  subheader?: string; // empty = keep the current subheader
+  motive: string; // the reason to call that this version tests
+  status: LabStatus;
+  test?: string; // test id from LAB_TESTS
+  result?: string; // numbers when the test ends
+  added: string; // YYYY-MM-DD
+};
+
+const CURRENT_SUB =
+  "We pull dirt and odor out of your couch and carpet. Fixed price, paid after you see the result. Don't like the result? We clean it again, free.";
+
+export const HEADLINES: HeadlineIdea[] = [
+  {
+    id: "H-0",
+    headline: "Couch & Carpet Cleaning in LA That Looks New Again",
+    subheader: CURRENT_SUB,
+    motive: "Control: what the site shows today",
+    status: "Live now",
+    test: "T-1",
+    added: "2026-12-16",
+  },
+  {
+    id: "H-A",
+    headline:
+      "Couch Cleaning at Your Home in Los Angeles. Looks New Again, or We Clean It Again Free.",
+    motive: "Safety: the free re-clean",
+    status: "Idea",
+    test: "T-1",
+    added: "2026-12-16",
+  },
+  {
+    id: "H-B",
+    headline:
+      "We Clean Couches and Carpets at Your Home. You Pay After You See the Result.",
+    motive: "No money risk: pay after",
+    status: "Idea",
+    test: "T-1",
+    added: "2026-12-16",
+  },
+  {
+    id: "H-C",
+    headline: "Your Couch Looks New Again. Fixed Price, Paid After You See It.",
+    motive: "The result",
+    status: "Idea",
+    test: "T-1",
+    added: "2026-12-16",
+  },
+];
+
+export type MediaIdea = {
+  id: string;
+  label: string;
+  kind: "video" | "image";
+  src: string;
+  poster?: string;
+  note?: string;
+  status: LabStatus;
+};
+
+export const HERO_MEDIA: MediaIdea[] = [
+  {
+    id: "M-0",
+    label: "Process video (today's hero)",
+    kind: "video",
+    src: "/videos/land_process_720.mp4",
+    status: "Live now",
+  },
+  {
+    id: "M-1",
+    label: "Vlad cleaning a gray couch (photo)",
+    kind: "image",
+    src: "/images/vlad-owner.webp",
+    note: "Owner face in the hero: trust",
+    status: "Idea",
+  },
+  {
+    id: "M-2",
+    label: "Real half-cleaned couch (photo)",
+    kind: "image",
+    src: "/images/lp/couch/huntington-beach-half-cleaned-tall.webp",
+    note: "Real proof in one picture",
+    status: "Idea",
+  },
+  {
+    id: "M-3",
+    label: "Real half-cleaned ottoman (photo)",
+    kind: "image",
+    src: "/images/before-after-1.jpg",
+    note: "Strong contrast, a bit messy room",
+    status: "Idea",
+  },
+];
+
+export type LabTest = {
+  id: string;
+  what: string;
+  where: string;
+  versions: string;
+  metric: string;
+  stopWhen: string;
+  status: "Planned" | "Running" | "Done";
+  started?: string;
+  result?: string;
+};
+
+export const LAB_TESTS: LabTest[] = [
+  {
+    id: "T-1",
+    what: "Hero headline",
+    where: "1) Meta ads: same ad, 3 headlines. 2) Then the website: each visitor gets one version at random.",
+    versions: "H-A, H-B, H-C (H-0 is today's control)",
+    metric: "Leads per 100 visitors (forms, text clicks, call clicks). In ads: cost per lead.",
+    stopWhen: "About 100 leads per version on the site. In ads: a clear winner on cost per lead.",
+    status: "Planned",
+  },
+  {
+    id: "T-2",
+    what: "Hero subheader",
+    where: "Website, after T-1 has a winner",
+    versions: "Write them here first",
+    metric: "Leads per 100 visitors",
+    stopWhen: "About 100 leads per version",
+    status: "Planned",
+  },
+  {
+    id: "T-3",
+    what: "Hero picture or video",
+    where: "Meta ads first (same text, different picture), then the website",
+    versions: "M-0, M-1, M-2, M-3",
+    metric: "Cost per lead in ads, then leads per 100 visitors",
+    stopWhen: "A clear winner in ads",
+    status: "Planned",
+  },
+  {
+    id: "T-4",
+    what: "Slider picture (PROOF block)",
+    where: "Pick by eye on this page, then test in ads. Not a lead test on the site: the slider is too far down to move leads.",
+    versions: "PROOF-1 to PROOF-5",
+    metric: "How many visitors drag the slider; cost per lead in ads",
+    stopWhen: "Vlad picks",
+    status: "Planned",
+  },
+];
+
+// Rules for every test (agreed Dec 16, 2026).
+export const LAB_RULES = [
+  "Test one thing at a time. If the headline and the picture change together, we can't tell which one worked.",
+  "One main number: leads per 100 visitors (forms, text clicks, call clicks).",
+  "Don't stop early. Wait for the number of leads we agreed on.",
+  "Every visitor keeps seeing the same version.",
+  "Write the result here, even when a version loses.",
+];

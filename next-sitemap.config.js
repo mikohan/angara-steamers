@@ -9,6 +9,7 @@ const config = {
     "/test",
     "/booking/*",
     "/styleguide",
+    "/lab",
     "/cart",
     "/thank-you",
     "/locations/riverside",
