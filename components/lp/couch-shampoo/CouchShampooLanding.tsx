@@ -132,7 +132,7 @@ const EXTRAS = [
 const steps = [
   {
     title: "Leave your number.",
-    text: "We text you in minutes.",
+    text: "We text you in seconds.",
   },
   {
     title: "Get your exact price.",
@@ -173,7 +173,7 @@ export async function CouchShampooLanding({
           ctaText={BUTTON}
           header={`Sofa and Couch Shampoo at Your Home in ${city}`}
           subheader={`We wash the stains, the dirt and the smell out. Fixed price, from $${FROM_PRICE}. ${GUARANTEE}`}
-          ctaNote="We text you in minutes."
+          ctaNote="We text you in seconds."
           tags={["Safe for kids and pets", "Insured and bonded"]}
         />
       </section>
@@ -417,7 +417,7 @@ export async function CouchShampooLanding({
       <CTA
         title="Get the exact price for your couch."
         subtitle={`Fixed price. ${GUARANTEE}`}
-        buttonNote="We text you in minutes."
+        buttonNote="We text you in seconds."
       />
 
       <LpFooter finePrint="Re-clean guarantee: if you don’t like the result, tell us and we clean the same item again at no charge." />

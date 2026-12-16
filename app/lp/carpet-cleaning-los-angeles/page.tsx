@@ -191,7 +191,7 @@ export default async function CarpetCleaningLandingPage() {
             <div className="mt-6 hidden md:block">
               <GetPriceButton />
               <p className="mt-3 text-sm text-muted">
-                We reply in minutes · We take 14 jobs a week
+                We reply in seconds · We take 14 jobs a week
               </p>
             </div>
           </div>
@@ -204,7 +204,7 @@ export default async function CarpetCleaningLandingPage() {
             <div className="mt-6 text-center md:hidden">
               <GetPriceButton />
               <p className="mt-3 text-sm text-muted">
-                We reply in minutes · We take 14 jobs a week
+                We reply in seconds · We take 14 jobs a week
               </p>
             </div>
           </div>

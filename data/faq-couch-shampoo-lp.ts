@@ -42,6 +42,6 @@ export const COUCH_SHAMPOO_FAQ = [
   {
     question: "How do I get a price?",
     answer:
-      "Leave your number in the form and we text you in minutes. Tell us how many seats your couch has, or send a photo, and we reply with the exact price and open times. You can also text us at (213) 759-0708.",
+      "Leave your number in the form and we text you in seconds. Tell us how many seats your couch has, or send a photo, and we reply with the exact price and open times. You can also text us at (213) 759-0708.",
   },
 ];
