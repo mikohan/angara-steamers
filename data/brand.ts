@@ -22,3 +22,9 @@ export const CERTIFIED_LONG =
 
 // Los Angeles only (Vlad, Dec 16, 2026). Orange County and other areas get their own pages later.
 export const SERVICE_AREA = "Los Angeles County";
+
+// Proof pictures for the trust section: IICRC certificates, the insurance and bond
+// certificate. Put the image in public/images/trust/ and add a line here, for example:
+//   { src: "/images/trust/iicrc-cct.jpg", alt: "IICRC CCT certificate", label: "IICRC CCT" },
+// Hide policy numbers and home addresses before you add a picture. Empty list = no row shown.
+export const TRUST_DOCS: { src: string; alt: string; label: string }[] = [];

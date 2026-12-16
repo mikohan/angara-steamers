@@ -6,8 +6,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { submitQuoteRequest } from "@/app/api/email/actions";
 import BeforeImage from "@/public/images/before-after-1.jpg";
+import { TrustBadges } from "./trust/TrustBadges";
 
-function CTAForm({ className }: { className?: string }) {
+function CTAForm({
+  className,
+  showTrust = false,
+}: {
+  className?: string;
+  showTrust?: boolean;
+}) {
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [phone, setPhone] = useState("");
 
@@ -175,6 +182,7 @@ function CTAForm({ className }: { className?: string }) {
                       : "GET A FREE QUOTE TODAY!"}
                   </button>
                 </form>
+                {showTrust && <TrustBadges className="mt-2" />}
                 <div className="mt-4 text-xs text-muted text-center">
                   By submitting, you agree to our{" "}
                   <a href="/policy" className="underline hover:text-primary">
@@ -202,10 +210,17 @@ function CTAForm({ className }: { className?: string }) {
   );
 }
 
-export function CTA({ className }: { className?: string }) {
+// showTrust: trust badges under the form (main site pages; off on ad landing pages).
+export function CTA({
+  className,
+  showTrust = false,
+}: {
+  className?: string;
+  showTrust?: boolean;
+}) {
   return (
     <Suspense fallback={null}>
-      <CTAForm className={className} />
+      <CTAForm className={className} showTrust={showTrust} />
     </Suspense>
   );
 }

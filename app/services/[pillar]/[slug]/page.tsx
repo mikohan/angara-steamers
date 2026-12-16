@@ -6,6 +6,7 @@ import FAQ from "@/components/FAQ";
 import { Hero } from "@/components/Hero";
 import { LatestProjectsService } from "@/components/LatestProjectsService";
 import { LogoTicker } from "@/components/LogoTicker";
+import { TrustSection } from "@/components/trust/TrustSection";
 import { Team } from "@/components/oldComponents/Team";
 import { VideoReviews } from "@/components/oldComponents/VideoReviews";
 import { WhyUs } from "@/components/oldComponents/WhyUs";
@@ -158,6 +159,7 @@ export default async function ServicePagePage({
         <section className="mx-auto max-w-7xl mt-16 md:mt-32">
           <WhyUs />
         </section>
+        <TrustSection />
         <section className="mx-auto max-w-7xl">
           <SectionWrapper>
             <Testimonials />
@@ -175,7 +177,7 @@ export default async function ServicePagePage({
           </section>
         )}
         <section className="py-16 md:py-32 mx-4">
-          <CTA />
+          <CTA showTrust />
         </section>
         {service.faq?.length > 0 && (
           <SectionWrapper>
@@ -196,7 +198,7 @@ export default async function ServicePagePage({
           </div>
         </SectionWrapper>
         <section className="mx-auto max-w-5xl my-16">
-          <CTA className="mx-4" />
+          <CTA className="mx-4" showTrust />
         </section>
         <section className="py-16 md:py-32">
           <VideoReviews />

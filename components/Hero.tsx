@@ -22,12 +22,8 @@ import { ButtonShiny } from "./common/ButtonShiny";
 import { QuoteDialog } from "./QuoteDialog";
 import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider";
 import { ratingLabel } from "@/lib/google-reviews";
-import {
-  ANSWER_SPEED,
-  CERTIFIED,
-  INSURED,
-  PROMISE_RECLEAN,
-} from "@/data/brand";
+import { PROMISE_RECLEAN } from "@/data/brand";
+import { MediaTrustBadges, TrustBadges } from "./trust/TrustBadges";
 
 interface IProps {
   className?: string;
@@ -37,7 +33,7 @@ interface IProps {
   video: boolean;
   ctaText?: string; // main button text; ButtonShiny default when omitted
   showProcessButton?: boolean; // "Watch Our Process" button (image hero only)
-  showTrustLine?: boolean; // "We answer in seconds... Insured & Bonded. IICRC Certified." (main site pages; off on ad landing pages)
+  showTrustLine?: boolean; // trust badges next to the button and on the video/photo (main site pages; off on ad landing pages)
 }
 
 function Hero({
@@ -86,11 +82,6 @@ function Hero({
             <p className="heading-sub mt-4 md:mt-6">
               {h2}
             </p>
-            {showTrustLine && (
-              <p className="text-base font-semibold text-foreground mt-4">
-                {ANSWER_SPEED} {INSURED}. {CERTIFIED}.
-              </p>
-            )}
 
             <div className="w-full flex flex-col md:flex-row gap-4 mt-8 md:mt-12 justify-center md:justify-start">
               <QuoteDialog>
@@ -145,6 +136,9 @@ function Hero({
                 </Dialog>
               )}
             </div>
+            {showTrustLine && (
+              <TrustBadges className="mt-8 w-full max-w-xl self-center md:self-start" />
+            )}
           </div>
         </div>
 
@@ -161,6 +155,7 @@ function Hero({
                 fill
                 sizes="(max-width: 768px) 100vw, 500px"
               />
+              {showTrustLine && <MediaTrustBadges />}
             </div>
           )}
           {video && (
@@ -172,6 +167,7 @@ function Hero({
                 autoPlay={true}
                 muted={true}
               />
+              {showTrustLine && <MediaTrustBadges />}
             </div>
           )}
         </div>

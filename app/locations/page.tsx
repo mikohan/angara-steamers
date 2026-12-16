@@ -108,7 +108,7 @@ export default async function LocationsPage() {
           ))}
         </div>
         <section className="my-16 md:my-32">
-          <CTA />
+          <CTA showTrust />
         </section>
       </main>
     </>

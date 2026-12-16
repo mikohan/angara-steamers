@@ -109,7 +109,7 @@ export default async function ProjectsPage() {
           <LogoTicker />
         </section>
         <section className="my-16">
-          <CTA />
+          <CTA showTrust />
         </section>
       </main>
     </>

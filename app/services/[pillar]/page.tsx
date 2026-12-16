@@ -142,7 +142,7 @@ export default async function ServicesPage({
           <Testimonials />
         </section>
         <section className="px-4 max-w-5xl mx-auto my-32">
-          <CTA />
+          <CTA showTrust />
         </section>
       </main>
     </>

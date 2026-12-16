@@ -9,6 +9,7 @@ import SafeShampoos from "@/components/SafeShampoos";
 import { SectionWrapper } from "@/components/common/SectionWrapper";
 import { Metadata } from "next";
 import { LogoTicker } from "@/components/LogoTicker";
+import { TrustSection } from "@/components/trust/TrustSection";
 import { CarpetSliderPerks } from "@/components/games/CarpetSliderPerks";
 import { CTA } from "@/components/CTA";
 import { FAQSection } from "@/components/FAQSection";
@@ -109,6 +110,7 @@ export default async function HomePage() {
       <section className="py-8 md:py-16">
         <CarpetSliderPerks />
       </section>
+      <TrustSection />
 
       <section className="relative pt-32 pb-32">
         <div className="absolute top-0 left-0 -z-10 h-[30%] w-full bg-linear-180 from-primary/10 to-background"></div>
@@ -136,7 +138,7 @@ export default async function HomePage() {
       </section>
       <FAQSection />
       <section className="max-w-6xl mx-auto mb-16">
-        <CTA />
+        <CTA showTrust />
       </section>
     </div>
   );
