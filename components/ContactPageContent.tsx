@@ -85,6 +85,11 @@ export function ContactPageContent() {
               </a>
             </div>
             <div className="flex items-center gap-3">
+              <span className="text-primary font-semibold">Hours:</span>
+              {/* Same hours as BUSINESS_CONFIG.opening_hours (search markup) */}
+              <span>Mon to Fri 8 AM to 8 PM. Sat and Sun 9 AM to 6 PM.</span>
+            </div>
+            <div className="flex items-center gap-3">
               <span className="text-primary font-semibold">Text us:</span>
               <span>We answer in seconds, day or night.</span>
             </div>

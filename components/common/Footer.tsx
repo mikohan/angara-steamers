@@ -124,6 +124,19 @@ export async function Footer({ navItems }: FooterProps) {
                 {link.title}
               </Link>
             ))}
+            {/* Footer only: the top menu has no room (Dec 16, 2026) */}
+            <Link
+              href="/reviews"
+              className="py-1 hover:text-primary transition-colors text-lg md:text-base"
+            >
+              Reviews
+            </Link>
+            <Link
+              href="/pro-vs-home-machine"
+              className="py-1 hover:text-primary transition-colors text-lg md:text-base"
+            >
+              Pro vs Home Machine
+            </Link>
             <Link
               href="/policy"
               className="py-1 hover:text-primary transition-colors text-lg md:text-base font-semibold text-primary-800"

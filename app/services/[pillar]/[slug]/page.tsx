@@ -7,6 +7,7 @@ import { Hero } from "@/components/Hero";
 import { LatestProjectsService } from "@/components/LatestProjectsService";
 import { LogoTicker } from "@/components/LogoTicker";
 import { TrustSection } from "@/components/trust/TrustSection";
+import { OwnerBlock } from "@/components/trust/OwnerBlock";
 import { Team } from "@/components/oldComponents/Team";
 import { VideoReviews } from "@/components/oldComponents/VideoReviews";
 import { WhyUs } from "@/components/oldComponents/WhyUs";
@@ -160,6 +161,7 @@ export default async function ServicePagePage({
           <WhyUs />
         </section>
         <TrustSection />
+        <OwnerBlock />
         <section className="mx-auto max-w-7xl">
           <SectionWrapper>
             <Testimonials />

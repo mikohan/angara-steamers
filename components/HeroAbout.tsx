@@ -19,8 +19,8 @@ interface IHeroAbout {
 }
 
 export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
-  const src_mp4 = video ? video : "/videos/land_process.mp4";
-  const src_webm = video ? video : "/videos/land_process.webm";
+  const src_mp4 = video ? video : "/videos/land_process_720.mp4";
+  const src_webm = video ? video : "/videos/land_process_720.webm";
   const posterImg = poster ? poster : MeVasya.src;
   const googleReviews = useGoogleReviews();
 

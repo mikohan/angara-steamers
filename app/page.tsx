@@ -1,4 +1,4 @@
-import { Team } from "@/components/oldComponents/Team";
+import { OwnerBlock } from "@/components/trust/OwnerBlock";
 import { VideoReviews } from "@/components/oldComponents/VideoReviews";
 import { Hero } from "@/components/Hero";
 import { Testimonials } from "@/components/Testimonials";
@@ -120,9 +120,7 @@ export default async function HomePage() {
         <Testimonials />
       </section>
 
-      <section>
-        <Team />
-      </section>
+      <OwnerBlock />
       <section className="py-32 mx-auto max-w-7xl px-4">
         <GoogleMap lat={33.9792} lng={-118.4138} zoom={14} />
       </section>

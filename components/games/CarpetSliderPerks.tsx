@@ -72,7 +72,7 @@ export const CarpetSliderPerks = () => {
     dirty.onload = handleLoad;
 
     clean.src = "/images/rug-after.jpg";
-    dirty.src = "/images/rug-before-mites.jpg";
+    dirty.src = "/images/rug-before.jpg";
   }, []);
 
   // 2. Responsive Resizing Based on Dynamic Aspect Ratio
