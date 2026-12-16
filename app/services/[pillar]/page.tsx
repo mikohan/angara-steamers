@@ -114,7 +114,7 @@ export default async function ServicesPage({
       <main>
         <section className="px-4 mx-auto max-w-7xl">
           <Breadcrumbs className="mt-8" segments={breadcrumbSegments} />
-          <Hero video />
+          <Hero video showTrustLine />
         </section>
 
         <section>{/* <pre>{JSON.stringify(jsonLd, null, 2)}</pre> */}</section>

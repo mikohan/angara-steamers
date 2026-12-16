@@ -1,16 +1,18 @@
 "use client"
 import React from "react"
 import { motion } from "framer-motion"
-import { ShieldCheck, Leaf, MapPin, Clock, Sparkles, Heart } from "lucide-react"
+import { ShieldCheck, Leaf, MapPin, Clock, Award, MessageCircle, Wallet } from "lucide-react"
+import { CERTIFIED, INSURED } from "@/data/brand"
 import { cn } from "@/lib/utils"
 
 const ADVANTAGES = [
-  { icon: ShieldCheck, text: "Licensed & Insured" },
-  { icon: Leaf, text: "Eco-Friendly Solutions" },
-  { icon: MapPin, text: "Serving All of Los Angeles" },
-  { icon: Clock, text: "Reliable Scheduling" },
-  { icon: Heart, text: "Pet & Kid Safe" },
-  { icon: Sparkles, text: "Hospital-Grade Clean" },
+  { icon: ShieldCheck, text: INSURED },
+  { icon: Award, text: CERTIFIED },
+  { icon: Wallet, text: "Pay After You See It" },
+  { icon: MessageCircle, text: "We Answer in Seconds, Day or Night" },
+  { icon: Clock, text: "Exact Arrival Time" },
+  { icon: Leaf, text: "Non-Toxic Shampoo" },
+  { icon: MapPin, text: "LA & Orange County" },
 ]
 interface Props {
   className?: string

@@ -23,16 +23,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const reviews = await getGoogleReviews();
   return {
     title:
-      "Professional Upholstery & Carpet Cleaning Service in LA | Angara Steamers",
+      "Couch & Carpet Cleaning in Los Angeles and Orange County | Angara Steamers",
     description:
-      "Restore your furniture's freshness with Angara Steamers. Top-rated, safe, and professional upholstery and carpet cleaning across Los Angeles. Fast, reliable results for families and pets.",
+      "We pull dirt and odor out of couches and carpets in LA and Orange County so they look new again. Fixed price, pay after you see the result, free re-clean. Insured, bonded, IICRC certified.",
     metadataBase: new URL(
       process.env.NEXT_PUBLIC_COMPANY_WEBSITE || "https://angarasteamers.com",
     ),
     openGraph: {
-      title: "Angara Steamers | Professional Upholstery Cleaning in LA",
+      title: "Angara Steamers | Couch & Carpet Cleaning in LA and OC",
       description: withReviews(
-        "Expert eco-friendly steam cleaning for couches, carpets, and mattresses. Serving all of Los Angeles.",
+        "Couch and carpet cleaning in LA and Orange County. Fixed price, pay after you see the result, free re-clean.",
         reviews,
       ),
       url: process.env.NEXT_PUBLIC_COMPANY_WEBSITE,
@@ -102,7 +102,7 @@ export default async function HomePage() {
         }}
       />
       <section className="px-4">
-        <Hero video={true} />
+        <Hero video={true} showTrustLine />
       </section>
       <section className="py-8 md:py-16">
         <LogoTicker />

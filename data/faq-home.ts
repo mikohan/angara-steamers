@@ -14,27 +14,42 @@ export const HOME_FAQ = [
   {
     question: "Is it safe for kids and pets?",
     answer:
-      "Yes. We clean with a non-toxic shampoo and 200°F hot water, so kids and pets can sit back down once the fabric is dry.",
+      "Yes. We clean with a non-toxic shampoo, safe as dish soap, and rinse it out. Kids and pets can sit back down once the fabric is dry.",
   },
   {
     question: "Will the stains come out?",
     answer:
-      "Everyday stains like food, drinks, dirt and pet accidents usually come out completely. Very old or dye stains can sometimes only be lightened, and we tell you honestly before we start. If a stain we cleaned comes back, we come back and clean it again for free.",
+      "Everyday stains like food, drinks and dirt usually come out. Very old or dye stains can sometimes only fade, and the technician tells you which ones before the work starts. We don't promise every stain. We promise this: if you don't like the result, we clean it again, free.",
   },
   {
     question: "How do you clean a couch?",
     answer:
-      "We vacuum, pre-treat the stains, shampoo and scrub the fabric, then rinse it with 200°F hot water and pull the dirt out. Cushions, sides, back and the area under the seats all get cleaned.",
+      "We vacuum, treat every stain, scrub a non-toxic shampoo into the fabric, then rinse it and pull the water and dirt back out with a top-tier pro machine. Seats, every side of the cushions, the back, the sides and the area under the cushions all get cleaned. A 3-seat couch takes about 1 to 1.5 hours.",
   },
   {
     question: "When do I pay?",
     answer:
-      "After the job, once you have seen the result. Cards are accepted.",
+      "After the job, once you have seen the result. The price we quote is the price you pay. We take cards, Zelle, Venmo, PayPal, Apple Cash, cash and checks.",
   },
   {
     question: "Which areas do you serve?",
     answer:
       "All of Los Angeles County and Orange County: from Santa Clarita and the San Fernando Valley to the Westside, the South Bay and the OC coast.",
+  },
+  {
+    question: "Are you insured and certified?",
+    answer:
+      "Yes. Angara Steamers is insured and bonded. Our technicians are IICRC certified in carpet cleaning (CCT) and upholstery cleaning (UCT).",
+  },
+  {
+    question: "How fast do you answer?",
+    answer:
+      "In seconds, day or night. Text us a photo of your couch or carpet and you get the exact price and open times right away.",
+  },
+  {
+    question: "What if I don't like the result?",
+    answer:
+      "We clean it again, free. Tell the technician before they leave, or text us after the job.",
   },
   {
     question: "How do I get a price?",

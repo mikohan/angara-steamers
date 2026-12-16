@@ -58,7 +58,7 @@ function Testimonials({ only }: { only?: string[] } = {}) {
       </div>
       <h2 className="heading-h2 mt-12 text-center">What our customers say</h2>
       <h3 className="heading-h3 text-center mt-2 px-8 mb-16 md:mb-32">
-        Our customer love us so much. All reviews are real.
+        Real reviews from our Google page, word for word.
         <a
           href={GMB}
           target="_blank"
@@ -66,7 +66,7 @@ function Testimonials({ only }: { only?: string[] } = {}) {
           className="text-couchBlue underline"
         >
           {" "}
-          Check it here.
+          Read them all.
         </a>
       </h3>
       <div className="flex justify-center gap-6 mt-4 mask-[linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[868px] overflow-hidden">

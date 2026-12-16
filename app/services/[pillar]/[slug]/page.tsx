@@ -144,6 +144,7 @@ export default async function ServicePagePage({
           <div className="mx-4 md:mx-0">
             <Breadcrumbs className="my-4" segments={breadcrumbSegments} />
             <Hero
+              showTrustLine
               header={service.title}
               heroImage={heroImageUrl}
               video={false}

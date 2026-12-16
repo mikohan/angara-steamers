@@ -7,29 +7,32 @@ import {
   MouseEvent as ReactMouseEvent,
   TouchEvent as ReactTouchEvent,
 } from "react";
-import { Leaf, Clock, Zap, ShieldCheck } from "lucide-react";
+import { Sofa, Clock, Zap, ShieldCheck } from "lucide-react";
+import { PROMISE_RECLEAN } from "@/data/brand";
 
 const perks = [
   {
-    icon: Leaf,
-    title: "Eco-Friendly",
+    icon: Zap,
+    title: "Dirt and Odor Out",
     description:
-      "Best-in-class non-toxic shampoos safe for your family and pets.",
+      "We treat every stain, scrub in a non-toxic shampoo, rinse it, and a top-tier pro machine pulls the dirt back out.",
+  },
+  {
+    icon: Sofa,
+    title: "The Whole Couch",
+    description:
+      "Seats, every side of the cushions, the back, the sides and under the cushions. Sectionals are taken apart.",
   },
   {
     icon: Clock,
-    title: "Always On Time",
-    description: "We respect your schedule with punctual, reliable service.",
-  },
-  {
-    icon: Zap,
-    title: "Powerful Extraction",
-    description: "High-pressure equipment that leaves your carpet almost dry.",
+    title: "Exact Time, Fixed Price",
+    description:
+      "The technician comes at the time you picked. The price we quote is the price you pay, after you see the result.",
   },
   {
     icon: ShieldCheck,
-    title: "Re-clean Guarantee",
-    description: "If a stain we cleaned comes back, we come back and clean it again for free.",
+    title: "Free Re-clean",
+    description: PROMISE_RECLEAN,
   },
 ];
 
@@ -179,7 +182,7 @@ export const CarpetSliderPerks = () => {
 
       <div className="w-full md:w-1/2 space-y-10">
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-          Professional Care
+          It Looks New Again
         </h2>
         <div className="space-y-8">
           {perks.map((perk) => (

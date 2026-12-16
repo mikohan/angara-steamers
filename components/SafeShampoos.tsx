@@ -44,11 +44,10 @@ export default function SafeShampoos() {
           viewport={{ once: true }}
         >
           <div className="space-y-4">
-            <h2 className="heading-h2">About Shampoos We use</h2>
+            <h2 className="heading-h2">The Shampoo We Use</h2>
             <p className="text-muted text-lg">
-              Pure, Clean, and Safe for Everyone Your home is where your kids
-              play and your pets lounge. That is why we use professional-grade
-              shampoos designed to keep your space healthy, vibrant, and soft.
+              Your kids and pets sit on this couch every day. So we use a
+              non-toxic shampoo, safe as dish soap, and we rinse it out.
             </p>
           </div>
 
@@ -57,36 +56,29 @@ export default function SafeShampoos() {
               <strong className="block text-primary">
                 Family & Pet Ready:
               </strong>
-              Our cleaning process is designed with your smallest family members
-              in mind. From the moment your furniture is dry, it is ready for
-              your kids to play on and your pets to curl up on, comfortably and
-              securely.
+              Once the fabric is dry, kids and pets can sit on it again.
             </p>
             <p className="text-foreground">
               <strong className="block text-primary">The Look of New:</strong>
-              Experience the satisfaction of furniture that looks refreshed and
-              feels revitalized. Our shampoos lift away deep-set dirt, bringing
-              back the original, bright look of your favorite pieces.
+              The shampoo lifts the dirt out of the fabric. The color comes back
+              and the couch looks new again.
             </p>
             <p className="text-foreground">
               <strong className="block text-primary">
-                A Natural, Fresh Environment:
+                No Odor Left Behind:
               </strong>
-              We leave your home feeling airy and crisp. You’ll walk into a room
-              that smells like a gentle, clean breeze, creating the perfect,
-              cozy atmosphere for your family.
+              We pull the odor out with the dirt. The room just smells clean.
             </p>
             <p className="text-foreground">
               <strong className="block text-primary">Soft to the Touch:</strong>
-              Beyond just looking clean, your upholstery will feel gentle and
-              soft under your hands. It’s the kind of clean you feel every time
-              you sit down.
+              We rinse the shampoo out, so no sticky residue stays in the
+              fabric. It feels soft when you sit down.
             </p>
           </div>
 
           <p className="font-medium italic border-l-4 border-primary pl-4 text-foreground/80">
-            Everything we do is focused on your comfort and peace of mind. Your
-            home deserves a clean that feels just as good as it looks.
+            Fixed price. You pay after you see the result. Don&apos;t like it?
+            We clean it again, free.
           </p>
         </motion.div>
 

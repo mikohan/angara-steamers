@@ -65,7 +65,7 @@ export default function PrivacyPolicy() {
           <div className="relative aspect-4/5 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-primary/20">
             <Image
               src={MainImage}
-              alt="Owner of Angara Streamers"
+              alt="Owner of Angara Steamers"
               fill
               sizes="(max-width: 768px) 100vw, 40vw"
               className="object-cover"
@@ -76,7 +76,7 @@ export default function PrivacyPolicy() {
                 Dedicated to Your Trust
               </p>
               <p className="text-white/90 mt-2 font-medium">
-                Angara Streamers Upholstery Cleaning
+                Angara Steamers Upholstery Cleaning
               </p>
             </div>
           </div>

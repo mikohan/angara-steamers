@@ -30,7 +30,7 @@ export default function ThankYouPage() {
           </div>
 
           <p className="text-muted-foreground text-lg">
-            Thank you for trusting Angara Streamers. Your order has been
+            Thank you for trusting Angara Steamers. Your order has been
             successfully placed. Our team will reach out shortly to finalize
             your appointment details.
           </p>

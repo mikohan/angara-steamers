@@ -37,7 +37,7 @@ export async function POST(req: Request) {
 
     // 3. Prepare and send the email
     const emailBody = `
-      <h1>New Booking: Angara Streamers</h1>
+      <h1>New Booking: Angara Steamers</h1>
       <p><strong>Customer:</strong> ${session.customer_details?.email}</p>
       <h3>Order Details:</h3>
       <ul>

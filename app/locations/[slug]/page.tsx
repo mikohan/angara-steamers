@@ -258,6 +258,7 @@ export default async function Location({ params }: PageProps) {
         <section className="px-4 max-w-7xl mx-auto">
           <Breadcrumbs segments={breadcrumbSegments} className="mt-8" />
           <Hero
+            showTrustLine
             video={false}
             header={location.h1_heading}
             subheader={location.h2_subheadning}

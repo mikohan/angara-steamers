@@ -5,6 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { VideoComponent } from "./oldComponents/VideoComponent";
 import MeVasya from "@/public/images/me_vasya.webp";
+import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider";
+import { ratingLabel } from "@/lib/google-reviews";
+import { jobsDoneLine } from "@/lib/jobs-count";
+import { CERTIFIED, INSURED, MISSION } from "@/data/brand";
 
 interface IHeroAbout {
   video?: string;
@@ -18,6 +22,7 @@ export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
   const src_mp4 = video ? video : "/videos/land_process.mp4";
   const src_webm = video ? video : "/videos/land_process.webm";
   const posterImg = poster ? poster : MeVasya.src;
+  const googleReviews = useGoogleReviews();
 
   return (
     <section className="relative overflow-hidden bg-background py-20 lg:py-32">
@@ -48,9 +53,10 @@ export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
             className="absolute -bottom-6 -left-6 rounded-2xl bg-background p-4 shadow-lg border border-muted/20"
           >
             <p className="text-sm font-semibold text-foreground">
-              ⭐ Rated 4.9/5
+              ⭐ {ratingLabel(googleReviews.rating)} on Google (
+              {googleReviews.count} reviews)
             </p>
-            <p className="text-xs text-muted">Over 5000+ couches cleaned</p>
+            <p className="text-xs text-muted">{jobsDoneLine()}</p>
           </motion.div>
         </motion.div>
 
@@ -65,9 +71,8 @@ export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
               <h1>{header}</h1>
             ) : (
               <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
-                Professional{" "}
-                <span className="text-primary">Steam Cleaning</span> for Your
-                Home
+                We Make Your Couch{" "}
+                <span className="text-primary">Look New Again</span>
               </h1>
             )}
 
@@ -75,9 +80,7 @@ export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
               <p className="mt-4 text-lg text-muted-foreground">{subheader}</p>
             ) : (
               <p className="mt-4 text-lg text-muted-foreground">
-                Angara Streamers uses advanced steam technology to lift stains,
-                allergens, and odors. Restore your furniture to its original
-                glory without harsh chemicals.
+                {MISSION} {INSURED}. {CERTIFIED}.
               </p>
             )}
           </motion.div>
@@ -89,16 +92,16 @@ export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
             transition={{ delay: 0.4 }}
           >
             <Link
-              href="/services/upholstery"
+              href="/prices"
               className="rounded-full bg-primary px-8 py-3 text-white font-medium touch-feedback hover:opacity-90"
             >
               Book Now
             </Link>
             <Link
-              href="/contact"
+              href="/text-us"
               className="rounded-full bg-muted/20 px-8 py-3 text-foreground font-medium touch-feedback hover:bg-muted/30"
             >
-              See Our Process
+              Text Us
             </Link>
           </motion.div>
         </div>

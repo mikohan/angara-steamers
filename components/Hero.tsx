@@ -22,6 +22,12 @@ import { ButtonShiny } from "./common/ButtonShiny";
 import { QuoteDialog } from "./QuoteDialog";
 import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider";
 import { ratingLabel } from "@/lib/google-reviews";
+import {
+  ANSWER_SPEED,
+  CERTIFIED,
+  INSURED,
+  PROMISE_RECLEAN,
+} from "@/data/brand";
 
 interface IProps {
   className?: string;
@@ -31,6 +37,7 @@ interface IProps {
   video: boolean;
   ctaText?: string; // main button text; ButtonShiny default when omitted
   showProcessButton?: boolean; // "Watch Our Process" button (image hero only)
+  showTrustLine?: boolean; // "We answer in seconds... Insured & Bonded. IICRC Certified." (main site pages; off on ad landing pages)
 }
 
 function Hero({
@@ -41,17 +48,18 @@ function Hero({
   subheader,
   ctaText,
   showProcessButton = true,
+  showTrustLine = false,
 }: IProps) {
   const [isOpen, setIsOpen] = useState(false);
   const googleReviews = useGoogleReviews();
 
   const h1 = header
     ? header
-    : "Upholstery & Carpet Professional Steam Cleaning in LA";
+    : "Couch & Carpet Cleaning in LA That Looks New Again";
   const heroImageUrl = heroImage ? heroImage : MyImage.src;
   const h2 = subheader
     ? subheader
-    : "We restore freshness, remove odors, and save your furniture time & money. Professional, safe, fast.";
+    : `We pull dirt and odor out of your couch and carpet. Fixed price, paid after you see the result. ${PROMISE_RECLEAN}`;
 
   return (
     <section
@@ -78,6 +86,11 @@ function Hero({
             <p className="text-lg md:text-xl text-muted-foreground mt-4 md:mt-8">
               {h2}
             </p>
+            {showTrustLine && (
+              <p className="text-base font-semibold text-foreground mt-4">
+                {ANSWER_SPEED} {INSURED}. {CERTIFIED}.
+              </p>
+            )}
 
             <div className="w-full flex flex-col md:flex-row gap-4 mt-8 md:mt-12 justify-center md:justify-start">
               <QuoteDialog>
@@ -86,7 +99,7 @@ function Hero({
                   size="lg"
                   className="rounded-full px-8 text-white text-lg font-bold"
                 >
-                  Get a Free Quote
+                  Get Your Exact Price
                 </ButtonShiny>
               </QuoteDialog>
 

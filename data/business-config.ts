@@ -4,7 +4,7 @@ export const BUSINESS_CONFIG = {
   slogan: "Premium Carpet, Couch & Upholstery Cleaning",
   siteName: "Angara Steamers The best Carpet & Upholstery Cleaners",
   founder: "Vladimir Vostrikov",
-  founding_date: "2022-4-07",
+  founding_date: "2023-04-10", // Google Business Profile opening date (Notion, Angara Steamers page)
   founding_location: "Los Angeles, CA",
   phone:
     formatPhoneForSchema(process.env.NEXT_PUBLIC_COMPANY_PHONE || "") ||
@@ -30,14 +30,14 @@ export const BUSINESS_CONFIG = {
   knowsAbout: [
     "Restoration of stained or worn upholstery",
     "Removal of pet odors and organic stains",
-    "High-heat (200°F) steam extraction",
-    "Rapid-dry textile restoration",
-    "Deep-fiber allergen and dust mite extraction",
-    "Safe cleaning for luxury and performance fabrics",
-    "Residential mattress sanitization",
-    "Elimination of deep-set household allergens",
-    "Professional fabric fiber maintenance",
-    "Sanitization of heavily used home furniture",
+    "Couch and sofa shampoo cleaning",
+    "Sectional cleaning",
+    "Carpet cleaning",
+    "Mattress cleaning",
+    "Area rug cleaning",
+    "Pet odor treatment",
+    "IICRC Carpet Cleaning Technician (CCT)",
+    "IICRC Upholstery and Fabric Cleaning Technician (UCT)",
   ],
   // Fallback only. The site reads the live rating and review count from Google once a day
   // (lib/google-reviews.ts). These two are shown when Google does not answer.

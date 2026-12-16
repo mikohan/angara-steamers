@@ -150,7 +150,7 @@ function QuoteDialogInner({ children }: { children: React.ReactNode }) {
           <a href="/policy" className="underline hover:text-primary">
             Privacy Policy
           </a>{" "}
-          and consent to receive communication from Angara Streamers.
+          and consent to receive communication from Angara Steamers.
         </div>
       </DialogContent>
     </Dialog>

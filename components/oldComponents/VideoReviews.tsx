@@ -1,5 +1,6 @@
 import { Tag } from "@/components/oldComponents/Tag";
 import { VideoComponentTestimonials } from "./VideoComponentTestimonials";
+import { jobsDoneLine } from "@/lib/jobs-count";
 import Test3Poster from "@/public/oldMedia/couch/test3.jpg";
 import Test2Poster from "@/public/oldMedia/couch/test2.jpg";
 import Test1Poster from "@/public/oldMedia/couch/test1.jpg";
@@ -15,7 +16,7 @@ export const VideoReviews = () => {
             What people say about us
           </h2>
           <h3 className="subheader text-center mt-2">
-            Helped 1000+ families - fast, safe, professional
+            {jobsDoneLine()}
           </h3>
           {/* Common container */}
           <div className="flex flex-col md:flex-row gap-8 pt-16 justify-center">

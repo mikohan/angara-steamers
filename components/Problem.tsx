@@ -12,7 +12,8 @@ export const Problem = () => (
           Think your couch is ruined?
         </h2>
         <h3 className="subheader text-center mt-4">
-          We bring it back—fast, safe, professional
+          Keep the couch you have. We pull the dirt and odor out so it looks
+          new again.
         </h3>
         <div className="mt-16 flex flex-col md:flex-row md:gap-8 font-blauerRegular">
           {problems.map((obj, i) => (

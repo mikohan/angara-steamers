@@ -66,8 +66,8 @@ export function ContactPageContent() {
             Let&apos;s Refresh Your Space
           </h1>
           <p className="text-lg text-muted">
-            Have questions about our upholstery cleaning process? We&apos;re
-            here to help you get that fresh-home feeling back.
+            Send a photo of your couch or carpet and get the exact price. We
+            answer in seconds, day or night.
           </p>
           <div className="space-y-4 pt-4">
             <div className="flex items-center gap-3">
@@ -76,7 +76,17 @@ export function ContactPageContent() {
             </div>
             <div className="flex items-center gap-3">
               <span className="text-primary font-semibold">Service Area:</span>
-              <span>Serving the greater area</span>
+              <span>Los Angeles County and Orange County</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-primary font-semibold">Phone:</span>
+              <a href={`tel:${process.env.NEXT_PUBLIC_COMPANY_PHONE}`} className="underline">
+                {process.env.NEXT_PUBLIC_COMPANY_PHONE}
+              </a>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-primary font-semibold">Text us:</span>
+              <span>We answer in seconds, day or night.</span>
             </div>
           </div>
         </div>
