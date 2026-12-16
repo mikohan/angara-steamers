@@ -1,5 +1,5 @@
 /**
- * /sitemap-places.xml: every live city page and every job page.
+ * /sitemap-places.xml: every live city page, every job page and every blog article.
  *
  * Built from the CMS on request (1-hour cache), page by page, so new and
  * moved jobs show up here without a deploy. The build-time sitemap used to
@@ -9,6 +9,7 @@
 import { fetchStrapiAll } from "@/lib/strapi";
 import { isLiveLocation } from "@/lib/live-locations";
 import type { LocationPage, Project } from "@/types";
+import { getArticles } from "@/lib/articles";
 
 export const revalidate = 3600;
 
@@ -24,7 +25,7 @@ function entry(path: string, lastmod?: string | null) {
 }
 
 export async function GET() {
-  const [locations, projects] = await Promise.all([
+  const [locations, projects, articles] = await Promise.all([
     fetchStrapiAll<LocationPage>("location-pages", {
       fields: ["slug", "updatedAt"],
       populate: { projects: { fields: ["slug"] } },
@@ -33,6 +34,7 @@ export async function GET() {
       fields: ["slug", "updatedAt"],
       populate: { location_page: { fields: ["slug"] } },
     }),
+    getArticles(),
   ]);
 
   const urls = [
@@ -44,6 +46,8 @@ export async function GET() {
       .map((p) =>
         entry(`/projects/${p.location_page!.slug}/${p.slug}`, p.updatedAt),
       ),
+    // Blog help articles (Strapi "article")
+    ...articles.map((a) => entry(`/blog/${a.slug}`, a.updatedAt)),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

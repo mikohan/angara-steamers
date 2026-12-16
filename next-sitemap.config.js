@@ -18,6 +18,7 @@ const config = {
     // in /sitemap-places.xml (built on request), so the build-time list never
     // goes stale or stops at one page of CMS results.
     "/projects/*",
+    "/blog/*",
     "/locations/*",
     "/sitemap-places.xml",
     // Ad landing pages are noindex (app/lp/layout.tsx), so they stay out of the sitemap too.
