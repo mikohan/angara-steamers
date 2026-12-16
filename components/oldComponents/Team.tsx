@@ -7,7 +7,7 @@ export const Team = () => (
     <div className="px-6 container mx-auto">
       <div className="flex flex-col justify-center items-center">
         <h2 className="heading-h2 mt-8 text-center">Our Team</h2>
-        <h3 className="heading-h3 text-center mt-4">
+        <h3 className="heading-sub text-center mt-4">
           {CERTIFIED}. {INSURED}.
         </h3>
         <div className="mt-16 flex flex-col md:flex-row md:gap-8 font-blauerRegular">

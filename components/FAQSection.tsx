@@ -23,7 +23,7 @@ export function FAQSection() {
       <WaveDivider position="top" fill="var(--color-background)" />
       <div className="container mx-auto max-w-6xl px-6">
         <div className="mb-16 w-full text-center">
-          <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
+          <h2 className="text-3xl md:text-[2.5rem] leading-[1.15] text-balance font-bold tracking-tight">
             Questions?
             <span className="text-foreground/70"> Answers.</span>
           </h2>

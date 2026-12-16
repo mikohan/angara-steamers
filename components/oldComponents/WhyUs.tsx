@@ -14,7 +14,7 @@ export const WhyUs = () => {
       <div className="flex flex-col justify-center items-center mt-8">
         <Tag text="Safe for Pets and Children" />
         <h2 className="mt-12 heading-h2  text-center">Why us</h2>
-        <h3 className="heading-h3 text-center mt-2">
+        <h3 className="heading-sub text-center mt-2">
           {jobsDoneLine()}
         </h3>
         {/* Box for bulleted list */}

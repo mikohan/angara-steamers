@@ -214,7 +214,7 @@ export default async function ProjectPage({
                   </span>
                 </div>
               </div>
-              <h1 className="text-3xl md:text-5xl font-bold mb-6">
+              <h1 className="text-3xl md:text-5xl leading-[1.15] text-balance font-bold mb-6">
                 {projectInstance.title}
               </h1>
             </div>

@@ -57,7 +57,7 @@ function Testimonials({ only }: { only?: string[] } = {}) {
         <Tag text="Testimonials" />
       </div>
       <h2 className="heading-h2 mt-12 text-center">What our customers say</h2>
-      <h3 className="heading-h3 text-center mt-2 px-8 mb-16 md:mb-32">
+      <h3 className="heading-sub text-center mt-2 px-8 mb-16 md:mb-32">
         Real reviews from our Google page, word for word.
         <a
           href={GMB}

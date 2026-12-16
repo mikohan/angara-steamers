@@ -81,8 +81,13 @@
   }
 }
 @layer components {
+  /* Section headings: 30px phones, 40px desktop, with room between lines (Vlad, Dec 16, 2026). */
   .heading-h2 {
-    @apply text-4xl md:text-5xl font-bold tracking-tight text-foreground;
+    @apply text-3xl md:text-[2.5rem] leading-[1.15] font-bold tracking-tight text-foreground text-balance;
+  }
+  /* Subheaders under page and section headings: bold, in the dark brand blue. */
+  .heading-sub {
+    @apply text-lg md:text-xl leading-snug font-semibold text-primary-800 text-balance;
   }
   .heading-h3 {
     @apply text-lg font-medium tracking-tight text-muted/80;

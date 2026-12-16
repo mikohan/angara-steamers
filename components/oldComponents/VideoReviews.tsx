@@ -12,10 +12,10 @@ export const VideoReviews = () => {
         {/* Vertical flex for all boxes on the page. */}
         <div className="flex flex-col justify-center items-center mt-8">
           <Tag text="Safe for Pets and Children" className="hidden md:block" />
-          <h2 className="text-3xl md:text-5xl font-gradient font-blauerSemibold text-center font-gradient">
+          <h2 className="text-3xl md:text-[2.5rem] leading-[1.15] font-gradient font-blauerSemibold text-center text-balance">
             What people say about us
           </h2>
-          <h3 className="subheader text-center mt-2">
+          <h3 className="heading-sub text-center mt-2">
             {jobsDoneLine()}
           </h3>
           {/* Common container */}

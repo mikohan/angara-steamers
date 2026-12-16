@@ -80,10 +80,10 @@ function Hero({
           </div>
 
           <div className="flex flex-col md:items-start text-center md:text-left">
-            <h1 className="mt-4 md:mt-12 text-3xl md:text-6xl font-bold tracking-tight">
+            <h1 className="mt-4 md:mt-12 text-3xl md:text-5xl leading-[1.15] font-bold tracking-tight text-balance">
               {h1}
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mt-4 md:mt-8">
+            <p className="heading-sub mt-4 md:mt-6">
               {h2}
             </p>
             {showTrustLine && (

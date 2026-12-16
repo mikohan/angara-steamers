@@ -181,7 +181,7 @@ export const CarpetSliderPerks = () => {
       </div>
 
       <div className="w-full md:w-1/2 space-y-10">
-        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+        <h2 className="text-3xl md:text-[2.5rem] leading-[1.15] font-bold tracking-tight text-foreground">
           It Looks New Again
         </h2>
         <div className="space-y-8">

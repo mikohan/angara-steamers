@@ -62,7 +62,7 @@ export function ContactPageContent() {
       <Breadcrumbs segments={breadcrumbSegments} />
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <div className="space-y-6">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+          <h1 className="text-3xl md:text-5xl leading-[1.15] text-balance font-bold tracking-tight text-foreground">
             Let&apos;s Refresh Your Space
           </h1>
           <p className="text-lg text-muted">

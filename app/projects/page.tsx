@@ -47,7 +47,7 @@ export default async function ProjectsPage() {
         <section className="container max-w-7xl mx-auto py-10 px-4">
           <Breadcrumbs segments={breadcrumbSegments} className="mt-4 mb-8" />
           <header className="mb-12">
-            <h1 className="text-5xl font-extrabold mb-6">
+            <h1 className="text-3xl md:text-5xl leading-[1.15] text-balance font-extrabold mb-6">
               Upholstery & Sofa Cleaning Projects
             </h1>
             <div className="max-w-3xl">

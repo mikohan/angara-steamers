@@ -70,16 +70,16 @@ export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
             {header ? (
               <h1>{header}</h1>
             ) : (
-              <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
+              <h1 className="text-4xl md:text-5xl leading-[1.15] font-bold tracking-tight text-foreground text-balance">
                 We Make Your Couch{" "}
                 <span className="text-primary">Look New Again</span>
               </h1>
             )}
 
             {subheader ? (
-              <p className="mt-4 text-lg text-muted-foreground">{subheader}</p>
+              <p className="mt-4 heading-sub">{subheader}</p>
             ) : (
-              <p className="mt-4 text-lg text-muted-foreground">
+              <p className="mt-4 heading-sub">
                 {MISSION} {INSURED}. {CERTIFIED}.
               </p>
             )}

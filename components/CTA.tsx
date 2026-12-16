@@ -132,7 +132,7 @@ function CTAForm({ className }: { className?: string }) {
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="w-full flex flex-col gap-6"
               >
-                <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+                <h2 className="text-3xl md:text-[2.5rem] leading-[1.15] text-balance font-bold tracking-tight text-foreground">
                   Exact price before we start. Re-clean on the spot before we
                   leave.
                 </h2>
