@@ -34,6 +34,7 @@ import HuntingtonHalfTall from "@/public/images/lp/couch/huntington-beach-half-c
 import WestCovinaBefore from "@/public/images/lp/couch/west-covina-before.webp";
 import WestCovinaAfter from "@/public/images/lp/couch/west-covina-after.webp";
 import TeamPhoto from "@/public/oldMedia/couch/me-vasya-bottom.png";
+import { TrustSection } from "@/components/trust/TrustSection";
 
 // Same words as the buttons in the top bar and the bottom bar.
 const BUTTON = "Get exact price";
@@ -176,6 +177,8 @@ export async function CouchShampooLanding({
           tags={["Safe for kids and pets", "Insured and bonded"]}
         />
       </section>
+      {/* Trust section right after the hero (Vlad, Dec 16, 2026) */}
+      <TrustSection />
 
       {/* 2. Before and after: the look of "Couches we cleaned", with no prices */}
       <section className="bg-primary/10 py-16 md:py-24">

@@ -24,6 +24,7 @@ import HuntingtonAfter from "@/public/images/lp/couch/huntington-beach-after.web
 import HuntingtonHalfTall from "@/public/images/lp/couch/huntington-beach-half-cleaned-tall.webp";
 import WestCovinaBefore from "@/public/images/lp/couch/west-covina-before.webp";
 import WestCovinaAfter from "@/public/images/lp/couch/west-covina-after.webp";
+import { TrustSection } from "@/components/trust/TrustSection";
 
 // Same words as the buttons in the top bar and the bottom bar.
 const BUTTON = "Get exact price";
@@ -196,6 +197,8 @@ export function CouchLanding({ heroVideo = false }: { heroVideo?: boolean }) {
           }
         />
       </section>
+      {/* Trust section right after the hero (Vlad, Dec 16, 2026) */}
+      <TrustSection />
 
       {/* 2. The situation: it happened slowly */}
       <section className="bg-primary/10 py-16 md:py-24">

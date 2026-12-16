@@ -13,6 +13,7 @@ import { CarpetSliderPerks } from "@/components/games/CarpetSliderPerks";
 import { Enemy } from "@/components/Enemy";
 import { CTA } from "@/components/CTA";
 import { CarpetSliderPerksMites } from "@/components/games/CarpetSliderPerksMites";
+import { TrustSection } from "@/components/trust/TrustSection";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -76,6 +77,8 @@ export default function HomePage() {
           subheader="One deep cleaning pulls the dust, dirt and odor out that a vacuum leaves behind. Non-toxic shampoo, safe for kids and pets once dry."
         />
       </section>
+      {/* Trust section right after the hero (Vlad, Dec 16, 2026) */}
+      <TrustSection />
       <section className="py-8 md:py-16">
         <LogoTicker />
       </section>

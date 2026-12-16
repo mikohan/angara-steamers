@@ -11,6 +11,7 @@ import { Metadata } from "next";
 import { LogoTicker } from "@/components/LogoTicker";
 import { CarpetSliderPerks } from "@/components/games/CarpetSliderPerks";
 import { CTA } from "@/components/CTA";
+import { TrustSection } from "@/components/trust/TrustSection";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -76,6 +77,8 @@ export default function HomePage() {
           subheader="Washed with a non-toxic shampoo, safe for kids and pets once dry. Fixed price, paid after you see the result. Don't like it? We clean it again, free."
         />
       </section>
+      {/* Trust section right after the hero (Vlad, Dec 16, 2026) */}
+      <TrustSection />
       <section className="py-8 md:py-16">
         <LogoTicker />
       </section>

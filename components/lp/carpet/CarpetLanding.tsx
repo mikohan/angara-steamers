@@ -30,6 +30,7 @@ import StairsBefore from "@/public/images/lp/carpet/marina-del-rey-stairs-before
 import StairsAfter from "@/public/images/lp/carpet/marina-del-rey-stairs-after.webp";
 import HallwayBefore from "@/public/images/lp/carpet/marina-del-rey-hallway-before.webp";
 import HallwayAfter from "@/public/images/lp/carpet/marina-del-rey-hallway-after.webp";
+import { TrustSection } from "@/components/trust/TrustSection";
 
 // Same words as the buttons in the top bar and the bottom bar.
 const BUTTON = "Get exact price";
@@ -98,6 +99,8 @@ export async function CarpetLanding({
           }
         />
       </section>
+      {/* Trust section right after the hero (Vlad, Dec 16, 2026) */}
+      <TrustSection />
 
       {/* 2. The situation: it happened slowly */}
       <section className="bg-primary/10 py-16 md:py-24">

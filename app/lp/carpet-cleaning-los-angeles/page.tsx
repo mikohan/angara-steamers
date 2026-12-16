@@ -24,6 +24,7 @@ import VladAndVasilii from "@/public/images/me_vasya.webp";
 import Review1Poster from "@/public/oldMedia/couch/test1.jpg";
 import Review2Poster from "@/public/oldMedia/couch/test2.jpg";
 import Review3Poster from "@/public/oldMedia/couch/test3.jpg";
+import { TrustSection } from "@/components/trust/TrustSection";
 
 // Hero video: put the vertical (9:16) file in /public/videos/ and set the
 // path here, e.g. "/videos/lp-carpet-vlad.mp4". Empty = photo placeholder.
@@ -209,6 +210,8 @@ export default async function CarpetCleaningLandingPage() {
           </div>
         </div>
       </section>
+      {/* Trust section right after the hero (Vlad, Dec 16, 2026) */}
+      <TrustSection />
 
       {/* 2. Who we are + how we work, in Vlad's voice */}
       <SectionWrapper>
