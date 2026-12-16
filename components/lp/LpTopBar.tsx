@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { Phone } from "lucide-react";
 import { QuoteDialog } from "@/components/QuoteDialog";
-import ASLogo from "@/public/images/logo_as_drops.webp";
+import { BrandLogo } from "@/components/common/BrandLogo";
 
 // Slim header for ad landing pages: logo, phone, one button. No menu.
 export function LpTopBar() {
@@ -14,12 +13,7 @@ export function LpTopBar() {
   return (
     <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md shadow-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <div className="flex items-center gap-2">
-          <div className="relative h-8 w-8">
-            <Image src={ASLogo} fill priority alt="Angara Steamers" sizes="32px" />
-          </div>
-          <span className="font-bold tracking-tight">Angara Steamers</span>
-        </div>
+        <BrandLogo />
         <div className="flex items-center gap-3">
           <a
             href={`tel:${phoneHref}`}

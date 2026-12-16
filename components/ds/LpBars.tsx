@@ -1,11 +1,10 @@
 "use client";
 // Top bar and phone bottom bar for design system landing pages.
 // Both buttons jump to the form on the page (no pop-up).
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Phone } from "lucide-react";
-import ASLogo from "@/public/images/logo_as_drops.webp";
+import { BrandLogo } from "@/components/common/BrandLogo";
 
 const phoneHref = process.env.NEXT_PUBLIC_COMPANY_PHONE_LINK || "+12137590708";
 const phoneTitle = process.env.NEXT_PUBLIC_COMPANY_PHONE || "(213) 759-0708";
@@ -14,12 +13,7 @@ export function DsTopBar({ formHref, button }: { formHref: string; button: strin
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-background/95 backdrop-blur-md">
       <div className="ds-container flex h-16 items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="relative h-8 w-8">
-            <Image src={ASLogo} fill priority alt="" sizes="32px" />
-          </span>
-          <span className="ds-body font-bold tracking-tight">Angara Steamers</span>
-        </div>
+        <BrandLogo />
         <div className="flex items-center gap-4">
           <a
             href={`tel:${phoneHref}`}

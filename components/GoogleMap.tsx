@@ -54,9 +54,9 @@ export default function GoogleMap({
         >
           <AdvancedMarker position={{ lat, lng }}>
             <Pin
-              background={"#0070f3"} // Your primary-blue
-              glyphColor={"#000000"}
-              borderColor={"#0051af"}
+              background={"#3f91ee"} // brand blue (--primary)
+              glyphColor={"#ffffff"}
+              borderColor={"#225187"}
               glyph={labelText} // Use the prop instead of <span> as a child
             />
           </AdvancedMarker>

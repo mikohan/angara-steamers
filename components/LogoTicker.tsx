@@ -42,7 +42,7 @@ export const LogoTicker = ({ className }: Props) => {
                   key={index}
                   className="group flex flex-none items-center gap-3 px-4"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100/50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                     <Icon className="h-6 w-6" />
                   </div>
                   <span className="text-lg font-semibold tracking-wide text-foreground/70 uppercase md:text-base">

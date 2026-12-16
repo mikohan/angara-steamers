@@ -52,8 +52,8 @@
     --background: oklch(98% 0.01 var(--base-hue));
     --surface: #ffffff;
     --foreground: oklch(12% 0.03 var(--base-hue));
-    /* Old pages keep this blue until they are moved to the design system. */
-    --primary: oklch(57% 0.145 var(--base-hue));
+    /* THE brand blue, the same on every page (Vlad, Dec 16, 2026: unify the blues). */
+    --primary: #3f91ee;
     /* Darker shade of the same blue, for small blue text and links. */
     --primary-800: oklch(43% 0.103 var(--base-hue));
     --muted: oklch(45% 0.02 var(--base-hue));

@@ -6,8 +6,7 @@ import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { MobileMenu } from "./MobileMenu";
 import { NavbarProps } from "@/types";
 import { STATIC_PAGES } from "@/data/links";
-import Image from "next/image";
-import ASLogo from "@/public/images/logo_as_drops.webp";
+import { BrandLogo } from "@/components/common/BrandLogo";
 
 // Define your static pages here
 
@@ -28,24 +27,7 @@ export function NavbarClient({ navItems }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md shadow-sm ">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className="flex gap-4 items-center">
-          <div className="relative h-8 w-8">
-            <Image
-              src={ASLogo}
-              fill
-              priority
-              alt="Angara Steamers Logo"
-              sizes="32px"
-            />
-          </div>
-
-          <Link
-            href="/"
-            className="font-bold text-2xl tracking-tight text-primary"
-          >
-            Angara<span className="text-foreground">Steamers</span>
-          </Link>
-        </div>
+        <BrandLogo href="/" />
 
         {/* Desktop Navigation */}
         <nav className="hidden sm:flex items-center gap-6 font-medium">
