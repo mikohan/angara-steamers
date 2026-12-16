@@ -1,8 +1,11 @@
 "use client";
 
-// Small full trust section (Vlad, Dec 16, 2026): six facts with big words, then the
-// proof pictures (certificates, insurance) from TRUST_DOCS in data/brand.ts.
-// The pictures row stays hidden until TRUST_DOCS has at least one picture.
+// Trust section (Vlad, Dec 16, 2026). Rules from Vlad:
+//   - no colored or gradient background, the page background only;
+//   - a big icon and plain words, no big numbers next to icons;
+//   - every point explained so a 5th grader gets it (no bare "IICRC", "Seconds", "Pay after").
+// Proof pictures (certificates, insurance) come from TRUST_DOCS in data/brand.ts and
+// stay hidden until there is at least one.
 import Image from "next/image";
 import {
   BadgeCheck,
@@ -24,22 +27,42 @@ const GOOGLE_URL =
   BUSINESS_CONFIG.same_as.find((u) => u.includes("google.com/maps")) ??
   "https://www.google.com/maps?cid=3436468599603043178";
 
-type Fact = { icon: LucideIcon; big: string; text: string; href?: string };
+type Point = { icon: LucideIcon; title: string; text: string; href?: string };
 
 export function TrustSection({ className }: { className?: string }) {
   const { rating, count } = useGoogleReviews();
-  const facts: Fact[] = [
-    { icon: Sofa, big: jobsDoneLabel(), text: "Couches and carpets cleaned since 2023" },
+  const points: Point[] = [
+    {
+      icon: Sofa,
+      title: `We have cleaned ${jobsDoneLabel()} couches and carpets`,
+      text: "All over Los Angeles, since 2023.",
+    },
     {
       icon: Star,
-      big: `${ratingLabel(rating)} ★`,
-      text: `On Google, from ${count} real reviews`,
+      title: `Customers give us ${ratingLabel(rating)} stars on Google`,
+      text: `${count} real reviews from real customers. Tap to read them.`,
       href: GOOGLE_URL,
     },
-    { icon: BadgeCheck, big: "IICRC", text: "Certified technicians, CCT & UCT" },
-    { icon: ShieldCheck, big: "Insured", text: "And bonded. Your home is covered" },
-    { icon: MessageCircle, big: "Seconds", text: "That's how fast we answer, day or night" },
-    { icon: Wallet, big: "Pay after", text: "You pay after you see the result" },
+    {
+      icon: BadgeCheck,
+      title: "Our technicians passed cleaning exams",
+      text: "They hold IICRC certificates for carpet and upholstery cleaning. IICRC is the group that sets the rules for professional cleaning in the U.S.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Your home is protected",
+      text: "We are insured and bonded. If something gets damaged while we work, you are covered.",
+    },
+    {
+      icon: MessageCircle,
+      title: "We text you back in seconds",
+      text: "Day or night, weekends too. Ask a question or get your price right away.",
+    },
+    {
+      icon: Wallet,
+      title: "You pay after the job is done",
+      text: "You see your clean couch first. Then you pay.",
+    },
   ];
 
   return (
@@ -47,34 +70,38 @@ export function TrustSection({ className }: { className?: string }) {
       aria-labelledby="trust-heading"
       className={cn("mx-auto max-w-6xl px-4 py-16 md:py-24", className)}
     >
-      <div className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-wide text-primary-800">
-          Why you can trust us
-        </p>
-        <h2 id="trust-heading" className="heading-h2 mt-3">
-          Real people. Real proof.
-        </h2>
-      </div>
+      <h2 id="trust-heading" className="heading-h2 text-center">
+        Why you can trust us
+      </h2>
 
-      <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
-        {facts.map(({ icon: Icon, big, text, href }) => {
+      <ul className="mt-10 md:mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {points.map(({ icon: Icon, title, text, href }) => {
           const body = (
             <>
-              <Icon className="size-6 text-primary-800" strokeWidth={2} aria-hidden />
-              <span className="mt-3 block text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
-                {big}
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Icon className="size-8" strokeWidth={1.75} aria-hidden />
               </span>
-              <span className="mt-1 block text-sm md:text-base text-muted">{text}</span>
+              <span>
+                <span className="block text-lg md:text-xl font-bold leading-snug text-foreground">
+                  {title}
+                </span>
+                <span className="mt-1 block text-base text-muted">{text}</span>
+              </span>
             </>
           );
           return (
-            <li key={text} className="rounded-card bg-surface p-5 md:p-6 shadow-card">
+            <li key={title}>
               {href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="block">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex gap-4 hover:opacity-80"
+                >
                   {body}
                 </a>
               ) : (
-                body
+                <div className="flex gap-4">{body}</div>
               )}
             </li>
           );
@@ -82,9 +109,9 @@ export function TrustSection({ className }: { className?: string }) {
       </ul>
 
       {TRUST_DOCS.length > 0 && (
-        <div className="mt-10">
-          <p className="text-center text-sm font-semibold text-muted">
-            Our papers, so you don&apos;t have to take our word for it
+        <div className="mt-12">
+          <p className="text-center text-base font-semibold text-foreground">
+            See our papers for yourself
           </p>
           <ul className="mt-4 flex flex-wrap justify-center gap-4">
             {TRUST_DOCS.map((d) => (

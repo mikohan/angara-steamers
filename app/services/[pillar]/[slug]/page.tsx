@@ -153,7 +153,7 @@ export default async function ServicePagePage({
             />
           </div>
         </div>
-        <section className="bg-primary/10 py-16 mt-8 md:mt-16">
+        <section className="mt-8 md:mt-16 border-y border-primary/20 bg-linear-90 from-primary/5 via-primary/15 to-primary/5 py-10 md:py-14">
           <LogoTicker />
         </section>
         <section className="mx-auto max-w-7xl mt-16 md:mt-32">
