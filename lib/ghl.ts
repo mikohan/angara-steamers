@@ -34,6 +34,7 @@ export interface GhlLead {
   };
   fbc?: string;
   fbp?: string;
+  extraTags?: string[]; // e.g. the hero test version "hero T-1: H-A"
 }
 
 function ghlHeaders(token: string) {
@@ -88,7 +89,7 @@ export async function sendLeadToGhl(lead: GhlLead): Promise<void> {
         lastName: lead.lastName,
         phone: toE164(lead.phone),
         source: "Website quote form",
-        tags: ["website lead"],
+        tags: ["website lead", ...(lead.extraTags ?? [])],
         customFields,
       }),
     });

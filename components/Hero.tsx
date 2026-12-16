@@ -23,6 +23,7 @@ import { QuoteDialog } from "./QuoteDialog";
 import { useGoogleReviews } from "@/components/common/GoogleReviewsProvider";
 import { ratingLabel } from "@/lib/google-reviews";
 import { PROMISE_RECLEAN } from "@/data/brand";
+import { HERO_TEST, headlineById } from "@/data/lab";
 import { MediaTrustBadges, TrustBadges } from "./trust/TrustBadges";
 
 interface IProps {
@@ -34,6 +35,7 @@ interface IProps {
   ctaText?: string; // main button text; ButtonShiny default when omitted
   showProcessButton?: boolean; // "Watch Our Process" button (image hero only)
   showTrustLine?: boolean; // trust badges next to the button and on the video/photo (main site pages; off on ad landing pages)
+  abTest?: boolean; // home page only: show the headline test from data/lab.ts (HERO_TEST)
 }
 
 function Hero({
@@ -45,6 +47,7 @@ function Hero({
   ctaText,
   showProcessButton = true,
   showTrustLine = false,
+  abTest = false,
 }: IProps) {
   const [isOpen, setIsOpen] = useState(false);
   const googleReviews = useGoogleReviews();
@@ -77,7 +80,14 @@ function Hero({
 
           <div className="flex flex-col md:items-start text-center md:text-left">
             <h1 className="mt-4 md:mt-12 text-3xl md:text-5xl leading-[1.15] font-bold tracking-tight text-balance">
-              {h1}
+              {abTest && !header && HERO_TEST
+                ? // A/B/C test (data/lab.ts): every version is in the page, CSS shows the visitor's one
+                  Object.entries(HERO_TEST.versions).map(([letter, id]) => (
+                    <span key={letter} className={`ab-v ab-${letter}`}>
+                      {headlineById(id)?.headline ?? h1}
+                    </span>
+                  ))
+                : h1}
             </h1>
             <p className="heading-sub mt-4 md:mt-6">
               {h2}

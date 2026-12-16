@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { HERO_TEST } from "@/data/lab";
 import { Inter, Geist_Mono } from "next/font/google";
 import "./styles/buttons.css";
 import "./globals.css";
@@ -73,6 +74,14 @@ export default async function RootLayout({
     >
       <GoogleTagManager gtmId={GTM} />
       <body className="min-h-full flex flex-col">
+        {HERO_TEST && (
+          <script
+            // Hero A/B/C test: pick a letter once, keep it 90 days, set it before the page paints.
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{var k=${JSON.stringify(HERO_TEST.cookie)},L=${JSON.stringify(Object.keys(HERO_TEST.versions))},m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([A-Z])")),v=m&&L.indexOf(m[1])>-1?m[1]:L[Math.floor(Math.random()*L.length)];document.cookie=k+"="+v+"; path=/; max-age=7776000; samesite=lax";document.documentElement.setAttribute("data-ab",v);(window.dataLayer=window.dataLayer||[]).push({ab_test:${JSON.stringify(HERO_TEST.id)},ab_variant:v});}catch(e){}})();`,
+            }}
+          />
+        )}
         <LoadingBar />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <GoogleReviewsProvider value={googleReviews}>

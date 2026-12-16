@@ -102,7 +102,7 @@ export default async function HomePage() {
         }}
       />
       <section className="px-4">
-        <Hero video={true} showTrustLine />
+        <Hero video={true} showTrustLine abTest />
       </section>
       <section className="my-8 md:my-16 bg-linear-180 from-transparent via-primary/12 to-transparent py-16 md:py-20">
         <LogoTicker />

@@ -24,8 +24,9 @@ export const HEADLINES: HeadlineIdea[] = [
     id: "H-0",
     headline: "Couch & Carpet Cleaning in LA That Looks New Again",
     subheader: CURRENT_SUB,
-    motive: "Control: what the site shows today",
-    status: "Live now",
+    motive: "Before the test: what the site showed until Dec 16, 2026",
+    status: "Idea",
+    result: "Off the site while T-1 runs (Vlad's choice, not tested). Can come back as a version later.",
     test: "T-1",
     added: "2026-12-16",
   },
@@ -34,7 +35,7 @@ export const HEADLINES: HeadlineIdea[] = [
     headline:
       "Couch Cleaning at Your Home in Los Angeles. Looks New Again, or We Clean It Again Free.",
     motive: "Safety: the free re-clean",
-    status: "Idea",
+    status: "Testing",
     test: "T-1",
     added: "2026-12-16",
   },
@@ -43,7 +44,7 @@ export const HEADLINES: HeadlineIdea[] = [
     headline:
       "We Clean Couches and Carpets at Your Home. You Pay After You See the Result.",
     motive: "No money risk: pay after",
-    status: "Idea",
+    status: "Testing",
     test: "T-1",
     added: "2026-12-16",
   },
@@ -51,7 +52,7 @@ export const HEADLINES: HeadlineIdea[] = [
     id: "H-C",
     headline: "Your Couch Looks New Again. Fixed Price, Paid After You See It.",
     motive: "The result",
-    status: "Idea",
+    status: "Testing",
     test: "T-1",
     added: "2026-12-16",
   },
@@ -118,10 +119,11 @@ export const LAB_TESTS: LabTest[] = [
     id: "T-1",
     what: "Hero headline",
     where: "1) Meta ads: same ad, 3 headlines. 2) Then the website: each visitor gets one version at random.",
-    versions: "H-A, H-B, H-C (H-0 is today's control)",
+    versions: "H-A, H-B, H-C, one third of visitors each. H-A is the default (Google and anyone without JavaScript).",
     metric: "Leads per 100 visitors (forms, text clicks, call clicks). In ads: cost per lead.",
     stopWhen: "About 100 leads per version on the site. In ads: a clear winner on cost per lead.",
-    status: "Planned",
+    status: "Running",
+    started: "When Vlad pushes commit (Dec 16, 2026). Count leads in GHL by tag \"hero T-1: H-A\" (H-B, H-C).",
   },
   {
     id: "T-2",
@@ -160,3 +162,16 @@ export const LAB_RULES = [
   "Every visitor keeps seeing the same version.",
   "Write the result here, even when a version loses.",
 ];
+
+// The hero test running on the site now. Set to null to turn it off (the hero then shows H-A).
+// Each visitor gets one letter at random and keeps it (cookie, 90 days). Leads get a GHL tag
+// "hero T-1: H-A" and the version goes to Google Tag Manager as ab_test / ab_variant.
+export const HERO_TEST: { id: string; cookie: string; versions: Record<string, string> } | null = {
+  id: "T-1",
+  cookie: "ab_t1",
+  versions: { A: "H-A", B: "H-B", C: "H-C" },
+};
+
+export function headlineById(id: string) {
+  return HEADLINES.find((h) => h.id === id);
+}
