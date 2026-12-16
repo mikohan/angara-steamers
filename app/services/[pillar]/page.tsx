@@ -118,7 +118,9 @@ export default async function ServicesPage({
         </section>
 
         <section>{/* <pre>{JSON.stringify(jsonLd, null, 2)}</pre> */}</section>
-        <section className="py-16 bg-primary/10 mb-16">
+        <section className="relative bg-linear-180 from-primary/5 via-primary/15 to-primary/5 py-20 md:py-24 mb-16">
+          <WaveDivider position="top" fill="var(--color-background)" />
+          <WaveDivider position="bottom" fill="var(--color-background)" />
           <LogoTicker />
         </section>
         <section>

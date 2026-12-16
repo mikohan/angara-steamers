@@ -6,6 +6,7 @@ import FAQ from "@/components/FAQ";
 import { Hero } from "@/components/Hero";
 import { LatestProjectsService } from "@/components/LatestProjectsService";
 import { LogoTicker } from "@/components/LogoTicker";
+import { WaveDivider } from "@/components/common/WaveDivider";
 import { TrustSection } from "@/components/trust/TrustSection";
 import { Team } from "@/components/oldComponents/Team";
 import { VideoReviews } from "@/components/oldComponents/VideoReviews";
@@ -153,7 +154,9 @@ export default async function ServicePagePage({
             />
           </div>
         </div>
-        <section className="bg-primary/10 py-16 mt-8 md:mt-16">
+        <section className="relative bg-linear-180 from-primary/5 via-primary/15 to-primary/5 py-20 md:py-24 mt-8 md:mt-16">
+          <WaveDivider position="top" fill="var(--color-background)" />
+          <WaveDivider position="bottom" fill="var(--color-background)" />
           <LogoTicker />
         </section>
         <section className="mx-auto max-w-7xl mt-16 md:mt-32">

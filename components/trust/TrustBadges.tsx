@@ -20,7 +20,7 @@ import { ratingLabel } from "@/lib/google-reviews";
 import { jobsDoneLabel } from "@/lib/jobs-count";
 import { INSURED } from "@/data/brand";
 
-type Badge = { icon: LucideIcon; title: string; text: string; star?: boolean };
+type Badge = { icon: LucideIcon; title: string; text: string };
 
 function useTrustBadges(): Badge[] {
   const { rating, count } = useGoogleReviews();
@@ -31,7 +31,6 @@ function useTrustBadges(): Badge[] {
       icon: Star,
       title: `${ratingLabel(rating)} on Google`,
       text: `${count} real reviews`,
-      star: true,
     },
     { icon: Sofa, title: `${jobsDoneLabel()} cleaned`, text: "Couches and carpets since 2023" },
   ];
@@ -46,20 +45,11 @@ export function TrustBadges({ className }: { className?: string }) {
       aria-label="Why you can trust us"
       className={cn("grid grid-cols-2 gap-x-6 gap-y-4 text-left", className)}
     >
-      {badges.map(({ icon: Icon, title, text, star }) => (
+      {badges.map(({ icon: Icon, title, text }) => (
         <li key={text} className="flex items-center gap-3">
-          <span
-            className={cn(
-              "flex size-11 shrink-0 items-center justify-center rounded-field",
-              star ? "bg-star/15 text-star" : "bg-primary/10 text-primary-800",
-            )}
-          >
-            <Icon
-              className="size-6"
-              strokeWidth={2}
-              fill={star ? "currentColor" : "none"}
-              aria-hidden
-            />
+          {/* Same icon style as the ticker under the hero: light blue circle, button blue icon. */}
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <Icon className="size-6" strokeWidth={2} aria-hidden />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="text-sm md:text-base font-bold text-foreground">
@@ -91,7 +81,7 @@ export function MediaTrustBadges({ className }: { className?: string }) {
           key={text}
           className="flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs md:text-sm font-semibold text-[#010611] shadow-card backdrop-blur"
         >
-          <Icon className="size-4 text-[#225187]" strokeWidth={2.25} aria-hidden />
+          <Icon className="size-4 text-primary" strokeWidth={2.25} aria-hidden />
           {text}
         </li>
       ))}

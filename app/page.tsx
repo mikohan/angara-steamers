@@ -104,7 +104,9 @@ export default async function HomePage() {
       <section className="px-4">
         <Hero video={true} showTrustLine />
       </section>
-      <section className="py-8 md:py-16">
+      <section className="relative bg-linear-180 from-primary/5 via-primary/15 to-primary/5 py-20 md:py-24 my-8 md:my-16">
+        <WaveDivider position="top" fill="var(--color-background)" />
+        <WaveDivider position="bottom" fill="var(--color-background)" />
         <LogoTicker />
       </section>
       <section className="py-8 md:py-16">
