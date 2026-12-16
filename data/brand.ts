@@ -16,7 +16,7 @@ export const ANSWER_SPEED = "We answer in seconds, day or night.";
 
 // Trust facts (Vlad, Dec 16, 2026). We are NOT licensed: never write "licensed".
 export const INSURED = "Insured & Bonded";
-export const CERTIFIED = "IICRC Certified (CCT & UCT)";
+export const CERTIFIED = "IICRC Certified Technicians (CCT & UCT)";
 export const CERTIFIED_LONG =
   "Our technicians are IICRC certified in carpet cleaning (CCT) and upholstery cleaning (UCT).";
 

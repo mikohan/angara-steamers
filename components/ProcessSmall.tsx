@@ -26,7 +26,7 @@ export const ProcessSmall = () => (
       <li className="flex gap-2 items-center">
         <Image alt="done icon" src={DoneIcone} height={24} width={24} />
         <div>
-          {CERTIFIED} technicians
+          {CERTIFIED}
         </div>
       </li>
     </ul>
