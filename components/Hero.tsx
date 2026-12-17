@@ -65,7 +65,7 @@ function Hero({
   return (
     <section
       className={cn(
-        "pt-8 md:pt-16 pb-16 bg-background ds-container",
+        "pt-8 md:pt-16 pb-8 md:pb-16 bg-background ds-container",
         className,
       )}
     >

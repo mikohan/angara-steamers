@@ -116,10 +116,10 @@ export default async function HomePage() {
           priceShortcut="price-calculator"
         />
       </section>
-      <section className="my-8 md:my-16 bg-linear-180 from-transparent via-primary/12 to-transparent py-16 md:py-20">
+      <section className="py-4 md:py-8">
         <LogoTicker />
       </section>
-      <section className="py-8 md:py-16">
+      <section className="pb-8 md:pb-16">
         <CarpetSliderPerks />
       </section>
       <TrustSection />
