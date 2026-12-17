@@ -50,7 +50,7 @@ export default function CartClient() {
   if (!hasHydrated) {
     return (
       <div className="container mx-auto max-w-6xl p-8 min-h-[60vh] flex items-center justify-center">
-        <p className="text-muted text-sm font-semibold animate-pulse">
+        <p className="text-muted text-small font-semibold animate-pulse">
           Loading items tree...
         </p>
       </div>
@@ -71,10 +71,10 @@ export default function CartClient() {
         <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
           🛒
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight">
+        <h1 className="text-display md:text-display-lg font-bold tracking-tight">
           Your cart is empty
         </h1>
-        <p className="text-muted max-w-sm mx-auto text-sm">
+        <p className="text-muted max-w-sm mx-auto text-small">
           Looks like you haven&apos;t added any clean service packages or
           options yet. Let&apos;s change that!
         </p>
@@ -92,12 +92,12 @@ export default function CartClient() {
     <div className="container mx-auto max-w-6xl px-6 py-12 md:py-20">
       <Breadcrumbs segments={breadcrumbSegments} />
       <div className="flex items-center justify-between mb-8 border-b border-muted/10 pb-4">
-        <h1 className="text-3xl font-black tracking-tight text-foreground">
+        <h1 className="text-display md:text-display-lg font-bold tracking-tight text-foreground">
           Shopping Cart
         </h1>
         <button
           onClick={clearCart}
-          className="text-xs font-semibold text-red-600 hover:underline cursor-pointer"
+          className="text-small font-semibold text-red-600 hover:underline cursor-pointer"
         >
           Clear All Items
         </button>
@@ -111,10 +111,10 @@ export default function CartClient() {
               className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 bg-muted/5 rounded-2xl border border-muted/20"
             >
               <div className="space-y-1">
-                <h3 className="font-bold text-lg text-foreground">
+                <h3 className="font-bold text-lead text-foreground">
                   {product.item}
                 </h3>
-                <p className="text-xs text-muted">
+                <p className="text-small text-muted">
                   ${product.priceAfter.toFixed(0)} each
                 </p>
               </div>
@@ -130,7 +130,7 @@ export default function CartClient() {
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-8 text-center font-bold text-sm tabular-nums">
+                  <span className="w-8 text-center font-bold text-small tabular-nums">
                     {product.quantity}
                   </span>
                   <button
@@ -144,7 +144,7 @@ export default function CartClient() {
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="text-right w-20 font-black text-foreground text-lg tabular-nums">
+                  <div className="text-right w-20 font-bold text-foreground text-lead tabular-nums">
                     ${(product.priceAfter * product.quantity).toFixed(0)}
                   </div>
                   <button
@@ -162,9 +162,9 @@ export default function CartClient() {
 
         <div className="lg:col-span-1">
           <div className="sticky top-28 rounded-3xl bg-muted/5 border border-muted/20 p-6 space-y-6 shadow-sm">
-            <h2 className="text-xl font-bold tracking-tight">Order Summary</h2>
+            <h2 className="text-lead font-bold tracking-tight">Order Summary</h2>
 
-            <div className="space-y-3 text-sm border-b border-muted/10 pb-4">
+            <div className="space-y-3 text-small border-b border-muted/10 pb-4">
               <div className="flex justify-between text-muted">
                 <span>Subtotal</span>
                 <span className="font-semibold tabular-nums">
@@ -183,7 +183,7 @@ export default function CartClient() {
                     <span className="font-semibold text-foreground">
                       {PROTECTION_LABEL}
                     </span>
-                    <span className="block text-xs text-muted">
+                    <span className="block text-small text-muted">
                       Spills bead up on the surface, so you can wipe them off.
                       30% of your order.
                     </span>
@@ -195,9 +195,9 @@ export default function CartClient() {
               </label>
             </div>
 
-            <div className="flex justify-between items-baseline font-bold text-lg text-foreground">
+            <div className="flex justify-between items-baseline font-bold text-lead text-foreground">
               <span>Total Cost</span>
-              <span className="text-2xl font-black text-teal-800 dark:text-teal-400 tabular-nums">
+              <span className="text-lead font-bold text-teal-800 dark:text-teal-400 tabular-nums">
                 ${total.toFixed(0)}
               </span>
             </div>
@@ -211,7 +211,7 @@ export default function CartClient() {
 
             <Link
               href="/"
-              className="block text-center text-xs text-muted hover:text-foreground transition-colors underline"
+              className="block text-center text-small text-muted hover:text-foreground transition-colors underline"
             >
               Continue Shopping
             </Link>

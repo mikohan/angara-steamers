@@ -52,11 +52,11 @@ export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
             transition={{ delay: 0.3 }}
             className="absolute -bottom-6 -left-6 rounded-2xl bg-background p-4 shadow-lg border border-muted/20"
           >
-            <p className="text-sm font-semibold text-foreground">
+            <p className="text-small font-semibold text-foreground">
               ⭐ {ratingLabel(googleReviews.rating)} on Google (
               {googleReviews.count} reviews)
             </p>
-            <p className="text-xs text-muted">{jobsDoneLine()}</p>
+            <p className="text-small text-muted">{jobsDoneLine()}</p>
           </motion.div>
         </motion.div>
 
@@ -70,7 +70,7 @@ export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
             {header ? (
               <h1>{header}</h1>
             ) : (
-              <h1 className="text-4xl md:text-5xl leading-[1.15] font-bold tracking-tight text-foreground text-balance">
+              <h1 className="text-display md:text-display-lg leading-[1.15] font-bold tracking-tight text-foreground text-balance">
                 We Make Your Couch{" "}
                 <span className="text-primary">Look New Again</span>
               </h1>
@@ -93,13 +93,13 @@ export function HeroAbout({ video, poster, header, subheader }: IHeroAbout) {
           >
             <Link
               href="/prices"
-              className="rounded-full bg-primary px-8 py-3 text-white font-medium touch-feedback hover:opacity-90"
+              className="rounded-full bg-primary px-8 py-3 text-white font-normal touch-feedback hover:opacity-90"
             >
               Book Now
             </Link>
             <Link
               href="/text-us"
-              className="rounded-full bg-muted/20 px-8 py-3 text-foreground font-medium touch-feedback hover:bg-muted/30"
+              className="rounded-full bg-muted/20 px-8 py-3 text-foreground font-normal touch-feedback hover:bg-muted/30"
             >
               Text Us
             </Link>

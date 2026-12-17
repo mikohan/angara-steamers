@@ -214,13 +214,13 @@ export default async function ProjectPage({
                   </span>
                 </div>
               </div>
-              <h1 className="text-3xl md:text-5xl leading-[1.15] text-balance font-bold mb-6">
+              <h1 className="text-display md:text-display-lg leading-[1.15] text-balance font-bold mb-6">
                 {projectInstance.title}
               </h1>
             </div>
             <div>
               {/* Render Project Images */}
-              <h3 className="text-2xl font-semibold text-muted">
+              <h3 className="text-lead font-semibold text-muted">
                 Images gallery {projectInstance.title}
               </h3>
               <GalleryGrid>
@@ -243,7 +243,7 @@ export default async function ProjectPage({
               </GalleryGrid>
               {galleryVideos.length > 0 && (
                 <>
-                  <h3 className="text-2xl font-semibold text-muted mt-12">
+                  <h3 className="text-lead font-semibold text-muted mt-12">
                     Video {projectInstance.title}
                   </h3>
                   <GalleryGrid>

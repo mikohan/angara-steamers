@@ -131,8 +131,8 @@ export function ChatWidget() {
         >
           <div className="flex items-center justify-between gap-3 border-b border-muted/20 px-4 py-3">
             <div>
-              <p className="font-extrabold leading-tight">Angara Steamers</p>
-              <p className="text-xs text-muted">Most answers in a minute or two</p>
+              <p className="font-bold leading-tight">Angara Steamers</p>
+              <p className="text-small text-muted">Most answers in a minute or two</p>
             </div>
             <button
               type="button"
@@ -160,7 +160,7 @@ export function ChatWidget() {
                   <Bubble key={`p${i}`} from="me" text={t} />
                 ))}
                 {active && waiting && (
-                  <div className="flex items-center gap-2 text-xs text-muted">
+                  <div className="flex items-center gap-2 text-small text-muted">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" /> Typing...
                   </div>
                 )}
@@ -184,7 +184,7 @@ export function ChatWidget() {
                     required
                     autoComplete="name"
                     placeholder="Your name"
-                    className="h-11 w-full rounded-xl border border-muted/30 bg-background px-3 text-sm outline-none focus:border-primary"
+                    className="h-11 w-full rounded-xl border border-muted/30 bg-background px-3 text-small outline-none focus:border-primary"
                   />
                   <input
                     value={phone}
@@ -193,11 +193,11 @@ export function ChatWidget() {
                     inputMode="tel"
                     autoComplete="tel"
                     placeholder="Phone"
-                    className="h-11 w-full rounded-xl border border-muted/30 bg-background px-3 text-sm outline-none focus:border-primary"
+                    className="h-11 w-full rounded-xl border border-muted/30 bg-background px-3 text-small outline-none focus:border-primary"
                   />
                 </div>
                 <MessageBox value={text} onChange={setText} sending={sending} disabled={!name.trim() || phone.replace(/\D/g, "").length !== 10} />
-                <div className="text-[11px] leading-snug">
+                <div className="text-small leading-snug">
                   <TextConsent />
                 </div>
               </form>
@@ -211,9 +211,9 @@ export function ChatWidget() {
                 <MessageBox value={text} onChange={setText} sending={sending} disabled={false} />
               </form>
             ) : (
-              <p className="text-center text-sm text-muted">Reply to our text to keep talking.</p>
+              <p className="text-center text-small text-muted">Reply to our text to keep talking.</p>
             )}
-            {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
+            {error && <p className="text-small font-semibold text-red-600">{error}</p>}
           </div>
         </div>
       )}
@@ -247,7 +247,7 @@ function MessageBox({
         maxLength={600}
         required
         placeholder="Type your message"
-        className="max-h-28 min-h-11 flex-1 resize-none rounded-xl border border-muted/30 bg-background px-3 py-2.5 text-sm outline-none focus:border-primary"
+        className="max-h-28 min-h-11 flex-1 resize-none rounded-xl border border-muted/30 bg-background px-3 py-2.5 text-small outline-none focus:border-primary"
       />
       <button
         type="submit"
@@ -266,7 +266,7 @@ function Bubble({ from, text, images = [] }: { from: "me" | "us"; text: string; 
     <div className={cn("flex", from === "me" ? "justify-end" : "justify-start")}>
       <div
         className={cn(
-          "max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2 text-sm",
+          "max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2 text-small",
           from === "me" ? "bg-primary text-white rounded-br-md" : "border border-muted/30 rounded-bl-md",
         )}
       >

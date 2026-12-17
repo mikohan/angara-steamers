@@ -31,7 +31,7 @@ export function ProjectImage({
 
       {/* Minimalist Caption */}
 
-      <figcaption className="text-center text-sm mt-4 line-clamp-6">
+      <figcaption className="text-center text-small mt-4 line-clamp-6">
         {caption}
       </figcaption>
     </figure>

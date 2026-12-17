@@ -184,11 +184,11 @@ export const CarpetSliderPerks = ({
           onTouchMove={handleMove}
           className="w-full h-auto cursor-ew-resize rounded-2xl shadow-2xl border-4 border-primary/20 block"
         />
-        {note && <p className="mt-2 text-center text-xs text-muted">{note}</p>}
+        {note && <p className="mt-2 text-center text-small text-muted">{note}</p>}
       </div>
 
       <div className="w-full md:w-1/2 space-y-10">
-        <h2 className="text-3xl md:text-[2.5rem] leading-[1.15] font-bold tracking-tight text-foreground">
+        <h2 className="heading-h2">
           It Looks New Again
         </h2>
         <div className="space-y-8">
@@ -198,10 +198,10 @@ export const CarpetSliderPerks = ({
                 <perk.icon size={32} />
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-foreground mb-1">
+                <h3 className="heading-h3 mb-1">
                   {perk.title}
                 </h3>
-                <p className="text-lg text-muted">{perk.description}</p>
+                <p className="text-body text-muted">{perk.description}</p>
               </div>
             </div>
           ))}

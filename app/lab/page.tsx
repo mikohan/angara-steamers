@@ -38,7 +38,7 @@ const statusColor: Record<string, string> = {
 function Badge({ children }: { children: string }) {
   return (
     <span
-      className={`rounded-full px-3 py-1 text-xs font-semibold ${statusColor[children] ?? "bg-muted/10"}`}
+      className={`rounded-full px-3 py-1 text-small font-semibold ${statusColor[children] ?? "bg-muted/10"}`}
     >
       {children}
     </span>
@@ -59,10 +59,10 @@ function Shelf({ code, name, use, children }: { code: string; name: string; use:
   return (
     <div id={code} className="scroll-mt-20 border-b border-dashed border-muted/30 py-10">
       <div className="mx-auto mb-6 flex max-w-6xl flex-wrap items-baseline gap-3 px-4">
-        <span className="rounded-md bg-foreground px-2 py-1 font-mono text-sm font-bold text-white">
+        <span className="rounded-md bg-foreground px-2 py-1 font-mono text-small font-bold text-white">
           {code}
         </span>
-        <span className="text-lg font-bold">{name}</span>
+        <span className="text-lead font-bold">{name}</span>
         <span className="text-muted">{use}</span>
       </div>
       {children}
@@ -82,7 +82,7 @@ export default function LabPage() {
     <main className="pb-24">
       {/* Jump links, always on top */}
       <nav className="sticky top-0 z-40 border-b border-muted/20 bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-1 px-4 py-3 text-sm font-semibold">
+        <div className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-1 px-4 py-3 text-small font-semibold">
           <span className="text-muted">Lab:</span>
           <a href="#headlines" className="text-primary">Headlines</a>
           <a href="#tests" className="text-primary">Tests</a>
@@ -96,7 +96,7 @@ export default function LabPage() {
       </nav>
 
       <div className="mx-auto max-w-6xl px-4">
-        <p className="mt-6 text-sm text-muted">
+        <p className="mt-6 text-small text-muted">
           Hidden page: no Google, no sitemap, no links. Ideas live in data/lab.ts. Say a code
           (H-B, M-2, PROOF-3) to use it anywhere.
         </p>
@@ -111,15 +111,15 @@ export default function LabPage() {
           {HEADLINES.map((h) => (
             <div key={h.id} className="py-8">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-md bg-foreground px-2 py-1 font-mono text-sm font-bold text-white">
+                <span className="rounded-md bg-foreground px-2 py-1 font-mono text-small font-bold text-white">
                   {h.id}
                 </span>
                 <Badge>{h.status}</Badge>
-                {h.test && <span className="text-sm text-muted">Test {h.test}</span>}
-                <span className="text-sm text-muted">Tests: {h.motive}</span>
-                <span className="text-sm text-muted">Added {h.added}</span>
+                {h.test && <span className="text-small text-muted">Test {h.test}</span>}
+                <span className="text-small text-muted">Tests: {h.motive}</span>
+                <span className="text-small text-muted">Added {h.added}</span>
               </div>
-              <p className="mt-4 max-w-3xl text-3xl md:text-5xl leading-[1.15] font-bold tracking-tight text-balance">
+              <p className="mt-4 max-w-3xl text-title leading-[1.15] font-bold tracking-tight text-balance">
                 {h.headline}
               </p>
               {h.subheader && <p className="heading-sub mt-4 max-w-3xl">{h.subheader}</p>}
@@ -140,10 +140,10 @@ export default function LabPage() {
             <div key={t.id} className="rounded-2xl border border-muted/20 bg-surface p-5">
               <div className="flex items-center gap-3">
                 <span className="font-mono font-bold">{t.id}</span>
-                <span className="text-lg font-bold">{t.what}</span>
+                <span className="text-lead font-bold">{t.what}</span>
                 <Badge>{t.status}</Badge>
               </div>
-              <dl className="mt-3 space-y-1 text-sm">
+              <dl className="mt-3 space-y-1 text-small">
                 <div><dt className="inline font-semibold">Where: </dt><dd className="inline">{t.where}</dd></div>
                 <div><dt className="inline font-semibold">Versions: </dt><dd className="inline">{t.versions}</dd></div>
                 <div><dt className="inline font-semibold">Main number: </dt><dd className="inline">{t.metric}</dd></div>
@@ -167,7 +167,7 @@ export default function LabPage() {
                   <Image src={m.src} alt={m.label} fill sizes="300px" className="object-cover" />
                 )}
               </div>
-              <figcaption className="mt-2 text-sm">
+              <figcaption className="mt-2 text-small">
                 <span className="font-mono font-bold">{m.id}</span> {m.label} <Badge>{m.status}</Badge>
                 {m.note && <span className="block text-muted">{m.note}</span>}
               </figcaption>

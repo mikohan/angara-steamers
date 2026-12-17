@@ -29,7 +29,7 @@ export default async function BlogPage() {
           ]}
           className="mt-8"
         />
-        <h1 className="mt-8 text-3xl md:text-5xl leading-[1.15] font-bold tracking-tight text-balance md:mt-12">
+        <h1 className="text-display md:text-display-lg mt-8 leading-[1.15] font-bold tracking-tight text-balance md:mt-12">
           Couch and carpet help
         </h1>
         <p className="heading-sub mt-4">
@@ -50,10 +50,10 @@ export default async function BlogPage() {
                   />
                 )}
               </div>
-              <p className="mt-3 text-sm font-semibold text-primary">
+              <p className="mt-3 text-small font-semibold text-primary">
                 {CATEGORY_LABEL[a.category]}
               </p>
-              <h2 className="mt-1 text-xl font-bold leading-snug group-hover:text-primary">
+              <h2 className="mt-1 text-lead font-bold leading-snug group-hover:text-primary">
                 {a.title}
               </h2>
               <p className="mt-2 line-clamp-3 text-muted">{a.short_answer}</p>

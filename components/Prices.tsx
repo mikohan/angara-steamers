@@ -6,11 +6,11 @@ import { AddOns } from "@/components/AddOns";
 export const Prices = () => (
   <section className="bg-primary/10 py-16">
     <div className="container px-6 mx-auto mt-16">
-      <h2 className="font-gradient text-3xl text-center font-blauerSemibold mb-8">
+      <h2 className="font-gradient text-title text-center font-blauerSemibold mb-8">
         <span className="text-couchBlue">Prices</span> for Couch, Mattress and
         Carpet Cleaning
       </h2>
-      <p className="mb-8 text-center text-base md:text-lg font-semibold text-foreground">
+      <p className="mb-8 text-center text-body md:text-lead font-semibold text-foreground">
         Exact prices. What you see is what you pay, after you see the result.
       </p>
 

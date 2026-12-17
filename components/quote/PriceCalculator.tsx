@@ -156,7 +156,7 @@ export function PriceCalculator({ className }: { className?: string }) {
                     aria-selected={tab === t.group}
                     onClick={() => setTab(t.group)}
                     className={cn(
-                      "shrink-0 h-10 px-4 rounded-full border text-sm font-bold transition-colors cursor-pointer",
+                      "shrink-0 h-10 px-4 rounded-full border text-small font-semibold transition-colors cursor-pointer",
                       tab === t.group
                         ? "bg-foreground text-background border-foreground"
                         : "bg-background border-muted/30 text-foreground hover:border-foreground/40",
@@ -166,7 +166,7 @@ export function PriceCalculator({ className }: { className?: string }) {
                     {count > 0 && (
                       <span
                         className={cn(
-                          "ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs tabular-nums",
+                          "ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-small tabular-nums",
                           tab === t.group ? "bg-background text-foreground" : "bg-primary text-white",
                         )}
                       >
@@ -208,16 +208,16 @@ export function PriceCalculator({ className }: { className?: string }) {
                       : "border-muted/30 bg-background hover:border-foreground/40",
                   )}
                 >
-                  <div className="font-bold text-sm">
+                  <div className="font-semibold text-small">
                     {rooms === 0 ? "No carpet" : `${rooms} ${rooms === 1 ? "room" : "rooms"}`}
                   </div>
-                  <div className="text-sm text-muted tabular-nums">
+                  <div className="text-small text-muted tabular-nums">
                     {rooms === 0 ? " " : money(CARPET_ROOM_PRICES[rooms - 1])}
                   </div>
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-xs text-muted">
+            <p className="mt-2 text-small text-muted">
               More than {CARPET_ROOM_PRICES.length} rooms? Pick {CARPET_ROOM_PRICES.length} and tell us in the
               notes. We price the rest from your photo.
             </p>
@@ -231,8 +231,8 @@ export function PriceCalculator({ className }: { className?: string }) {
                   className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl border border-primary/40 bg-background p-4"
                 >
                   <Sparkles className="h-6 w-6 shrink-0 text-primary" />
-                  <p className="flex-1 text-sm">
-                    <span className="font-bold">
+                  <p className="flex-1 text-small">
+                    <span className="font-semibold">
                       Add {BUNDLE_MIN_ROOMS} carpet rooms and your {biggestCouch.name.toLowerCase()} is half
                       price.
                     </span>{" "}
@@ -240,7 +240,7 @@ export function PriceCalculator({ className }: { className?: string }) {
                   </p>
                   <button
                     onClick={() => state.set({ carpetRooms: BUNDLE_MIN_ROOMS })}
-                    className="h-10 px-4 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary/90 cursor-pointer"
+                    className="h-10 px-4 rounded-lg bg-primary text-white text-small font-semibold hover:bg-primary/90 cursor-pointer"
                   >
                     Add {BUNDLE_MIN_ROOMS} rooms
                   </button>
@@ -254,7 +254,7 @@ export function PriceCalculator({ className }: { className?: string }) {
                   className="mt-4 flex items-center gap-3 rounded-2xl border border-price-green/40 bg-background p-4"
                 >
                   <Check className="h-6 w-6 shrink-0 text-price-green" />
-                  <p className="text-sm font-bold">
+                  <p className="text-small font-semibold">
                     Bundle on: your {biggestCouch?.name.toLowerCase()} is half price. You save{" "}
                     {money(quote.bundleSaving)}.
                   </p>
@@ -322,12 +322,12 @@ export function PriceCalculator({ className }: { className?: string }) {
             className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-muted/20 bg-background/95 backdrop-blur px-4 py-3 flex items-center justify-between gap-4"
           >
             <div>
-              <div className="text-xs text-muted font-semibold">Your price</div>
-              <div className="text-2xl font-black tabular-nums">{money(quote.total)}</div>
+              <div className="text-small text-muted font-semibold">Your price</div>
+              <div className="text-title font-bold tabular-nums">{money(quote.total)}</div>
             </div>
             <button
               onClick={() => summaryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
-              className="h-12 px-6 rounded-xl bg-primary text-white font-bold cursor-pointer"
+              className="h-12 px-6 rounded-xl bg-primary text-white font-semibold cursor-pointer"
             >
               Lock my price
             </button>
@@ -344,8 +344,8 @@ export function PriceCalculator({ className }: { className?: string }) {
 
 function StepTitle({ n, title }: { n: number; title: string }) {
   return (
-    <h3 className="flex items-center gap-3 text-lg md:text-xl font-extrabold mb-4">
-      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary text-primary text-sm font-black">
+    <h3 className="flex items-center gap-3 text-body md:text-lead font-bold mb-4">
+      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary text-primary text-small font-bold">
         {n}
       </span>
       {title}
@@ -376,7 +376,7 @@ function Stepper({
       >
         <Minus className="h-4 w-4" />
       </button>
-      <span className="w-6 text-center font-bold text-sm tabular-nums">{value}</span>
+      <span className="w-6 text-center font-semibold text-small tabular-nums">{value}</span>
       <button
         onClick={(e) => {
           e.stopPropagation();
@@ -435,14 +435,14 @@ function ItemTile({
       <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-muted/10">
         {img && <Image src={img} alt={name} fill sizes="(max-width: 768px) 45vw, 220px" className="object-cover" />}
       </div>
-      <div className="mt-3 font-bold leading-tight">{name}</div>
-      <div className="text-xs text-muted">{size ?? " "}</div>
+      <div className="mt-3 font-semibold leading-tight">{name}</div>
+      <div className="text-small text-muted">{size ?? " "}</div>
       <div className="mt-2 flex items-center justify-between gap-2 min-h-10">
-        <span className="text-lg font-black text-primary tabular-nums">{money(price)}</span>
+        <span className="text-body font-bold text-primary tabular-nums">{money(price)}</span>
         {on ? (
           <Stepper value={count} onChange={onChange} label={name} />
         ) : (
-          <span className="inline-flex h-9 items-center gap-1 rounded-lg bg-foreground px-3 text-sm font-bold text-background">
+          <span className="inline-flex h-9 items-center gap-1 rounded-lg bg-foreground px-3 text-small font-semibold text-background">
             <Plus className="h-4 w-4" /> Add
           </span>
         )}
@@ -473,10 +473,10 @@ function ExtraCount({
         value > 0 ? "border-primary ring-2 ring-primary/30" : "border-muted/30",
       )}
     >
-      <div className="font-bold">{title}</div>
-      <p className="text-sm text-muted mt-1 flex-1">{text}</p>
+      <div className="font-semibold">{title}</div>
+      <p className="text-small text-muted mt-1 flex-1">{text}</p>
       <div className="mt-3 flex items-center justify-between">
-        <span className="text-sm font-bold tabular-nums">{price}</span>
+        <span className="text-small font-semibold tabular-nums">{price}</span>
         <Stepper value={value} onChange={onChange} max={max} label={title} />
       </div>
     </div>
@@ -505,13 +505,13 @@ function ExtraToggle({
         on ? "border-primary ring-2 ring-primary/30" : "border-muted/30 hover:border-foreground/40",
       )}
     >
-      <div className="font-bold">{title}</div>
-      <p className="text-sm text-muted mt-1 flex-1">{text}</p>
+      <div className="font-semibold">{title}</div>
+      <p className="text-small text-muted mt-1 flex-1">{text}</p>
       <div className="mt-3 flex items-center justify-between w-full">
-        <span className="text-sm font-bold">{price}</span>
+        <span className="text-small font-semibold">{price}</span>
         <span
           className={cn(
-            "inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-bold",
+            "inline-flex h-9 items-center gap-1 rounded-lg px-3 text-small font-semibold",
             on ? "bg-primary text-white" : "bg-foreground text-background",
           )}
         >
@@ -580,9 +580,9 @@ function Summary({
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-price-green">
           <Check className="h-7 w-7 text-price-green" />
         </div>
-        <h3 className="text-2xl font-black">Your price is locked</h3>
+        <h3 className="text-title font-bold">Your price is locked</h3>
         <p className="text-muted">
-          Your price: <span className="font-black text-foreground">{money(sentTotal)}</span>.
+          Your price: <span className="font-bold text-foreground">{money(sentTotal)}</span>.
         </p>
         {sent && (
           <div className="border-t border-muted/20 pt-4">
@@ -594,7 +594,7 @@ function Summary({
             onReset();
             setStage("summary");
           }}
-          className="text-sm text-muted underline cursor-pointer"
+          className="text-small text-muted underline cursor-pointer"
         >
           Start a new price
         </button>
@@ -605,24 +605,24 @@ function Summary({
   return (
     <div className="rounded-3xl border border-muted/20 bg-background p-6 shadow-sm space-y-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-xl font-extrabold">Your price</h3>
+        <h3 className="text-lead font-bold">Your price</h3>
         {!empty && (
-          <button onClick={onReset} className="text-xs text-muted underline cursor-pointer">
+          <button onClick={onReset} className="text-small text-muted underline cursor-pointer">
             Clear
           </button>
         )}
       </div>
 
       {empty ? (
-        <p className="text-sm text-muted">Tap what you want cleaned. Your price shows up here.</p>
+        <p className="text-small text-muted">Tap what you want cleaned. Your price shows up here.</p>
       ) : (
-        <ul className="space-y-2 text-sm">
+        <ul className="space-y-2 text-small">
           {quote.lines.map((l, i) => (
             <li key={`${l.name}-${i}`} className="flex justify-between gap-3">
               <span>
                 {l.name}
                 {l.quantity > 1 && <span className="text-muted"> x{l.quantity}</span>}
-                {l.note && <span className="block text-xs font-semibold text-price-green">{l.note}</span>}
+                {l.note && <span className="block text-small font-semibold text-price-green">{l.note}</span>}
               </span>
               <span className="font-semibold tabular-nums">{money(l.unitPrice * l.quantity)}</span>
             </li>
@@ -631,19 +631,19 @@ function Summary({
       )}
 
       {quote.bundleSaving > 0 && (
-        <div className="flex justify-between text-sm font-bold text-price-green">
+        <div className="flex justify-between text-small font-semibold text-price-green">
           <span>You save</span>
           <span className="tabular-nums">{money(quote.bundleSaving)}</span>
         </div>
       )}
 
       <div className="flex items-baseline justify-between border-t border-muted/20 pt-4">
-        <span className="font-bold">Total</span>
+        <span className="font-semibold">Total</span>
         <motion.span
           key={quote.total}
           initial={{ scale: 0.9, opacity: 0.6 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="text-4xl font-black tabular-nums"
+          className="text-title font-bold tabular-nums"
         >
           {money(quote.total)}
         </motion.span>
@@ -651,7 +651,7 @@ function Summary({
 
       <ul className="grid gap-2">
         {PROMISES.map(({ icon: Icon, text }) => (
-          <li key={text} className="flex items-center gap-2 text-sm font-semibold">
+          <li key={text} className="flex items-center gap-2 text-small font-semibold">
             <Icon className="h-5 w-5 text-primary shrink-0" />
             {text}
           </li>
@@ -663,19 +663,19 @@ function Summary({
           <button
             disabled={empty}
             onClick={() => setStage("form")}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-lg font-bold text-white transition hover:bg-primary/90 active:scale-[0.98] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-body font-semibold text-white transition hover:bg-primary/90 active:scale-[0.98] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <Lock className="h-5 w-5" /> Lock my price
           </button>
           <button
             disabled={empty || paying}
             onClick={pay}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-muted/30 py-3 font-bold transition hover:border-foreground/40 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-muted/30 py-3 font-semibold transition hover:border-foreground/40 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             {paying ? <Loader2 className="h-5 w-5 animate-spin" /> : <CreditCard className="h-5 w-5 text-primary" />}
             Pay online now
           </button>
-          <p className="text-center text-xs text-muted">No card needed to lock your price. Most people pay after.</p>
+          <p className="text-center text-small text-muted">No card needed to lock your price. Most people pay after.</p>
         </div>
       ) : (
         <LockForm
@@ -839,9 +839,9 @@ function LockForm({
             className="flex w-full items-center gap-3 rounded-xl border border-dashed border-muted/40 p-3 text-left hover:border-primary cursor-pointer"
           >
             <Camera className="h-6 w-6 shrink-0 text-primary" />
-            <span className="text-sm">
-              <span className="font-bold">Add a photo of your couch</span>
-              <span className="block text-xs text-muted">
+            <span className="text-small">
+              <span className="font-semibold">Add a photo of your couch</span>
+              <span className="block text-small text-muted">
                 Once we see it matches, this price is final. No surprises at your door.
               </span>
             </span>
@@ -873,19 +873,19 @@ function LockForm({
         name="notes"
         rows={2}
         placeholder="Anything else? (optional)"
-        className="w-full rounded-xl border border-muted/30 bg-background px-4 py-3 text-sm outline-none focus:border-primary"
+        className="w-full rounded-xl border border-muted/30 bg-background px-4 py-3 text-small outline-none focus:border-primary"
       />
 
       <button
         type="submit"
         disabled={sending || !phoneOk}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-lg font-bold text-white transition hover:bg-primary/90 disabled:opacity-50 cursor-pointer"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-body font-semibold text-white transition hover:bg-primary/90 disabled:opacity-50 cursor-pointer"
       >
         {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Lock className="h-5 w-5" />}
         {sending ? "Sending..." : `Lock my price: ${money(total)}`}
       </button>
       <TextConsent />
-      <button type="button" onClick={onCancel} className="w-full text-xs text-muted underline cursor-pointer">
+      <button type="button" onClick={onCancel} className="w-full text-small text-muted underline cursor-pointer">
         Back
       </button>
     </form>

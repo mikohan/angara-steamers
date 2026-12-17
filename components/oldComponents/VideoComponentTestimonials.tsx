@@ -142,7 +142,7 @@ export function VideoComponentTestimonials({
       {/* Captions */}
       {cue && isPlaying && (
         <p className="pointer-events-none absolute inset-x-3 bottom-14 z-10 text-center">
-          <span className="box-decoration-clone rounded-md bg-black/65 px-2 py-1 text-sm md:text-base font-semibold leading-relaxed text-white">
+          <span className="box-decoration-clone rounded-md bg-black/65 px-2 py-1 text-small md:text-body font-semibold leading-relaxed text-white">
             {cue[2]}
           </span>
         </p>
@@ -160,7 +160,7 @@ export function VideoComponentTestimonials({
               setSoundOn(false);
             } else turnSoundOn();
           }}
-          className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 text-xs md:text-sm font-semibold text-[#010611] shadow-card backdrop-blur"
+          className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/90 px-3 py-1.5 text-small font-semibold text-[#010611] shadow-card backdrop-blur"
           aria-label={soundOn ? "Mute" : "Turn sound on"}
         >
           {soundOn ? (

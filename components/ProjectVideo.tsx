@@ -105,7 +105,7 @@ export function ProjectVideo({ url, type, caption, poster }: ProjectVideoProps) 
 
       {/* Minimalist Caption */}
 
-      <figcaption className="mt-4 text-center text-sm  font-medium line-clamp-6">
+      <figcaption className="mt-4 text-center text-small  font-normal line-clamp-6">
         {safeCaption}
       </figcaption>
     </figure>

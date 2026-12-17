@@ -52,10 +52,10 @@ export function TrustBadges({ className }: { className?: string }) {
             <Icon className="size-6" strokeWidth={2} aria-hidden />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="text-sm md:text-base font-bold text-foreground">
+            <span className="text-small md:text-body font-semibold text-foreground">
               {title}
             </span>
-            <span className="text-xs md:text-sm text-muted">{text}</span>
+            <span className="text-small text-muted">{text}</span>
           </span>
         </li>
       ))}
@@ -79,7 +79,7 @@ export function MediaTrustBadges({ className }: { className?: string }) {
       {pills.map(({ icon: Icon, text }) => (
         <li
           key={text}
-          className="flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs md:text-sm font-semibold text-[#010611] shadow-card backdrop-blur"
+          className="flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-small font-semibold text-[#010611] shadow-card backdrop-blur"
         >
           <Icon className="size-4 text-primary" strokeWidth={2.25} aria-hidden />
           {text}

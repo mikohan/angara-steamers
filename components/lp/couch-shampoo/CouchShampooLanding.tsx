@@ -186,7 +186,7 @@ export async function CouchShampooLanding({
           <h2 className="heading-h2">
             The same couch, before and after one visit.
           </h2>
-          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+          <p className="mt-6 max-w-2xl text-lead text-muted">
             Every photo is from our own jobs.
           </p>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
@@ -233,7 +233,7 @@ export async function CouchShampooLanding({
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2 md:gap-12">
           <div>
             <h2 className="heading-h2">Our team.</h2>
-            <ul className="mt-6 space-y-3 text-lg md:text-xl">
+            <ul className="mt-6 space-y-3 text-lead">
               {TEAM_TRUST.map((line) => (
                 <li key={line} className="flex items-start gap-3">
                   <Check className="mt-1.5 h-5 w-5 shrink-0 text-primary" />
@@ -246,7 +246,7 @@ export async function CouchShampooLanding({
                 “Their communication was prompt and professional, and Vas did
                 a fantastic job cleaning my couch.”
               </blockquote>
-              <figcaption className="mt-3 text-sm text-muted">
+              <figcaption className="mt-3 text-small text-muted">
                 Kevin Kim, Google review
               </figcaption>
             </figure>
@@ -271,7 +271,7 @@ export async function CouchShampooLanding({
       <section id="fixed-price" className="py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="heading-h2">Fixed price guarantee.</h2>
-          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+          <p className="mt-6 max-w-2xl text-lead text-muted">
             We set your price before the visit. That is the price you pay. It
             does not change at your door.
           </p>
@@ -279,7 +279,7 @@ export async function CouchShampooLanding({
           <div className="mt-10 overflow-hidden rounded-2xl bg-background shadow-md md:grid md:grid-cols-5 md:gap-6 md:overflow-visible md:rounded-none md:bg-transparent md:shadow-none">
             {/* Included */}
             <div className="p-5 md:col-span-3 md:rounded-2xl md:bg-background md:p-8 md:shadow-md">
-              <h3 className="text-sm font-bold uppercase tracking-wide text-primary">
+              <h3 className="text-small font-bold uppercase tracking-wide text-primary">
                 Included in your price
               </h3>
               <ul className="mt-4 divide-y divide-foreground/10">
@@ -289,7 +289,7 @@ export async function CouchShampooLanding({
                       <Check className="h-4 w-4" aria-hidden />
                     </span>
                     <div>
-                      <h4 className="text-lg font-bold">{item.title}</h4>
+                      <h4 className="text-lead font-bold">{item.title}</h4>
                       <p className="mt-1 text-muted">{item.text}</p>
                     </div>
                   </li>
@@ -299,7 +299,7 @@ export async function CouchShampooLanding({
 
             {/* Add-ons */}
             <div className="border-t-2 border-dashed border-foreground/20 bg-primary/5 p-5 md:col-span-2 md:self-start md:rounded-2xl md:border-2 md:p-8">
-              <h3 className="text-sm font-bold uppercase tracking-wide text-muted">
+              <h3 className="text-small font-bold uppercase tracking-wide text-muted">
                 Add-ons, only if you ask
               </h3>
               <ul className="mt-4 divide-y divide-foreground/10">
@@ -308,21 +308,21 @@ export async function CouchShampooLanding({
                     key={e.name}
                     className="flex items-baseline justify-between gap-4 py-4 first:pt-0"
                   >
-                    <span className="text-lg font-bold">{e.name}</span>
-                    <span className="text-xl font-black tabular-nums text-foreground">
+                    <span className="text-lead font-bold">{e.name}</span>
+                    <span className="text-lead font-bold tabular-nums text-foreground">
                       +${e.price}
                     </span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-sm text-muted">
+              <p className="mt-2 text-small text-muted">
                 Your couch dries on its own in 5 to 10 hours. Fans make it
                 faster.
               </p>
             </div>
           </div>
 
-          <p className="mt-8 text-lg font-bold text-foreground md:text-xl">
+          <p className="mt-8 text-lead font-bold text-foreground">
             You pay after the job, when you have seen the couch.
           </p>
           <div className="mt-10 flex">
@@ -337,11 +337,11 @@ export async function CouchShampooLanding({
           <h2 className="heading-h2">
             Thinking about a new couch? See what it costs to clean this one.
           </h2>
-          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+          <p className="mt-6 max-w-2xl text-lead text-muted">
             “It was dirty from spills and food stains and now it looks brand
             new.”
           </p>
-          <p className="mt-2 text-sm text-muted">
+          <p className="mt-2 text-small text-muted">
             Micaela Garza, Google review
           </p>
           <div className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
@@ -352,7 +352,7 @@ export async function CouchShampooLanding({
             ))}
           </div>
           <LpCartBar />
-          <p className="mt-8 max-w-2xl text-lg text-muted md:text-xl">
+          <p className="mt-8 max-w-2xl text-lead text-muted">
             Not sure which one is yours? Leave your number and we text you the
             exact price.
           </p>
@@ -366,7 +366,7 @@ export async function CouchShampooLanding({
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="heading-h2">{GUARANTEE}</h2>
-          <div className="mt-6 max-w-3xl space-y-4 text-lg text-muted md:text-xl">
+          <div className="mt-6 max-w-3xl space-y-4 text-lead text-muted">
             <p>
               Look at your couch after the cleaning. If you are not happy with
               any part of it, tell us. We clean it again.
@@ -399,7 +399,7 @@ export async function CouchShampooLanding({
                 {i + 1}
               </span>
               <div>
-                <h3 className="text-lg font-bold md:mt-4">{s.title}</h3>
+                <h3 className="text-lead font-bold md:mt-4">{s.title}</h3>
                 <p className="mt-1 text-muted">{s.text}</p>
               </div>
             </li>

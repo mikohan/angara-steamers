@@ -61,7 +61,7 @@ export default async function LocationsPage() {
       <main className="container mx-auto py-12 px-6 max-w-7xl">
         <Breadcrumbs segments={breadcrumbSegments} className="mt-4 mb-8" />
         <div className="max-w-5xl">
-          <h1 className="text-4xl font-bold tracking-tight">
+          <h1 className="text-display md:text-display-lg font-bold tracking-tight">
             Professional Upholstery Cleaning Services in Service Areas
           </h1>
           <h2 className="mb-12 mt-4">
@@ -73,7 +73,7 @@ export default async function LocationsPage() {
         <div className="space-y-16">
           {Object.entries(groupedLocations).map(([state, cities]) => (
             <section key={state}>
-              <h2 className="text-3xl font-bold mb-8 text-primary">{state}</h2>
+              <h2 className="text-title font-bold mb-8 text-primary">{state}</h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {cities.filter((loc) => isLiveLocation(loc)).map((loc) => {
@@ -96,7 +96,7 @@ export default async function LocationsPage() {
                         height={200}
                       />
                       <a href={`/locations/${loc.slug}`}>
-                        <span className="font-medium text-sm text-foreground">
+                        <span className="font-normal text-small text-foreground">
                           {loc.city_name}
                         </span>
                       </a>

@@ -66,7 +66,7 @@ export function GetPriceButton() {
       <ButtonShiny
         text={BUTTON}
         size="lg"
-        className="rounded-full px-8 text-white text-lg font-bold"
+        className="rounded-full px-8 text-white text-lead font-bold"
       />
     </QuoteDialog>
   );
@@ -92,7 +92,7 @@ export function StoryBlock({
     <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2 md:gap-12">
       <div className={flip ? "md:order-2" : undefined}>
         <h2 className="heading-h2">{title}</h2>
-        <div className="mt-6 space-y-4 text-lg text-muted md:text-xl">
+        <div className="mt-6 space-y-4 text-lead text-muted">
           {children}
         </div>
       </div>
@@ -106,7 +106,7 @@ export function StoryBlock({
             className="object-cover"
           />
         </div>
-        <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
+        <figcaption className="mt-3 text-small text-muted">{caption}</figcaption>
       </figure>
     </div>
   );
@@ -152,7 +152,7 @@ export function BeforeAfterPair({
               sizes="(max-width: 768px) 50vw, 280px"
               className="object-cover"
             />
-            <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
+            <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-small font-semibold text-white">
               {p.label}
             </span>
           </div>
@@ -160,11 +160,11 @@ export function BeforeAfterPair({
       </div>
       <figcaption className="mt-3 flex items-baseline justify-between gap-4">
         <span>
-          <span className="block text-lg font-bold">{couch}</span>
-          <span className="block text-sm text-muted">{city}</span>
+          <span className="block text-lead font-bold">{couch}</span>
+          <span className="block text-small text-muted">{city}</span>
         </span>
         {price !== undefined && (
-          <span className="text-2xl font-black text-primary">${price}</span>
+          <span className="text-lead font-bold text-primary">${price}</span>
         )}
       </figcaption>
     </figure>
@@ -244,7 +244,7 @@ export function CouchLanding({ heroVideo = false }: { heroVideo?: boolean }) {
       <section className="bg-primary/10 py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="heading-h2">Thinking about a new couch?</h2>
-          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+          <p className="mt-6 max-w-2xl text-lead text-muted">
             You know what your couch cost. This is what it costs to clean it.
           </p>
           <div className="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-6 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
@@ -264,7 +264,7 @@ export function CouchLanding({ heroVideo = false }: { heroVideo?: boolean }) {
           <h2 className="heading-h2">
             Afraid the stains will not come out?
           </h2>
-          <div className="mt-6 max-w-3xl space-y-4 text-lg text-muted md:text-xl">
+          <div className="mt-6 max-w-3xl space-y-4 text-lead text-muted">
             <p>
               Before he starts, the technician looks at every stain with you.
               He tells you which will come out, which will fade and which will
@@ -290,7 +290,7 @@ export function CouchLanding({ heroVideo = false }: { heroVideo?: boolean }) {
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="heading-h2">Couches we cleaned</h2>
-          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+          <p className="mt-6 max-w-2xl text-lead text-muted">
             These photos are from our own jobs.
           </p>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
@@ -337,7 +337,7 @@ export function CouchLanding({ heroVideo = false }: { heroVideo?: boolean }) {
                 {i + 1}
               </span>
               <div>
-                <h3 className="text-lg font-bold md:mt-4">{s.title}</h3>
+                <h3 className="text-lead font-bold md:mt-4">{s.title}</h3>
                 <p className="mt-1 text-muted">{s.text}</p>
               </div>
             </li>

@@ -22,7 +22,7 @@ export function LpTopBar() {
             <Phone className="h-4 w-4" /> {phoneTitle}
           </a>
           <QuoteDialog>
-            <button className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white hover:opacity-90">
+            <button className="rounded-full bg-primary px-4 py-2 text-small font-bold text-white hover:opacity-90">
               Get exact price
             </button>
           </QuoteDialog>

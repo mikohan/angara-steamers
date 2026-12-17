@@ -32,10 +32,10 @@ export function LinkService({
       </div>
 
       <div className="flex flex-col justify-between grow">
-        <h3 className="text-lg font-bold  group-hover:text-primary transition-colors">
+        <h3 className="text-lead font-bold  group-hover:text-primary transition-colors">
           {title}
         </h3>
-        <div className="mt-4 flex items-center text-sm font-semibold text-primary">
+        <div className="mt-4 flex items-center text-small font-semibold text-primary">
           {label}
           <span className="ml-2 group-hover:translate-x-1 transition-transform">
             →

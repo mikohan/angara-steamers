@@ -20,7 +20,7 @@ export function Enemy() {
             <h2 className="heading-h2">
               Pull the Hidden Dust and Dirt Out in One Visit
             </h2>
-            <p className="text-muted text-lg">
+            <p className="text-muted text-lead">
               Regular vacuuming misses what’s trapped deep inside your fabrics.
               We wash the fabric and pull the dust and dirt back out, with a
               shampoo that is safe for kids and pets.
@@ -29,7 +29,7 @@ export function Enemy() {
 
           <div className="space-y-5">
             <div className="space-y-1">
-              <strong className="block text-primary font-semibold text-lg">
+              <strong className="block text-primary font-semibold text-lead">
                 1. Dust and Dirt Out From Deep Inside
               </strong>
               <p className="text-foreground">
@@ -39,7 +39,7 @@ export function Enemy() {
             </div>
 
             <div className="space-y-1">
-              <strong className="block text-primary font-semibold text-lg">
+              <strong className="block text-primary font-semibold text-lead">
                 2. Non-Toxic & Safe for Kids and Pets
               </strong>
               <p className="text-foreground">
@@ -49,7 +49,7 @@ export function Enemy() {
             </div>
 
             <div className="space-y-1">
-              <strong className="block text-primary font-semibold text-lg">
+              <strong className="block text-primary font-semibold text-lead">
                 3. Like-New Look with Visible Results
               </strong>
               <p className="text-foreground">
@@ -60,7 +60,7 @@ export function Enemy() {
             </div>
           </div>
 
-          <p className="font-medium italic border-l-4 border-primary pl-4 text-foreground/80 pt-1">
+          <p className="font-normal italic border-l-4 border-primary pl-4 text-foreground/80 pt-1">
             We rinse the shampoo out, so nothing sticky stays in the fabric.
           </p>
         </motion.div>

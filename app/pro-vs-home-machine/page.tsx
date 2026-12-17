@@ -77,7 +77,7 @@ export default function ProVsHomeMachinePage() {
           ]}
           className="mt-8"
         />
-        <h1 className="mt-8 text-3xl md:text-5xl leading-[1.15] font-bold tracking-tight text-balance md:mt-12">
+        <h1 className="text-display md:text-display-lg mt-8 leading-[1.15] font-bold tracking-tight text-balance md:mt-12">
           Clean your couch yourself, or call a pro?
         </h1>
         <p className="heading-sub mt-4">
@@ -117,13 +117,13 @@ export default function ProVsHomeMachinePage() {
       {/* What owners of home machines say */}
       <section className="mx-auto max-w-5xl px-4 py-12 md:py-20">
         <h2 className="heading-h2">What people say about home machines</h2>
-        <p className="mt-3 text-lg text-muted">
+        <p className="mt-3 text-lead text-muted">
           We read the bad reviews of a popular home machine. The same problems
           came up again and again:
         </p>
         <ul className="mt-6 space-y-3">
           {COMPLAINTS.map((c) => (
-            <li key={c} className="flex gap-3 text-lg">
+            <li key={c} className="flex gap-3 text-lead">
               <X className="mt-1 size-5 shrink-0 text-muted" />
               <span>{c}</span>
             </li>

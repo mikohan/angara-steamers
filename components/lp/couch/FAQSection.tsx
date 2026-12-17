@@ -25,7 +25,7 @@ export function FAQSection({ items }: { items?: FaqItem[] } = {}) {
     <section className="relative py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4">
         <div className="mb-8 w-full md:mb-12">
-          <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
+          <h2 className="text-title font-bold tracking-tight">
             Questions?
             <span className="text-foreground/70"> Answers.</span>
           </h2>
@@ -41,10 +41,10 @@ export function FAQSection({ items }: { items?: FaqItem[] } = {}) {
                 value={`left-item-${index}`}
                 className="border-b border-foreground/30 py-2"
               >
-                <AccordionTrigger className="group font-blauerMedium py-6 text-left text-xl font-semibold transition-all hover:no-underline">
+                <AccordionTrigger className="group font-blauerMedium py-6 text-left text-lead font-semibold transition-all hover:no-underline">
                   <span className="flex-1 pr-4">{item.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="font-blauerRegular max-w-[95%] pb-8 text-lg leading-relaxed text-slate-500">
+                <AccordionContent className="font-blauerRegular max-w-[95%] pb-8 text-lead leading-relaxed text-slate-500">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -59,10 +59,10 @@ export function FAQSection({ items }: { items?: FaqItem[] } = {}) {
                 value={`right-item-${index}`}
                 className="border-b border-foreground/30 py-2 last:border-b md:last:border-b"
               >
-                <AccordionTrigger className="group font-blauerMedium py-6 text-left text-xl font-semibold transition-all hover:no-underline">
+                <AccordionTrigger className="group font-blauerMedium py-6 text-left text-lead font-semibold transition-all hover:no-underline">
                   <span className="flex-1 pr-4">{item.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="font-blauerRegular max-w-[95%] pb-8 text-lg leading-relaxed text-slate-500">
+                <AccordionContent className="font-blauerRegular max-w-[95%] pb-8 text-lead leading-relaxed text-slate-500">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -75,7 +75,7 @@ export function FAQSection({ items }: { items?: FaqItem[] } = {}) {
             Still have questions?{" "}
             <a
               href="tel:+12137590708"
-              className="font-medium underline decoration-primary/50 underline-offset-4 transition-all hover:decoration-primary/70"
+              className="font-normal underline decoration-primary/50 underline-offset-4 transition-all hover:decoration-primary/70"
             >
               Call or text us.
             </a>

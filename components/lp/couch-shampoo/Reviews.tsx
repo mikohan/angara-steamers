@@ -25,11 +25,11 @@ export function Reviews({
             <div className="mb-4 inline-flex items-center gap-4">
               <span
                 aria-hidden
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lead font-bold text-white"
               >
                 {name.charAt(0)}
               </span>
-              <div className="text-xl font-semibold">{name}</div>
+              <div className="text-lead font-semibold">{name}</div>
             </div>
             <GoogleStars starsCount={5} inline text="" rating="" />
             <div className="mt-4 leading-6">{text}</div>

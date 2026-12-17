@@ -28,7 +28,7 @@ export function AvatarGroup() {
 
       {/* Placeholder Avatar using your primary color */}
       <Avatar className="border-2 border-primary/40 w-8 h-8 md:w-12 md:h-12  text-primary">
-        <AvatarFallback className="text-[10px] md:text-xs font-bold bg-primary/30">
+        <AvatarFallback className="text-small font-bold bg-primary/30">
           +{more}
         </AvatarFallback>
       </Avatar>

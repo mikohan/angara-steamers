@@ -81,7 +81,7 @@ function Hero({
           </div>
 
           <div className="flex flex-col md:items-start text-center md:text-left">
-            <h1 className="mt-4 md:mt-12 text-display md:text-display-lg font-extrabold tracking-tight text-balance">
+            <h1 className="text-display md:text-display-lg mt-4 md:mt-12 font-bold tracking-tight text-balance">
               {abTest && !header && HERO_TEST
                 ? // A/B/C test (data/lab.ts): every version is in the page, CSS shows the visitor's one
                   Object.entries(HERO_TEST.versions).map(([letter, id]) => (
@@ -100,7 +100,7 @@ function Hero({
                 <ButtonShiny
                   text={ctaText}
                   size="lg"
-                  className="rounded-full px-8 text-white text-lg font-bold"
+                  className="rounded-full px-8 text-white text-body font-semibold"
                 >
                   Get Your Exact Price
                 </ButtonShiny>
@@ -112,7 +112,7 @@ function Hero({
                     <Button
                       variant="outline"
                       size="xxl"
-                      className="rounded-full px-8 border-primary/50 text-lg font-bold"
+                      className="rounded-full px-8 border-primary/50 text-body font-semibold"
                     >
                       Watch Our Process
                     </Button>
@@ -154,7 +154,7 @@ function Hero({
                 onClick={() =>
                   document.getElementById(priceShortcut)?.scrollIntoView({ behavior: "smooth", block: "start" })
                 }
-                className="mt-4 inline-flex items-center gap-2 self-center md:self-start text-base font-bold text-primary hover:underline cursor-pointer"
+                className="mt-4 inline-flex items-center gap-2 self-center md:self-start text-body font-semibold text-primary hover:underline cursor-pointer"
               >
                 <Calculator className="h-5 w-5" />
                 See your price in 30 seconds

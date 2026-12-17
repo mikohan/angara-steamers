@@ -35,14 +35,14 @@ export function LatestProjectsService({
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary/5 px-3 py-1 text-primary backdrop-blur-sm">
               <MapPin className="h-3.5 w-3.5 stroke-[2.5]" />
-              <span className="text-xs font-bold tracking-widest uppercase">
+              <span className="text-small font-bold tracking-widest uppercase">
                 Recent Work
               </span>
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="text-title font-bold tracking-tight text-foreground">
               Latest {service?.title} projects.
             </h2>
-            <p className="max-w-xl text-base text-muted/90">
+            <p className="max-w-xl text-body text-muted/90">
               See actual physical deep cleaning results delivered directly to
               your neighborhood properties.
             </p>
@@ -92,7 +92,7 @@ export function LatestProjectsService({
                   {/* Context Text Details */}
                   <div className="flex flex-1 flex-col p-5">
                     {/* Meta Timeline Details */}
-                    <div className="mb-2.5 flex items-center gap-1.5 text-xs text-muted">
+                    <div className="mb-2.5 flex items-center gap-1.5 text-small text-muted">
                       <Calendar className="h-3.5 w-3.5" />
                       <time dateTime={project.completion_date}>
                         {formatDate(project.completion_date)}
@@ -100,7 +100,7 @@ export function LatestProjectsService({
                     </div>
 
                     {/* Title Anchor */}
-                    <h3 className="line-clamp-2 text-base font-bold tracking-tight text-foreground transition-colors duration-200 group-hover:text-primary md:text-lg">
+                    <h3 className="line-clamp-2 text-body font-bold tracking-tight text-foreground transition-colors duration-200 group-hover:text-primary md:text-lead">
                       {project.title}
                     </h3>
                   </div>

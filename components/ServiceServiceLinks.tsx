@@ -46,17 +46,17 @@ export function ServiceServiceLinks({
 
           {/* Text Content */}
           <div className="flex flex-col gap-1 w-full">
-            <span className="text-xs font-bold uppercase text-primary line-clamp-2">
+            <span className="text-small font-bold uppercase text-primary line-clamp-2">
               Related Service
             </span>
-            <h4 className="text-xs font-semibold group-hover:text-primary transition-colors line-clamp-2">
+            <h4 className="text-small font-semibold group-hover:text-primary transition-colors line-clamp-2">
               {service.title}
             </h4>
           </div>
 
           {/* Arrow */}
           <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-            <span className="bg-primary/10 text-primary p-2 rounded-full block text-sm">
+            <span className="bg-primary/10 text-primary p-2 rounded-full block text-small">
               →
             </span>
           </div>

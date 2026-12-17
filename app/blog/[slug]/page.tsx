@@ -118,7 +118,7 @@ export default async function ArticlePage({
           ]}
           className="mt-8"
         />
-        <h1 className="mt-8 text-3xl md:text-5xl leading-[1.15] font-bold tracking-tight text-balance">
+        <h1 className="text-display md:text-display-lg mt-8 leading-[1.15] font-bold tracking-tight text-balance">
           {a.title}
         </h1>
 
@@ -131,7 +131,7 @@ export default async function ArticlePage({
             height={48}
             className="size-12 rounded-full object-cover object-top"
           />
-          <div className="text-sm">
+          <div className="text-small">
             <p className="font-semibold">{a.author || "Vlad, owner of Angara Steamers"}</p>
             {updated && <p className="text-muted">Updated {niceDate(updated)}</p>}
           </div>
@@ -139,10 +139,10 @@ export default async function ArticlePage({
 
         {/* Short answer: the part Google and AI answers quote */}
         <div className="mt-8 rounded-2xl border border-primary/30 p-5">
-          <p className="text-sm font-bold uppercase tracking-wide text-primary">
+          <p className="text-small font-bold uppercase tracking-wide text-primary">
             Short answer
           </p>
-          <p className="mt-2 text-lg">{a.short_answer}</p>
+          <p className="mt-2 text-lead">{a.short_answer}</p>
         </div>
 
         {a.cover?.url && (

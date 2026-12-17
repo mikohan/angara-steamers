@@ -40,14 +40,14 @@ export function LeadExtras({
           )}
         />
         {outside && (
-          <p className="mt-1 text-xs font-semibold text-muted">
+          <p className="mt-1 text-small font-semibold text-muted">
             We work in Los Angeles County. Send it anyway and we will check your area.
           </p>
         )}
       </div>
 
       <div>
-        <div className="text-sm font-semibold mb-2">When works for you?</div>
+        <div className="text-small font-semibold mb-2">When works for you?</div>
         <input type="hidden" name="when" value={when} />
         <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="When works for you?">
           {WHEN_OPTIONS.map((w) => (
@@ -58,7 +58,7 @@ export function LeadExtras({
               aria-checked={when === w}
               onClick={() => setWhen(when === w ? "" : w)}
               className={cn(
-                "h-11 rounded-xl border text-sm font-bold transition-colors cursor-pointer",
+                "h-11 rounded-xl border text-small font-bold transition-colors cursor-pointer",
                 when === w
                   ? "border-primary bg-primary text-white"
                   : "border-muted/30 bg-background hover:border-foreground/40",
@@ -75,7 +75,7 @@ export function LeadExtras({
 
 export function TextConsent({ className }: { className?: string }) {
   return (
-    <p className={cn("text-xs text-muted text-center", className)}>
+    <p className={cn("text-small text-muted text-center", className)}>
       By sending, you agree that Angara Steamers can text you about your request. Message and data
       rates may apply. Reply STOP to stop. See our{" "}
       <a href="/policy" className="underline hover:text-primary">

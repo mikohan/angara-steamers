@@ -24,26 +24,26 @@ export default function ThankYouPage() {
         <div className="space-y-6">
           <div className="flex items-center gap-3 text-price-green">
             <CheckCircle2 className="w-12 h-12" />
-            <h1 className="text-4xl font-black text-foreground">
+            <h1 className="text-display md:text-display-lg font-bold text-foreground">
               Booking Confirmed!
             </h1>
           </div>
 
-          <p className="text-muted-foreground text-lg">
+          <p className="text-muted-foreground text-lead">
             Thank you for trusting Angara Steamers. Your order has been
             successfully placed. Our team will reach out shortly to finalize
             your appointment details.
           </p>
 
           <div className="bg-foreground/5 p-6 rounded-2xl border border-foreground/10 space-y-4">
-            <h3 className="font-bold uppercase tracking-widest text-xs text-muted-foreground">
+            <h3 className="font-bold uppercase tracking-widest text-small text-muted-foreground">
               Order Summary
             </h3>
             <div className="space-y-2">
               {cart.map((item) => (
                 <div
                   key={item.item}
-                  className="flex justify-between text-sm font-semibold"
+                  className="flex justify-between text-small font-semibold"
                 >
                   <span>
                     {item.quantity} x {item.item}
@@ -55,8 +55,8 @@ export default function ThankYouPage() {
               ))}
             </div>
             <div className="pt-4 border-t border-foreground/10 flex justify-between items-center">
-              <span className="font-bold text-lg">Total Paid</span>
-              <span className="text-2xl font-black text-teal-800 tabular-nums">
+              <span className="font-bold text-lead">Total Paid</span>
+              <span className="text-lead font-bold text-teal-800 tabular-nums">
                 ${total.toFixed(0)}
               </span>
             </div>

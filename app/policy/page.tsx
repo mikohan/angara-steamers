@@ -72,17 +72,17 @@ export default function PrivacyPolicy() {
               priority
             />
             <div className="absolute inset-x-0 bottom-0 p-8 bg-linear-to-t from-primary-800/80 to-transparent">
-              <p className="text-2xl font-bold text-white leading-tight">
+              <p className="text-lead font-bold text-white leading-tight">
                 Dedicated to Your Trust
               </p>
-              <p className="text-white/90 mt-2 font-medium">
+              <p className="text-white/90 mt-2 font-normal">
                 Angara Steamers Upholstery Cleaning
               </p>
             </div>
           </div>
 
           <div className="bg-primary/5 p-8 rounded-3xl border border-primary/10">
-            <h3 className="text-lg font-bold text-foreground mb-6 flex items-center gap-2">
+            <h3 className="text-lead font-bold text-foreground mb-6 flex items-center gap-2">
               <UserCircle className="text-primary" /> Our Commitment
             </h3>
             <div className="flex flex-col gap-3">
@@ -92,7 +92,7 @@ export default function PrivacyPolicy() {
                   className="flex items-center gap-3 text-muted bg-background/50 px-4 py-3 rounded-xl border border-primary/5"
                 >
                   <span className="text-primary">{item.icon}</span>
-                  <span className="font-medium text-sm">{item.label}</span>
+                  <span className="font-normal text-small">{item.label}</span>
                 </div>
               ))}
             </div>
@@ -102,17 +102,17 @@ export default function PrivacyPolicy() {
         {/* Right Column: Editorial Content */}
         <article className="bg-background border border-primary/10 p-8 md:p-12 rounded-[2.5rem] shadow-sm">
           <header className="mb-12">
-            <h1 className="text-4xl md:text-6xl font-extrabold text-foreground tracking-tight mb-4">
+            <h1 className="text-display md:text-display-lg font-bold text-foreground tracking-tight mb-4">
               Your Privacy Matters.
             </h1>
-            <p className="text-xl text-muted">
+            <p className="text-lead text-muted">
               How we handle your data with respect and transparency.
             </p>
           </header>
 
           <div className="text-foreground space-y-10 leading-relaxed">
             <section>
-              <h2 className="text-2xl font-bold mb-3 text-primary">
+              <h2 className="text-lead font-bold mb-3 text-primary">
                 What We Collect
               </h2>
               <p>
@@ -125,7 +125,7 @@ export default function PrivacyPolicy() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-3 text-primary">
+              <h2 className="text-lead font-bold mb-3 text-primary">
                 How Your Data is Used
               </h2>
               <p>
@@ -137,7 +137,7 @@ export default function PrivacyPolicy() {
             </section>
 
             <section className="bg-primary text-white p-8 rounded-2xl shadow-lg">
-              <h2 className="text-2xl font-bold mb-3">Strict Privacy Policy</h2>
+              <h2 className="text-lead font-bold mb-3">Strict Privacy Policy</h2>
               <p className="text-white/90">
                 <strong>
                   We never sell or rent your personal information.
@@ -150,7 +150,7 @@ export default function PrivacyPolicy() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-3 text-primary">
+              <h2 className="text-lead font-bold mb-3 text-primary">
                 Cookies & Tracking
               </h2>
               <div className="space-y-4">
@@ -181,7 +181,7 @@ export default function PrivacyPolicy() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-3 text-primary">
+              <h2 className="text-lead font-bold mb-3 text-primary">
                 YouTube API Services
               </h2>
               <div className="space-y-4">
@@ -217,7 +217,7 @@ export default function PrivacyPolicy() {
             </section>
 
             <section id="sms">
-              <h2 className="text-2xl font-bold mb-3 text-primary">
+              <h2 className="text-lead font-bold mb-3 text-primary">
                 Text Messages (SMS)
               </h2>
               <div className="space-y-4">
@@ -247,7 +247,7 @@ export default function PrivacyPolicy() {
             </section>
 
             <section id="terms">
-              <h2 className="text-2xl font-bold mb-3 text-primary">
+              <h2 className="text-lead font-bold mb-3 text-primary">
                 Terms of Service
               </h2>
               <div className="space-y-4">

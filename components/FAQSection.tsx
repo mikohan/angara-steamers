@@ -23,7 +23,7 @@ export function FAQSection() {
       <WaveDivider position="top" fill="var(--color-background)" />
       <div className="ds-container">
         <div className="mb-8 md:mb-12 w-full text-center">
-          <h2 className="text-display md:text-display-lg text-balance font-extrabold tracking-tight">
+          <h2 className="heading-h2">
             Questions?
             <span className="text-foreground/70"> Answers.</span>
           </h2>
@@ -39,10 +39,10 @@ export function FAQSection() {
                 value={`left-item-${index}`}
                 className="border-b border-primary/50"
               >
-                <AccordionTrigger className="group font-blauerMedium py-4 text-left text-lg md:text-xl font-semibold transition-all hover:no-underline">
+                <AccordionTrigger className="group font-blauerMedium py-4 text-left text-body font-semibold transition-all hover:no-underline">
                   <span className="flex-1 pr-4">{item.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="font-blauerRegular max-w-[95%] pb-4 text-lg leading-relaxed text-slate-500">
+                <AccordionContent className="font-blauerRegular max-w-[95%] pb-4 text-body text-muted">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -57,10 +57,10 @@ export function FAQSection() {
                 value={`right-item-${index}`}
                 className="border-b border-primary/50"
               >
-                <AccordionTrigger className="group font-blauerMedium py-4 text-left text-lg md:text-xl font-semibold transition-all hover:no-underline">
+                <AccordionTrigger className="group font-blauerMedium py-4 text-left text-body font-semibold transition-all hover:no-underline">
                   <span className="flex-1 pr-4">{item.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="font-blauerRegular max-w-[95%] pb-4 text-lg leading-relaxed text-slate-500">
+                <AccordionContent className="font-blauerRegular max-w-[95%] pb-4 text-body text-muted">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -73,7 +73,7 @@ export function FAQSection() {
             Still have questions?{" "}
             <a
               href="tel:+12137590708"
-              className="font-medium underline decoration-primary/50 underline-offset-4 transition-all hover:decoration-primary/70"
+              className="font-normal underline decoration-primary/50 underline-offset-4 transition-all hover:decoration-primary/70"
             >
               Call or text us.
             </a>

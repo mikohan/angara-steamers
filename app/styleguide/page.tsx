@@ -58,7 +58,7 @@ export default function Styleguide() {
       <div className="ds-container pb-24 pt-28">
         <div className="ds-stack pb-12">
           <span className="ds-label">Design system</span>
-          <h1 className="ds-display">Angara Steamers website</h1>
+          <h1 className="text-display md:text-display-lg ds-display">Angara Steamers website</h1>
           <p className="ds-lead max-w-2xl">
             One blue, one font, five text sizes, one spacing scale and three
             corner sizes. Every new page is built from the parts on this page.

@@ -23,7 +23,7 @@ export const OwnerBlock = ({ className = "" }: { className?: string }) => (
           sizes="(max-width: 768px) 100vw, 400px"
           className="object-cover"
         />
-        <div className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
+        <div className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-small font-semibold text-white">
           Vlad, owner
         </div>
       </div>
@@ -31,7 +31,7 @@ export const OwnerBlock = ({ className = "" }: { className?: string }) => (
         <h2 className="heading-h2">Hi, I&apos;m Vlad. I own Angara Steamers.</h2>
         <ul className="mt-6 space-y-4">
           {LINES.map((line) => (
-            <li key={line} className="flex gap-3 text-lg">
+            <li key={line} className="flex gap-3 text-body">
               <Check className="mt-1 h-5 w-5 shrink-0 text-primary" />
               <span className="text-foreground">{line}</span>
             </li>

@@ -15,7 +15,7 @@ export function AddOns({
   const list = only ? addOns.filter((a) => only.includes(a.item)) : addOns;
   return (
     <div className={`space-y-6 ${className}`}>
-      <h3 className="text-2xl font-black text-foreground uppercase tracking-wider border-b border-foreground/10 pb-2">
+      <h3 className="text-lead font-bold text-foreground uppercase tracking-wider border-b border-foreground/10 pb-2">
         Add-ons
       </h3>
       <div className="grid md:grid-cols-2 gap-6">
@@ -34,17 +34,17 @@ function ProtectionCard() {
 
   return (
     <div className="flex flex-col rounded-2xl bg-background border border-muted/20 p-5 shadow-sm md:col-span-2">
-      <h4 className="font-extrabold text-lg text-foreground">
+      <h4 className="font-bold text-lead text-foreground">
         {PROTECTION_LABEL}
       </h4>
-      <p className="text-sm text-muted mt-1">
+      <p className="text-small text-muted mt-1">
         Applied after the steam clean. Spills bead up on the surface, so you
         can wipe them off.
       </p>
       <div className="mt-4 pt-4 border-t border-muted/10 flex items-center justify-between">
         <div className="flex flex-col">
-          <div className="text-2xl font-black text-price-green">30%</div>
-          <div className="text-xs font-semibold text-muted">
+          <div className="text-lead font-bold text-price-green">30%</div>
+          <div className="text-small font-semibold text-muted">
             of your order total
           </div>
         </div>
@@ -78,14 +78,14 @@ function AddOnCard({ addOn }: { addOn: IAddOn }) {
 
   return (
     <div className="flex flex-col rounded-2xl bg-background border border-muted/20 p-5 shadow-sm">
-      <h4 className="font-extrabold text-lg text-foreground">{addOn.item}</h4>
-      <p className="text-sm text-muted mt-1">{addOn.description}</p>
+      <h4 className="font-bold text-lead text-foreground">{addOn.item}</h4>
+      <p className="text-small text-muted mt-1">{addOn.description}</p>
       <div className="mt-4 pt-4 border-t border-muted/10 flex items-center justify-between">
         <div className="flex flex-col">
-          <div className="text-2xl font-black text-price-green tabular-nums">
+          <div className="text-lead font-bold text-price-green tabular-nums">
             ${(addOn.price * quantity).toFixed(0)}
           </div>
-          <div className="text-xs font-semibold text-muted">per piece</div>
+          <div className="text-small font-semibold text-muted">per piece</div>
         </div>
         <div className="flex items-center gap-2">
           <div className="flex items-center border border-muted/20 bg-background rounded-lg p-0.5">
@@ -96,7 +96,7 @@ function AddOnCard({ addOn }: { addOn: IAddOn }) {
             >
               <Minus className="h-4 w-4" />
             </button>
-            <span className="w-5 text-center font-bold text-sm tabular-nums">
+            <span className="w-5 text-center font-bold text-small tabular-nums">
               {quantity}
             </span>
             <button

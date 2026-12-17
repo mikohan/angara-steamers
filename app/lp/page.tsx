@@ -14,14 +14,14 @@ export default function LandingPagesIndex() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
-      <h1 className="heading-h2">Landing pages</h1>
-      <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+      <h1 className="text-display md:text-display-lg heading-h2">Landing pages</h1>
+      <p className="mt-6 max-w-2xl text-lead text-muted">
         Every ad landing page on this site. All of them are hidden from search
         engines.
       </p>
       {groups.map((group) => (
         <section key={group} className="mt-10">
-          <h2 className="text-xl font-bold">{group}</h2>
+          <h2 className="text-lead font-bold">{group}</h2>
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {LANDING_PAGES.filter((p) => p.group === group).map((p) => (
               <li key={p.path}>
@@ -29,12 +29,12 @@ export default function LandingPagesIndex() {
                   href={p.path}
                   className="block rounded-2xl bg-background p-5 shadow-md transition-shadow hover:shadow-lg"
                 >
-                  <span className="block text-lg font-bold">{p.name}</span>
+                  <span className="block text-lead font-bold">{p.name}</span>
                   <span className="mt-1 block break-all text-primary">
                     {p.path}
                   </span>
                   {p.note && (
-                    <span className="mt-2 block text-sm text-muted">
+                    <span className="mt-2 block text-small text-muted">
                       {p.note}
                     </span>
                   )}

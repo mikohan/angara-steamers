@@ -148,7 +148,7 @@ export async function CarpetLanding({
       <section className="bg-primary/10 py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="heading-h2">Thinking about new carpet?</h2>
-          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+          <p className="mt-6 max-w-2xl text-lead text-muted">
             You know what new carpet costs. This is what it costs to clean
             the carpet you have.
           </p>
@@ -169,7 +169,7 @@ export async function CarpetLanding({
           <h2 className="heading-h2">
             Afraid the stains will not come out?
           </h2>
-          <div className="mt-6 max-w-3xl space-y-4 text-lg text-muted md:text-xl">
+          <div className="mt-6 max-w-3xl space-y-4 text-lead text-muted">
             <p>
               Before he starts, the technician looks at every stain with you.
               He tells you which will come out, which will fade and which will
@@ -195,7 +195,7 @@ export async function CarpetLanding({
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="heading-h2">Carpets we cleaned</h2>
-          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">
+          <p className="mt-6 max-w-2xl text-lead text-muted">
             These photos are from our own jobs. The carpet in the second
             photo of each pair is still damp, so it looks darker.
           </p>
@@ -245,7 +245,7 @@ export async function CarpetLanding({
                 {i + 1}
               </span>
               <div>
-                <h3 className="text-lg font-bold md:mt-4">{s.title}</h3>
+                <h3 className="text-lead font-bold md:mt-4">{s.title}</h3>
                 <p className="mt-1 text-muted">{s.text}</p>
               </div>
             </li>

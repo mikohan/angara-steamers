@@ -63,7 +63,7 @@ export function MobileMenu({
               <SheetClose asChild key={item.slug}>
                 <Link
                   href={`/services/${item.slug}`}
-                  className="text-2xl font-medium tracking-tight text-foreground/90 hover:text-primary transition-colors"
+                  className="text-lead font-normal tracking-tight text-foreground/90 hover:text-primary transition-colors"
                 >
                   {item.title}
                 </Link>
@@ -73,7 +73,7 @@ export function MobileMenu({
               <SheetClose asChild key={item.slug}>
                 <Link
                   href={`/${item.slug}`}
-                  className="text-2xl font-medium tracking-tight text-foreground/90 hover:text-primary transition-colors"
+                  className="text-lead font-normal tracking-tight text-foreground/90 hover:text-primary transition-colors"
                 >
                   {item.title}
                 </Link>
@@ -82,7 +82,7 @@ export function MobileMenu({
             <SheetClose asChild>
               <Link
                 href={`tel:${phoneHref}`}
-                className="text-2xl font-bold tracking-tight text-foreground/90 hover:text-primary transition-colors"
+                className="text-lead font-bold tracking-tight text-foreground/90 hover:text-primary transition-colors"
               >
                 {phoneTitle}
               </Link>
@@ -97,7 +97,7 @@ export function MobileMenu({
               transition={{ delay: 0.2 }}
               className="space-y-6"
             >
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+              <p className="text-small font-bold uppercase tracking-[0.2em] text-muted">
                 {activeHub.title} Services
               </p>
               <div className="flex flex-col gap-4">
@@ -105,7 +105,7 @@ export function MobileMenu({
                   <SheetClose asChild key={page.slug}>
                     <Link
                       href={`/services/${activeHub.slug}/${page.slug}`}
-                      className="text-lg text-foreground/70 hover:text-primary transition-colors capitalize"
+                      className="text-lead text-foreground/70 hover:text-primary transition-colors capitalize"
                     >
                       {page.title}
                     </Link>

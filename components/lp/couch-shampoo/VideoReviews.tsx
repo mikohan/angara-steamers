@@ -21,7 +21,7 @@ export const VideoReviews = ({
 } = {}) => {
   const caption = (i: number) =>
     captions[i] ? (
-      <p className="mt-3 text-center text-sm font-medium text-muted">
+      <p className="mt-3 text-center text-small font-normal text-muted">
         “{captions[i]}”
       </p>
     ) : null;

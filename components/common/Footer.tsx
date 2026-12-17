@@ -38,11 +38,11 @@ export async function Footer({ navItems }: FooterProps) {
       <div className="ds-container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
         {/* Branding - Full width on mobile */}
         <div className="flex flex-col gap-3">
-          <h2 className="font-bold text-xl tracking-tight">Angara Steamers</h2>
-          <p className="text-md text-primary leading-relaxed max-w-xs">
+          <h2 className="heading-h3">Angara Steamers</h2>
+          <p className="text-body text-primary leading-relaxed max-w-xs">
             Premium upholstery and carpet cleaning services in Los Angeles.
           </p>
-          <address className="not-italic text-sm leading-relaxed opacity-80">
+          <address className="not-italic text-small leading-relaxed opacity-80">
             Angara Lab LLC
             <br />
             13163 Fountain Park Dr 112
@@ -67,7 +67,7 @@ export async function Footer({ navItems }: FooterProps) {
 
         {/* Dynamic Pillar Anchors */}
         <div className="flex flex-col gap-4">
-          <h3 className="font-semibold uppercase tracking-widest opacity-70">
+          <h3 className="font-semibold uppercase tracking-widest text-small opacity-70">
             Services
           </h3>
           <nav className="flex flex-col gap-3">
@@ -75,7 +75,7 @@ export async function Footer({ navItems }: FooterProps) {
               <Link
                 key={hub.slug}
                 href={`/services/${hub.slug}`}
-                className="py-1 hover:text-primary transition-colors font-medium text-lg md:text-md"
+                className="py-1 hover:text-primary transition-colors font-normal text-body"
               >
                 {hub.title}
               </Link>
@@ -85,7 +85,7 @@ export async function Footer({ navItems }: FooterProps) {
 
         {/* Service Areas */}
         <div className="flex flex-col gap-4">
-          <h3 className="font-semibold uppercase tracking-widest opacity-70">
+          <h3 className="font-semibold uppercase tracking-widest text-small opacity-70">
             Service Areas
           </h3>
           <nav className="flex flex-col gap-2">
@@ -93,14 +93,14 @@ export async function Footer({ navItems }: FooterProps) {
               <Link
                 key={a.slug}
                 href={`/locations/${a.slug}`}
-                className="py-0.5 hover:text-primary transition-colors text-base"
+                className="py-0.5 hover:text-primary transition-colors text-body"
               >
                 {a.name}
               </Link>
             ))}
             <Link
               href="/locations"
-              className="py-0.5 hover:text-primary transition-colors text-base font-semibold"
+              className="py-0.5 hover:text-primary transition-colors text-body font-semibold"
             >
               All service areas
             </Link>
@@ -109,7 +109,7 @@ export async function Footer({ navItems }: FooterProps) {
 
         {/* Static Utility Links */}
         <div className="flex flex-col gap-4">
-          <h3 className="font-semibold uppercase tracking-widest text-lg opacity-70">
+          <h3 className="font-semibold uppercase tracking-widest text-small opacity-70">
             Company
           </h3>
           <nav className="flex flex-col gap-3">
@@ -117,7 +117,7 @@ export async function Footer({ navItems }: FooterProps) {
               <Link
                 key={link.slug}
                 href={`/${link.slug}`}
-                className="py-1 hover:text-primary transition-colors text-lg md:text-base"
+                className="py-1 hover:text-primary transition-colors text-body"
               >
                 {link.title}
               </Link>
@@ -125,25 +125,25 @@ export async function Footer({ navItems }: FooterProps) {
             {/* Footer only: the top menu has no room (Dec 16, 2026) */}
             <Link
               href="/blog"
-              className="py-1 hover:text-primary transition-colors text-lg md:text-base"
+              className="py-1 hover:text-primary transition-colors text-body"
             >
               Help Articles
             </Link>
             <Link
               href="/reviews"
-              className="py-1 hover:text-primary transition-colors text-lg md:text-base"
+              className="py-1 hover:text-primary transition-colors text-body"
             >
               Reviews
             </Link>
             <Link
               href="/pro-vs-home-machine"
-              className="py-1 hover:text-primary transition-colors text-lg md:text-base"
+              className="py-1 hover:text-primary transition-colors text-body"
             >
               Pro vs Home Machine
             </Link>
             <Link
               href="/policy"
-              className="py-1 hover:text-primary transition-colors text-lg md:text-base font-semibold text-primary-800"
+              className="py-1 hover:text-primary transition-colors text-body font-semibold text-primary-800"
             >
               Privacy Policy
             </Link>

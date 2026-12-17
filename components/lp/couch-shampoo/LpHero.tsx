@@ -82,10 +82,10 @@ function LpHero({
           </div>
 
           <div className="flex flex-col md:items-start text-center md:text-left">
-            <h1 className="mt-4 md:mt-12 text-3xl md:text-6xl font-bold tracking-tight">
+            <h1 className="text-display md:text-display-lg mt-4 md:mt-12 font-bold tracking-tight">
               {h1}
             </h1>
-            <p className="text-lg md:text-xl text-muted mt-4 md:mt-8">
+            <p className="text-lead text-muted mt-4 md:mt-8">
               {h2}
             </p>
 
@@ -94,7 +94,7 @@ function LpHero({
                 <ButtonShiny
                   text={ctaText}
                   size="lg"
-                  className="rounded-full px-8 text-white text-lg font-bold"
+                  className="rounded-full px-8 text-white text-lead font-bold"
                 >
                   Get a Free Quote
                 </ButtonShiny>
@@ -106,7 +106,7 @@ function LpHero({
                     <Button
                       variant="outline"
                       size="xxl"
-                      className="rounded-full px-8 border-primary/50 text-lg font-bold"
+                      className="rounded-full px-8 border-primary/50 text-lead font-bold"
                     >
                       Watch Our Process
                     </Button>
@@ -143,7 +143,7 @@ function LpHero({
               )}
             </div>
             {ctaNote && (
-              <p className="mt-3 w-full text-center text-sm text-muted md:text-left">
+              <p className="mt-3 w-full text-center text-small text-muted md:text-left">
                 {ctaNote}
               </p>
             )}
@@ -168,7 +168,7 @@ function LpHero({
                   {tags.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-foreground shadow-md"
+                      className="rounded-full bg-white/90 px-3 py-1 text-small font-semibold text-foreground shadow-md"
                     >
                       {t}
                     </span>
@@ -191,7 +191,7 @@ function LpHero({
                   {tags.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-foreground shadow-md"
+                      className="rounded-full bg-white/90 px-3 py-1 text-small font-semibold text-foreground shadow-md"
                     >
                       {t}
                     </span>

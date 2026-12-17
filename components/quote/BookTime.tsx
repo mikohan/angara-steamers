@@ -114,13 +114,13 @@ export function BookTime({ input, total, who }: { input: QuoteInput; total: numb
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-price-green">
           <CalendarCheck className="h-7 w-7 text-price-green" />
         </div>
-        <h3 className="text-2xl font-black">You are booked!</h3>
+        <h3 className="text-title font-bold">You are booked!</h3>
         <p className="text-muted">
-          <span className="font-bold text-foreground">{longDay(booked.date)}</span>
+          <span className="font-semibold text-foreground">{longDay(booked.date)}</span>
           <br />
           Your technician arrives {arrival(booked.time)}.
         </p>
-        <p className="text-sm text-muted">We will text you to confirm. Pay after the job.</p>
+        <p className="text-small text-muted">We will text you to confirm. Pay after the job.</p>
       </div>
     );
   }
@@ -129,15 +129,15 @@ export function BookTime({ input, total, who }: { input: QuoteInput; total: numb
     <div className="space-y-4 text-left">
       <div className="flex items-center gap-2">
         <Clock className="h-5 w-5 text-primary" />
-        <h4 className="text-lg font-extrabold">Pick your time now</h4>
+        <h4 className="text-body font-bold">Pick your time now</h4>
       </div>
 
       {times === null ? (
-        <div className="flex items-center gap-2 text-sm text-muted">
+        <div className="flex items-center gap-2 text-small text-muted">
           <Loader2 className="h-4 w-4 animate-spin" /> Checking our calendar...
         </div>
       ) : failed || days.length === 0 ? (
-        <p className="text-sm text-muted">We will text you soon with open times.</p>
+        <p className="text-small text-muted">We will text you soon with open times.</p>
       ) : (
         <>
           <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="radiogroup" aria-label="Day">
@@ -159,9 +159,9 @@ export function BookTime({ input, total, who }: { input: QuoteInput; total: numb
                     on ? "border-primary ring-2 ring-primary/30" : "border-muted/30 hover:border-foreground/40",
                   )}
                 >
-                  <span className="text-xs font-semibold text-muted">{p.wd}</span>
-                  <span className="text-lg font-black leading-tight">{p.d}</span>
-                  <span className="text-xs text-muted">{p.mo}</span>
+                  <span className="text-small font-semibold text-muted">{p.wd}</span>
+                  <span className="text-body font-bold leading-tight">{p.d}</span>
+                  <span className="text-small text-muted">{p.mo}</span>
                 </button>
               );
             })}
@@ -183,10 +183,10 @@ export function BookTime({ input, total, who }: { input: QuoteInput; total: numb
                     on ? "border-primary ring-2 ring-primary/30" : "border-muted/30 hover:border-foreground/40",
                   )}
                 >
-                  <span className="block font-black">
+                  <span className="block font-bold">
                     {c.text} {c.ampm}
                   </span>
-                  <span className="block text-xs text-muted">Arrives {arrival(t.time)}</span>
+                  <span className="block text-small text-muted">Arrives {arrival(t.time)}</span>
                 </button>
               );
             })}
@@ -208,18 +208,18 @@ export function BookTime({ input, total, who }: { input: QuoteInput; total: numb
                 type="button"
                 disabled={sending || address.trim().length < 8}
                 onClick={book}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-lg font-bold text-white transition hover:bg-primary/90 active:scale-[0.98] disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 text-body font-semibold text-white transition hover:bg-primary/90 active:scale-[0.98] disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
               >
                 {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Check className="h-5 w-5" />}
                 {sending ? "Booking..." : `Book ${longDay(day)}, ${clock(time).text} ${clock(time).ampm}`}
               </button>
-              <p className="text-center text-xs text-muted">Pay after the job.</p>
+              <p className="text-center text-small text-muted">Pay after the job.</p>
             </div>
           )}
         </>
       )}
 
-      {error && <p className="text-sm font-semibold text-red-600">{error}</p>}
+      {error && <p className="text-small font-semibold text-red-600">{error}</p>}
     </div>
   );
 }

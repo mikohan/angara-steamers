@@ -131,7 +131,7 @@ function CTAForm({
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
-                  className="text-2xl font-bold text-foreground"
+                  className="text-lead font-bold text-foreground"
                 >
                   Your request sent!
                 </motion.h3>
@@ -142,10 +142,10 @@ function CTAForm({
                 exit={{ opacity: 0, scale: 0.95 }}
                 className="w-full flex flex-col gap-6"
               >
-                <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+                <h2 className="text-title font-bold tracking-tight text-foreground">
                   {title}
                 </h2>
-                <p className="text-xl text-muted">
+                <p className="text-lead text-muted">
                   You know the price before anyone comes to your home.
                 </p>
                 <form
@@ -177,7 +177,7 @@ function CTAForm({
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="bg-primary text-white px-8 py-4 rounded-lg font-bold text-lg hover:opacity-90 transition-transform active:scale-95 disabled:opacity-50"
+                    className="bg-primary text-white px-8 py-4 rounded-lg font-bold text-lead hover:opacity-90 transition-transform active:scale-95 disabled:opacity-50"
                   >
                     {status === "loading"
                       ? "SENDING..."

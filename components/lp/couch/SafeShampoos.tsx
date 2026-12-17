@@ -48,7 +48,7 @@ export default function SafeShampoos() {
         >
           <div className="space-y-4">
             <h2 className="heading-h2">About Shampoos We use</h2>
-            <p className="text-muted text-lg">
+            <p className="text-muted text-lead">
               Pure, Clean, and Safe for Everyone Your home is where your kids
               play and your pets lounge. That is why we use professional-grade
               shampoos designed to keep your space healthy, vibrant, and soft.
@@ -87,7 +87,7 @@ export default function SafeShampoos() {
             </p>
           </div>
 
-          <p className="font-medium italic text-foreground/80">
+          <p className="font-normal italic text-foreground/80">
             Everything we do is focused on your comfort and peace of mind. Your
             home deserves a clean that feels just as good as it looks.
           </p>

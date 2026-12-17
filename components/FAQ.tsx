@@ -78,12 +78,12 @@ export default function FAQ({
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary/5 px-3 py-1 text-primary backdrop-blur-sm">
                 <HelpCircle className="h-4 w-4 stroke-[2.5]" />
-                <span className="text-xs font-bold tracking-widest uppercase">
+                <span className="text-small font-bold tracking-widest uppercase">
                   Common Questions
                 </span>
               </div>
 
-              <h2 className="text-3xl font-extrabold leading-[1.15] tracking-tight text-foreground sm:text-4xl">
+              <h2 className="text-title font-bold leading-[1.15] tracking-tight text-foreground">
                 {serviceName
                   ? `${serviceName} `
                   : `Cleaning Services ${cityName ? "in " + cityName : ""} `}
@@ -92,7 +92,7 @@ export default function FAQ({
                 </span>
               </h2>
 
-              <p className="max-w-md text-base leading-relaxed text-muted">
+              <p className="max-w-md text-body leading-relaxed text-muted">
                 {cityName
                   ? `Answers to the questions people in ${cityName} ask us most.`
                   : "Answers to the questions our customers ask most."}
@@ -115,11 +115,11 @@ export default function FAQ({
                     value={`item-${index}`}
                     className="group rounded-2xl border border-primary/20 bg-background px-6 shadow-[0_2px_8px_-3px_rgba(0,0,0,0.02)] transition-all duration-300 hover:border-primary/40 hover:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.04)] data-[state=open]:border-primary data-[state=open]:shadow-[0_12px_32px_-8px_rgba(var(--primary),0.08)]"
                   >
-                    <AccordionTrigger className="py-5 text-left text-base font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-primary hover:no-underline md:text-lg">
+                    <AccordionTrigger className="py-5 text-left text-body font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-primary hover:no-underline md:text-lead">
                       {faq.question}
                     </AccordionTrigger>
 
-                    <AccordionContent className="pb-6 text-sm leading-relaxed text-muted whitespace-pre-line sm:text-base">
+                    <AccordionContent className="pb-6 text-small leading-relaxed text-muted whitespace-pre-line sm:text-body">
                       <div className="border-t border-primary/10 pt-4">
                         {renderAnswer(faq.answer)}
                       </div>

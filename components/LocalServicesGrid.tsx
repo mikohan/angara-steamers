@@ -31,17 +31,17 @@ export default function LocalServicesGrid({
         <div className="mb-14 max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary/5 px-3 py-1 text-primary backdrop-blur-sm">
             <Sparkles className="h-3.5 w-3.5 stroke-[2.5]" />
-            <span className="text-xs font-bold tracking-widest uppercase">
+            <span className="text-small font-bold tracking-widest uppercase">
               What We Clean
             </span>
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="text-title font-bold tracking-tight text-foreground">
             Deep Cleaning Services Available in{" "}
             <span className="bg-linear-to-r from-primary to-primary-800 bg-clip-text text-transparent">
               {cityName}
             </span>
           </h2>
-          <p className="text-base text-muted/90 max-w-xl">
+          <p className="text-body text-muted/90 max-w-xl">
             Couches, sectionals, chairs, mattresses, rugs and carpet. Our
             technicians clean them right in your home in {cityName}.
           </p>
@@ -103,13 +103,13 @@ export default function LocalServicesGrid({
                   {/* Component Description Details Canvas */}
                   <div className="flex flex-1 flex-col p-8 justify-between">
                     <div className="space-y-3">
-                      <h3 className="text-xl font-bold tracking-tight text-foreground transition-colors duration-200 group-hover:text-primary md:text-2xl">
+                      <h3 className="text-lead font-bold tracking-tight text-foreground transition-colors duration-200 group-hover:text-primary">
                         {service.title} in {cityName}
                       </h3>
 
                       {/* Secondary fallback rendering for meta/subheading lines */}
                       {service.h2_subheadning && (
-                        <p className="text-sm text-muted line-clamp-2 leading-relaxed">
+                        <p className="text-small text-muted line-clamp-2 leading-relaxed">
                           {service.h2_subheadning}
                         </p>
                       )}

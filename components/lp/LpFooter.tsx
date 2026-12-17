@@ -8,7 +8,7 @@ export function LpFooter() {
   const email = process.env.NEXT_PUBLIC_COMPANY_EMAIL || "info@angarasteamers.com";
 
   return (
-    <footer className="border-t border-muted/20 px-4 pt-10 pb-28 md:pb-10 text-center text-sm text-muted">
+    <footer className="border-t border-muted/20 px-4 pt-10 pb-28 md:pb-10 text-center text-small text-muted">
       <p className="font-bold text-foreground">Angara Steamers</p>
       <p className="mt-1">
         Angara Lab LLC · 13163 Fountain Park Dr 112, Playa Vista, CA 90094

@@ -82,10 +82,10 @@ export function TrustSection({ className }: { className?: string }) {
                 <Icon className="size-8" strokeWidth={1.75} aria-hidden />
               </span>
               <span>
-                <span className="block text-lg md:text-xl font-bold leading-snug text-foreground">
+                <span className="block heading-h3">
                   {title}
                 </span>
-                <span className="mt-1 block text-base text-muted">{text}</span>
+                <span className="mt-1 block text-body text-muted">{text}</span>
               </span>
             </>
           );
@@ -110,7 +110,7 @@ export function TrustSection({ className }: { className?: string }) {
 
       {TRUST_DOCS.length > 0 && (
         <div className="mt-12">
-          <p className="text-center text-base font-semibold text-foreground">
+          <p className="text-center text-body font-semibold text-foreground">
             See our papers for yourself
           </p>
           <ul className="mt-4 flex flex-wrap justify-center gap-4">
@@ -120,7 +120,7 @@ export function TrustSection({ className }: { className?: string }) {
                   <div className="relative aspect-[3/4] overflow-hidden rounded-field bg-surface shadow-card">
                     <Image src={d.src} alt={d.alt} fill sizes="208px" className="object-cover" />
                   </div>
-                  <span className="mt-2 block text-center text-sm font-semibold text-foreground">
+                  <span className="mt-2 block text-center text-small font-semibold text-foreground">
                     {d.label}
                   </span>
                 </a>

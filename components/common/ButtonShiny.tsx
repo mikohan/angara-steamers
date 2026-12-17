@@ -8,10 +8,10 @@ const shinyButtonVariants = cva(
   {
     variants: {
       size: {
-        sm: "rounded-lg px-4 py-2 text-sm",
-        md: "rounded-xl px-6 py-3 text-base",
-        lg: "rounded-2xl px-8 py-4 text-xl",
-        xl: "rounded-3xl px-10 py-5 text-2xl",
+        sm: "rounded-lg px-4 py-2 text-small",
+        md: "rounded-xl px-6 py-3 text-body",
+        lg: "rounded-2xl px-8 py-4 text-lead",
+        xl: "rounded-3xl px-10 py-5 text-lead",
         icon: "flex h-10 w-10 items-center justify-center rounded-md",
       },
     },

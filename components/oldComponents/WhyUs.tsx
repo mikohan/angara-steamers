@@ -13,7 +13,7 @@ export const WhyUs = () => {
       {/* Vertical flex for all boxes on the page. */}
       <div className="flex flex-col justify-center items-center mt-8">
         <Tag text="Safe for Pets and Children" />
-        <h2 className="mt-12 heading-h2  text-center">Why us</h2>
+        <h2 className="mt-12 heading-h2 text-center">Why us</h2>
         <h3 className="heading-sub text-center mt-2">
           {jobsDoneLine()}
         </h3>
@@ -23,7 +23,7 @@ export const WhyUs = () => {
           <div className="flex flex-col gap-2 items-center justify-center mt-8">
             <div className="inline-flex gap-4 items-center">
               <Image alt="Done icon" src={DoneIcon} height={24} width={24} />
-              <h3 className="font-blauerMedium text-xl text-couchDarkBlue font-gradient">
+              <h3 className="heading-h3">
                 Pay After You See It
               </h3>
             </div>
@@ -41,7 +41,7 @@ export const WhyUs = () => {
                 height={24}
                 width={24}
               />
-              <h3 className="font-blauerMedium text-xl text-couchDarkBlue font-gradient">
+              <h3 className="heading-h3">
                 Safe for Kids & Pets
               </h3>
             </div>
@@ -51,7 +51,7 @@ export const WhyUs = () => {
             </p>
           </div>
           {/* Box for each bullet header and box */}
-          <div className="flex flex-col gap-2 items-center justify-center mt-8 ">
+          <div className="flex flex-col gap-2 items-center justify-center mt-8">
             <div className="inline-flex gap-4 items-center">
               <Image
                 alt="Wallet icon"
@@ -59,7 +59,7 @@ export const WhyUs = () => {
                 height={24}
                 width={24}
               />
-              <h3 className=" text-xl">Free Re-clean</h3>
+              <h3 className="text-lead">Free Re-clean</h3>
             </div>
             <p className="font-blauerRegular text-couchShadow tracking-tight">
               {PROMISE_RECLEAN}

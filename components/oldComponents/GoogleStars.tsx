@@ -29,7 +29,7 @@ function GoogleStars({ rating, text, starsCount, inline = true }: GoogleProps) {
           </div>
         ))}
       </div>
-      <div className="text-sm font-semibold tracking-wider">
+      <div className="text-small font-semibold tracking-wider">
         {rat} {text}
       </div>
     </div>

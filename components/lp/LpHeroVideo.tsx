@@ -49,7 +49,7 @@ export function LpHeroVideo({
               className="absolute inset-0 flex items-end justify-center pb-6"
               aria-label="Play with sound"
             >
-              <span className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-bold text-foreground shadow">
+              <span className="flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-small font-bold text-foreground shadow">
                 <Volume2 className="h-4 w-4" /> Tap for sound
               </span>
             </button>
@@ -68,7 +68,7 @@ export function LpHeroVideo({
         </>
       )}
       {caption && (
-        <div className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
+        <div className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-small font-semibold text-white">
           {caption}
         </div>
       )}

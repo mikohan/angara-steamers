@@ -30,7 +30,7 @@ export function NavbarClient({ navItems }: NavbarProps) {
         <BrandLogo href="/" />
 
         {/* Desktop Navigation */}
-        <nav className="hidden sm:flex items-center gap-6 font-medium">
+        <nav className="hidden sm:flex items-center gap-6 font-normal">
           {safeNavData.map((item) => (
             <Link
               key={item.slug}
@@ -69,7 +69,7 @@ export function NavbarClient({ navItems }: NavbarProps) {
 
       {/* Dynamic Sub-menu */}
       {currentHub?.service_pages && currentHub.service_pages.length > 0 && (
-        <div className="hidden sm:flex sm:justify-end bg-background/50 px-8 py-2 gap-6 text-xs tracking-tight font-semibold text-muted">
+        <div className="hidden sm:flex sm:justify-end bg-background/50 px-8 py-2 gap-6 text-small tracking-tight font-semibold text-muted">
           {currentHub.service_pages.map((page) => (
             <Link
               key={page.slug}

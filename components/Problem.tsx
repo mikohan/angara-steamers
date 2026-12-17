@@ -8,7 +8,7 @@ export const Problem = () => (
     <div className="px-6 container mx-auto">
       <div className="flex flex-col justify-center items-center">
         <Tag text="Problems We Solve" />
-        <h2 className="mt-8 text-3xl md:text-[2.5rem] leading-[1.15] font-gradient font-blauerSemibold text-center tracking-tight text-balance">
+        <h2 className="mt-8 text-title leading-[1.15] font-gradient font-blauerSemibold text-center tracking-tight text-balance">
           Think your couch is ruined?
         </h2>
         <h3 className="heading-sub text-center mt-4">

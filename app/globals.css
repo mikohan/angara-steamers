@@ -20,13 +20,13 @@
   --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 
-  /* Type: five sizes. 16px body. The heading is 36px on phones, 48px on desktop. */
+  /* Type (Vlad, Dec 17, 2026, from his typography video): 16px base, 14 and 18 around it, 28 section headings, 36/48 page heading. Weights 400, 600, 700 only. */
   --text-small: 0.875rem;
   --text-small--line-height: 1.45;
   --text-body: 1rem;
   --text-body--line-height: 1.55;
-  --text-lead: 1.25rem;
-  --text-lead--line-height: 1.4;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.45;
   --text-title: 1.75rem;
   --text-title--line-height: 1.2;
   --text-display: 2.25rem;
@@ -95,29 +95,31 @@
   }
 }
 @layer components {
-  /* Section headings: 30px phones, 40px desktop, with room between lines (Vlad, Dec 16, 2026). */
+  /* TYPE RULE (Vlad, Dec 17, 2026): only these styles. H1 = ds-display 36/48 700. Section heading = heading-h2 28/700.
+     Subtitle = heading-sub 18/600 blue. Card title = heading-h3 18/600. Text = text-body 16/400. Small = text-small 14.
+     Buttons 18/700. Weights 400, 600, 700 only. No other sizes. Hierarchy from weight and gray, not from sizes. */
   .heading-h2 {
-    @apply text-3xl md:text-[2.5rem] leading-[1.15] font-bold tracking-tight text-foreground text-balance;
+    @apply text-title font-bold tracking-tight text-foreground text-balance;
   }
   /* Subheaders under page and section headings: bold, in the dark brand blue. */
   .heading-sub {
-    @apply text-lg md:text-xl leading-snug font-semibold text-primary-800 text-balance;
+    @apply text-lead font-semibold text-primary-800 text-balance;
   }
   .heading-h3 {
-    @apply text-lg font-medium tracking-tight text-muted/80;
+    @apply text-lead font-semibold tracking-tight text-foreground;
   }
 
   /* ---- Design system ---- */
 
   /* Type. Hierarchy comes from weight and the muted color, not from more sizes. */
   .ds-display {
-    @apply text-display md:text-display-lg font-extrabold tracking-tight text-foreground text-balance;
+    @apply text-display md:text-display-lg font-bold tracking-tight text-foreground text-balance;
   }
   .ds-title {
     @apply text-title font-bold tracking-tight text-foreground text-balance;
   }
   .ds-lead {
-    @apply text-lead font-normal text-muted;
+    @apply text-lead font-semibold text-foreground;
   }
   .ds-body {
     @apply text-body font-normal text-foreground;
@@ -159,10 +161,10 @@
 
   /* Buttons: one main, one outline. 56px tall, bold 18px text. */
   .btn-primary {
-    @apply inline-flex h-14 items-center justify-center gap-2 rounded-field bg-primary px-6 text-lg font-bold text-white transition-transform active:scale-[0.97] disabled:opacity-50;
+    @apply inline-flex h-14 items-center justify-center gap-2 rounded-field bg-primary px-6 text-lead font-bold text-white transition-transform active:scale-[0.97] disabled:opacity-50;
   }
   .btn-outline {
-    @apply inline-flex h-14 items-center justify-center gap-2 rounded-field border-2 border-foreground/80 bg-transparent px-6 text-lg font-bold text-foreground transition-transform active:scale-[0.97] disabled:opacity-50;
+    @apply inline-flex h-14 items-center justify-center gap-2 rounded-field border-2 border-foreground/80 bg-transparent px-6 text-lead font-bold text-foreground transition-transform active:scale-[0.97] disabled:opacity-50;
   }
 
   /* Form field: 56px tall, 16px text so phones do not zoom in. */

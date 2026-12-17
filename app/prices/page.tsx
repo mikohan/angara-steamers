@@ -87,10 +87,10 @@ export default function ServiceListingPage() {
           className="pb-8 pl-4"
         />
 
-        <h1 className="my-8 heading-h2">
+        <h1 className="text-display md:text-display-lg my-8 heading-h2">
           Price for Upholstery and Carpet Professional Cleaning
         </h1>
-        <p className="-mt-4 mb-8 text-base md:text-lg font-semibold text-foreground">
+        <p className="-mt-4 mb-8 text-body md:text-lead font-semibold text-foreground">
           Exact prices. What you see is what you pay, after you see the result.
           Don&apos;t like it? We clean it again, free.
         </p>

@@ -49,19 +49,19 @@ export const PriceCard = ({
           sizes="300px"
         />
         <div className="absolute top-3 left-3 py-1 px-3 rounded-lg bg-price-green/90">
-          <p className="text-xs text-white font-bold uppercase">{category}</p>
+          <p className="text-small text-white font-bold uppercase">{category}</p>
         </div>
       </div>
 
       <div className="bg-background rounded-xl py-4 px-4 border border-muted/20">
-        <div className="text-xl font-black truncate">{item}</div>
-        <div className="text-sm text-muted mb-4">{size ?? "\u00A0"}</div>
+        <div className="text-lead font-bold truncate">{item}</div>
+        <div className="text-small text-muted mb-4">{size ?? "\u00A0"}</div>
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col">
-            <span className="text-2xl text-primary font-black">
+            <span className="text-lead text-primary font-bold">
               ${(finalPriceAfter * quantity).toFixed(0)}
             </span>
-            <span className="text-xs font-semibold text-muted">
+            <span className="text-small font-semibold text-muted">
               Exact price
             </span>
           </div>
@@ -72,7 +72,7 @@ export const PriceCard = ({
             >
               <Minus className="h-4 w-4" />
             </button>
-            <span className="w-6 text-center font-bold text-sm">
+            <span className="w-6 text-center font-bold text-small">
               {quantity}
             </span>
             <button
@@ -86,7 +86,7 @@ export const PriceCard = ({
 
         <button
           onClick={handleAddToCart}
-          className={`w-full mt-4 py-2 rounded-lg text-lg font-bold flex items-center justify-center gap-2 transition-all ${
+          className={`w-full mt-4 py-2 rounded-lg text-lead font-bold flex items-center justify-center gap-2 transition-all ${
             isAdded
               ? "bg-price-green text-white"
               : "bg-primary text-white hover:bg-primary/90"

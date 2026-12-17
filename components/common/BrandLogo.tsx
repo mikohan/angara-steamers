@@ -18,7 +18,7 @@ export function BrandLogo({
       <span className="relative h-8 w-8 shrink-0">
         <Image src={ASLogo} fill priority alt="" sizes="32px" />
       </span>
-      <span className="text-xl sm:text-2xl font-bold tracking-tight text-primary">
+      <span className="text-lead font-bold tracking-tight text-primary">
         Angara<span className="text-foreground">Steamers</span>
       </span>
     </>

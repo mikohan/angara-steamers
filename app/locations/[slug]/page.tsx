@@ -320,10 +320,10 @@ export default async function Location({ params }: PageProps) {
           <section className="w-full  py-16 md:py-24 my-8 md:my-16">
             <div className="container mx-auto max-w-7xl px-6">
               <div className="mb-10 max-w-2xl">
-                <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                <h2 className="text-lead font-bold tracking-tight text-foreground sm:text-title">
                   Other Service Areas Near {location.city_name}
                 </h2>
-                <p className="mt-2 text-sm text-muted">
+                <p className="mt-2 text-small text-muted">
                   We provide premium, eco-friendly deep cleaning solutions
                   across adjacent communities.
                 </p>
@@ -337,11 +337,11 @@ export default async function Location({ params }: PageProps) {
                     className="group flex items-center justify-between p-6 rounded-2xl border border-primary/10 bg-background transition-all duration-300 hover:border-primary/40 hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.08)]"
                   >
                     <div className="space-y-1">
-                      <h3 className="text-base font-bold text-foreground transition-colors group-hover:text-primary">
+                      <h3 className="text-body font-bold text-foreground transition-colors group-hover:text-primary">
                         Deep Cleaning in {neighbor.city_name}
                       </h3>
                       {neighbor.h2_subheadning && (
-                        <p className="text-xs text-muted line-clamp-1">
+                        <p className="text-small text-muted line-clamp-1">
                           {neighbor.h2_subheadning}
                         </p>
                       )}

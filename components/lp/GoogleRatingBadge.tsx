@@ -47,19 +47,19 @@ export function GoogleRatingBadge({
               </span>
             ))}
           </span>
-          <span className="text-sm font-bold text-foreground">
+          <span className="text-small font-bold text-foreground">
             {ratingLabel(rating)}
           </span>
-          <span className="text-sm text-muted">on</span>
+          <span className="text-small text-muted">on</span>
           {googleIcon ? (
             <span className="relative h-4 w-4">
               <Image src={googleIcon} alt="Google" fill sizes="16px" />
             </span>
           ) : (
-            <span className="text-sm font-bold text-foreground">Google</span>
+            <span className="text-small font-bold text-foreground">Google</span>
           )}
         </span>
-        <span className="text-xs font-semibold text-primary underline-offset-2 hover:underline">
+        <span className="text-small font-semibold text-primary underline-offset-2 hover:underline">
           Read our reviews
         </span>
       </span>

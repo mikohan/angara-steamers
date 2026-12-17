@@ -35,7 +35,7 @@ export default async function ReviewsPage() {
           className="mt-8"
         />
         <div className="mt-8 flex flex-col items-center text-center md:mt-12">
-          <h1 className="text-3xl md:text-5xl leading-[1.15] font-bold tracking-tight text-balance">
+          <h1 className="text-display md:text-display-lg leading-[1.15] font-bold tracking-tight text-balance">
             Angara Steamers reviews
           </h1>
           <p className="heading-sub mt-4">
@@ -51,7 +51,7 @@ export default async function ReviewsPage() {
             href={GOOGLE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 rounded-full bg-primary px-8 py-3 text-lg font-bold text-white hover:bg-primary/90"
+            className="mt-8 rounded-full bg-primary px-8 py-3 text-lead font-bold text-white hover:bg-primary/90"
           >
             Read all our reviews on Google
           </a>

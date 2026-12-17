@@ -63,10 +63,10 @@ export function ContactPageContent() {
       <Breadcrumbs segments={breadcrumbSegments} />
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <div className="space-y-6">
-          <h1 className="text-3xl md:text-5xl leading-[1.15] text-balance font-bold tracking-tight text-foreground">
+          <h1 className="text-display md:text-display-lg leading-[1.15] text-balance font-bold tracking-tight text-foreground">
             Let&apos;s Refresh Your Space
           </h1>
-          <p className="text-lg text-muted">
+          <p className="text-lead text-muted">
             Send a photo of your couch or carpet and get the exact price. We
             answer in seconds, day or night.
           </p>
@@ -120,7 +120,7 @@ export function ContactPageContent() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold">Message Sent!</h3>
+                <h3 className="text-lead font-bold">Message Sent!</h3>
               </motion.div>
             ) : (
               <motion.form

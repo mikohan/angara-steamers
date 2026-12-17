@@ -97,16 +97,16 @@ function QuoteDialogInner({ children }: { children: React.ReactNode }) {
       <DialogContent className="sm:max-w-md bg-background border border-primary/20 p-8 shadow-2xl rounded-2xl">
         {status === "success" ? (
           <div className="text-center py-8">
-            <h3 className="text-2xl font-bold text-primary">Request Sent!</h3>
+            <h3 className="text-lead font-bold text-primary">Request Sent!</h3>
             <p className="text-muted mt-2">We will be in touch shortly.</p>
           </div>
         ) : (
           <form action={handleSubmit} className="flex flex-col gap-6">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              <h2 className="text-lead font-bold tracking-tight text-foreground">
                 Get a Quote for Upholstery or Carpets Cleaning
               </h2>
-              <p className="text-muted mt-1 text-sm">
+              <p className="text-muted mt-1 text-small">
                 Fill out your details below. I will contact you ASAP.
               </p>
             </div>

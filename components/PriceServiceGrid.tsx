@@ -16,7 +16,7 @@ export function ServiceGrid({
     <div className="lg:col-span-8 space-y-12">
       {Object.entries(groupedServices).map(([category, items]) => (
         <div key={category} className="space-y-6">
-          <h3 className="text-2xl font-black text-foreground uppercase tracking-wider border-b border-foreground/10 pb-2">
+          <h3 className="text-lead font-bold text-foreground uppercase tracking-wider border-b border-foreground/10 pb-2">
             {category}
           </h3>
           <div className="grid md:grid-cols-2 gap-6">
@@ -52,23 +52,23 @@ function BigServiceCard({ service }: { service: IPrice }) {
           className="object-cover"
           sizes="400px"
         />
-        <span className="absolute top-3 left-3 px-2 py-1 rounded text-[10px] font-black uppercase bg-price-green text-white">
+        <span className="absolute top-3 left-3 px-2 py-1 rounded text-small font-bold uppercase bg-price-green text-white">
           {service.category}
         </span>
       </div>
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-extrabold text-lg text-foreground truncate">
+        <h3 className="font-bold text-lead text-foreground truncate">
           {service.item}
         </h3>
         {service.size && (
-          <p className="text-sm text-muted mt-1">{service.size}</p>
+          <p className="text-small text-muted mt-1">{service.size}</p>
         )}
         <div className="mt-6 pt-4 border-t border-muted/10 flex items-center justify-between">
           <div className="flex flex-col">
-            <div className="text-2xl font-black text-price-green tabular-nums">
+            <div className="text-lead font-bold text-price-green tabular-nums">
               ${(service.priceAfter * quantity).toFixed(0)}
             </div>
-            <div className="text-xs font-semibold text-muted">Exact price</div>
+            <div className="text-small font-semibold text-muted">Exact price</div>
           </div>
           <div className="flex items-center gap-2">
             <div className="flex items-center border border-muted/20 bg-background rounded-lg p-0.5">
@@ -78,7 +78,7 @@ function BigServiceCard({ service }: { service: IPrice }) {
               >
                 <Minus className="h-4 w-4" />
               </button>
-              <span className="w-5 text-center font-bold text-sm tabular-nums">
+              <span className="w-5 text-center font-bold text-small tabular-nums">
                 {quantity}
               </span>
               <button

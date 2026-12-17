@@ -31,7 +31,7 @@ export default function GoogleMap({
       <div
         className={
           className +
-          " flex items-center justify-center bg-muted text-xs tracking-widest uppercase"
+          " flex items-center justify-center bg-muted text-small tracking-widest uppercase"
         }
       >
         Missing Map API Key

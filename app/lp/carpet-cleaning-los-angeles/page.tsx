@@ -128,7 +128,7 @@ function GetPriceButton({
   return (
     <QuoteDialog>
       <button
-        className={`w-full rounded-full bg-primary px-8 py-4 text-lg font-bold text-white shadow-lg transition-transform hover:opacity-90 active:scale-95 sm:w-auto ${className}`}
+        className={`w-full rounded-full bg-primary px-8 py-4 text-lead font-bold text-white shadow-lg transition-transform hover:opacity-90 active:scale-95 sm:w-auto ${className}`}
       >
         {label}
       </button>
@@ -180,18 +180,18 @@ export default async function CarpetCleaningLandingPage() {
             <div className="flex justify-center md:justify-start">
               <GoogleRatingBadge />
             </div>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">
+            <h1 className="text-display md:text-display-lg mt-4 font-bold tracking-tight">
               Carpet steam cleaning in LA. You know the exact price before we
               start.
             </h1>
-            <p className="mt-4 text-lg text-muted md:text-xl">
+            <p className="mt-4 text-lead text-muted">
               A top-tier pro machine pulls the dirt and pet odor out of your
               carpet. Safe for kids and pets once it is dry. Pet hair removal
               free ($50 value).
             </p>
             <div className="mt-6 hidden md:block">
               <GetPriceButton />
-              <p className="mt-3 text-sm text-muted">
+              <p className="mt-3 text-small text-muted">
                 We reply in seconds · We take 14 jobs a week
               </p>
             </div>
@@ -204,7 +204,7 @@ export default async function CarpetCleaningLandingPage() {
             />
             <div className="mt-6 text-center md:hidden">
               <GetPriceButton />
-              <p className="mt-3 text-sm text-muted">
+              <p className="mt-3 text-small text-muted">
                 We reply in seconds · We take 14 jobs a week
               </p>
             </div>
@@ -225,15 +225,15 @@ export default async function CarpetCleaningLandingPage() {
               sizes="(max-width: 768px) 100vw, 400px"
               className="object-cover"
             />
-            <div className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
+            <div className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-small font-semibold text-white">
               Vasilii &amp; Vlad
             </div>
           </div>
           <div>
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            <h2 className="text-title font-bold tracking-tight">
               Hi, I&apos;m Vlad.
             </h2>
-            <p className="mt-3 text-lg text-muted">
+            <p className="mt-3 text-lead text-muted">
               Vasilii and I run Angara Steamers. Every job is done by one of
               our own technicians. Here is how we work:
             </p>
@@ -252,10 +252,10 @@ export default async function CarpetCleaningLandingPage() {
       {/* 3. Real job photos */}
       {jobPhotos.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-12 md:py-20">
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+          <h2 className="text-title font-bold tracking-tight">
             Real carpets we cleaned
           </h2>
-          <p className="mt-3 text-lg text-muted">
+          <p className="mt-3 text-lead text-muted">
             Photos from our own jobs around Los Angeles.
           </p>
           <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
@@ -279,10 +279,10 @@ export default async function CarpetCleaningLandingPage() {
 
       {/* 4. Prices with add to cart */}
       <section id="prices" className="mx-auto max-w-6xl px-4 py-12 md:py-20">
-        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+        <h2 className="text-title font-bold tracking-tight">
           Carpet &amp; rug prices
         </h2>
-        <p className="mt-3 text-lg text-muted">
+        <p className="mt-3 text-lead text-muted">
           What you see is what you pay. Add items to your cart, or tap “Get my
           exact price” and send photos.
         </p>
@@ -298,7 +298,7 @@ export default async function CarpetCleaningLandingPage() {
       {/* 5. Video reviews: real customers on camera */}
       <SectionWrapper>
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+          <h2 className="text-title font-bold tracking-tight">
             Our customers, in their own words
           </h2>
           <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible">
@@ -321,7 +321,7 @@ export default async function CarpetCleaningLandingPage() {
 
       {/* 6. How it works */}
       <section className="mx-auto max-w-6xl px-4 py-12 md:py-20">
-        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+        <h2 className="text-title font-bold tracking-tight">
           How it works
         </h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-4">
@@ -334,8 +334,8 @@ export default async function CarpetCleaningLandingPage() {
                 {i + 1}
               </span>
               <div>
-                <h3 className="text-lg font-bold md:mt-4">{s.title}</h3>
-                <p className="mt-1 text-sm text-muted">{s.text}</p>
+                <h3 className="text-lead font-bold md:mt-4">{s.title}</h3>
+                <p className="mt-1 text-small text-muted">{s.text}</p>
               </div>
             </li>
           ))}
@@ -349,10 +349,10 @@ export default async function CarpetCleaningLandingPage() {
       <SectionWrapper>
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2 md:gap-12">
           <div className="md:order-2">
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            <h2 className="text-title font-bold tracking-tight">
               Meet your technician
             </h2>
-            <p className="mt-3 text-lg text-muted">
+            <p className="mt-3 text-lead text-muted">
               Vasilii does most of our carpet jobs. He shows you every stain
               before he starts, and walks the room with you before he leaves.
               Same person, same care, every visit.
@@ -366,7 +366,7 @@ export default async function CarpetCleaningLandingPage() {
               sizes="(max-width: 768px) 100vw, 400px"
               className="object-cover scale-[1.8] origin-top-left"
             />
-            <div className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
+            <div className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-small font-semibold text-white">
               Vasilii, technician
             </div>
           </div>

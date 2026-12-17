@@ -20,16 +20,16 @@ export const MiniCartSummary = () => {
           </div>
           <div>
             <h3 className="font-bold text-foreground">Your Booking</h3>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-small text-muted-foreground">
               {cartCount} items selected
             </p>
           </div>
         </div>
         <div className="text-right">
-          <p className="text-xs uppercase font-bold tracking-wider text-muted-foreground">
+          <p className="text-small uppercase font-bold tracking-wider text-muted-foreground">
             Total
           </p>
-          <p className="text-2xl font-black text-teal-800 tabular-nums">
+          <p className="text-lead font-bold text-teal-800 tabular-nums">
             ${cartTotal.toFixed(0)}
           </p>
         </div>
@@ -39,7 +39,7 @@ export const MiniCartSummary = () => {
         {cart.map((item) => (
           <div
             key={item.item}
-            className="flex items-center justify-between text-sm"
+            className="flex items-center justify-between text-small"
           >
             <div className="flex items-center gap-2">
               <span className="font-bold text-primary">{item.quantity}x</span>

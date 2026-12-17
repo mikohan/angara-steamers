@@ -41,10 +41,10 @@ export default function TextUsPage() {
       <div className="space-y-6">
         <div className="flex items-center gap-3">
           <MessageSquareText className="w-10 h-10 text-primary" />
-          <h1 className="text-4xl font-black text-foreground">Text Us</h1>
+          <h1 className="text-display md:text-display-lg font-bold text-foreground">Text Us</h1>
         </div>
 
-        <p className="text-lg text-muted-foreground">
+        <p className="text-lead text-muted-foreground">
           Have a question about cleaning your couch, chairs, rugs or carpet?
           Open the chat button in the bottom corner of this page, leave your
           name and phone number, and we will text you back.

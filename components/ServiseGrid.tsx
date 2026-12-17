@@ -33,10 +33,10 @@ export function ServiceGrid({ services, parentSlug }: ServiceGridProps) {
               />
             </div>
           )}
-          <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+          <h3 className="text-lead font-semibold text-foreground group-hover:text-primary transition-colors">
             {service.title}
           </h3>
-          <p className="mt-2 text-sm text-muted">View details →</p>
+          <p className="mt-2 text-small text-muted">View details →</p>
         </Link>
       ))}
     </div>

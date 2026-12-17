@@ -45,7 +45,7 @@ export default function SafeShampoos() {
         >
           <div className="space-y-4">
             <h2 className="heading-h2">The Shampoo We Use</h2>
-            <p className="text-muted text-lg">
+            <p className="heading-sub">
               Your kids and pets sit on this couch every day. So we use a
               non-toxic shampoo, safe as dish soap, and we rinse it out.
             </p>
@@ -76,7 +76,7 @@ export default function SafeShampoos() {
             </p>
           </div>
 
-          <p className="font-medium italic border-l-4 border-primary pl-4 text-foreground/80">
+          <p className="font-normal italic border-l-4 border-primary pl-4 text-foreground/80">
             Fixed price. You pay after you see the result. Don&apos;t like it?
             We clean it again, free.
           </p>

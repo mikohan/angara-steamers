@@ -36,7 +36,7 @@ function Testimonials({ only }: { only?: string[] } = {}) {
           <div key={userName} className="rounded-2xl bg-background p-5 shadow-md">
             <div className="inline-flex gap-4 items-center mb-4">
               <Image width={40} height={40} src={image} alt={userName} />
-              <div className="text-xl font-semibold">{userName}</div>
+              <div className="text-lead font-semibold">{userName}</div>
             </div>
             <GoogleStars starsCount={5} inline text="" rating="" />
             <div className="leading-6 mt-4">{text}</div>

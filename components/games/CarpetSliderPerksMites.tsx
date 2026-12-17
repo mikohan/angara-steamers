@@ -177,7 +177,7 @@ export const CarpetSliderPerksMites = () => {
       </div>
 
       <div className="w-full md:w-1/2 space-y-10">
-        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+        <h2 className="text-title font-bold tracking-tight text-foreground">
           Professional Care
         </h2>
         <div className="space-y-8">
@@ -187,10 +187,10 @@ export const CarpetSliderPerksMites = () => {
                 <perk.icon size={32} />
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-foreground mb-1">
+                <h3 className="text-lead font-bold text-foreground mb-1">
                   {perk.title}
                 </h3>
-                <p className="text-lg text-muted">{perk.description}</p>
+                <p className="text-lead text-muted">{perk.description}</p>
               </div>
             </div>
           ))}
