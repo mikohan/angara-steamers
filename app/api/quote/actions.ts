@@ -10,6 +10,7 @@ import { sendEmail } from "@/lib/email";
 import { sendLeadToGhl } from "@/lib/ghl";
 import { MetaEventParams } from "@/types";
 import { computeQuote, quoteText, sanitizeQuote } from "@/lib/quote";
+import { looksLikeLaCounty, readLeadExtras } from "@/lib/lead-extras";
 
 const MAX_PHOTOS = 4;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
@@ -22,7 +23,8 @@ export async function submitPriceQuote(
 ): Promise<{ success: boolean; total?: number }> {
   const rawName = ((formData.get("name") as string) || "").trim().slice(0, 80);
   const phone = ((formData.get("phone") as string) || "").trim().slice(0, 30);
-  const zip = ((formData.get("zip") as string) || "").replace(/\D/g, "").slice(0, 5);
+  const { zip: zipRaw, when } = readLeadExtras(formData);
+  const zip = zipRaw ? `${zipRaw}${looksLikeLaCounty(zipRaw) ? "" : " (check: may be outside LA County)"}` : "";
   const notes = ((formData.get("notes") as string) || "").trim().slice(0, 500);
   const eventId = ((formData.get("eventId") as string) || "").slice(0, 100);
   if (!rawName || phone.replace(/\D/g, "").length < 10) return { success: false };
@@ -82,7 +84,7 @@ export async function submitPriceQuote(
   const html = `
     <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
       <h2 style="color: #2563eb;">New price calculator lead: $${quote.total}</h2>
-      <p><strong>Name:</strong> ${esc(rawName)}<br/><strong>Phone:</strong> ${esc(phone)}${zip ? `<br/><strong>ZIP:</strong> ${zip}` : ""}</p>
+      <p><strong>Name:</strong> ${esc(rawName)}<br/><strong>Phone:</strong> ${esc(phone)}${zip ? `<br/><strong>ZIP:</strong> ${zip}` : ""}${when ? `<br/><strong>When works:</strong> ${when}` : ""}</p>
       <pre style="font-size: 14px; background:#f6f6f6; padding:12px; border-radius:8px;">${esc(text)}</pre>
       ${notes ? `<p><strong>Notes:</strong> ${esc(notes)}</p>` : ""}
       <p><strong>${photoLine}</strong></p>
@@ -95,14 +97,18 @@ export async function submitPriceQuote(
       firstName,
       lastName,
       phone,
-      message: `${text}${zip ? `\nZIP: ${zip}` : ""}${notes ? `\nNotes: ${notes}` : ""}\n${photoLine}`,
+      message: `${text}${zip ? `\nZIP: ${zip}` : ""}${when ? `\nWhen works: ${when}` : ""}${notes ? `\nNotes: ${notes}` : ""}\n${photoLine}`,
       eventId,
       utm,
       fbc,
       fbp,
       value: quote.total,
       source: "Website price calculator",
-      extraTags: ["price calculator", ...(photos.length ? ["sent couch photo"] : [])],
+      extraTags: [
+        "price calculator",
+        ...(photos.length ? ["sent couch photo"] : []),
+        ...(when ? [`when: ${when.toLowerCase()}`] : []),
+      ],
     }),
   ]);
 

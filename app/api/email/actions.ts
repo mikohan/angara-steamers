@@ -5,6 +5,7 @@ import { sendEmail } from "@/lib/email";
 import { MetaEventParams } from "@/types";
 import { sendLeadToGhl } from "@/lib/ghl";
 import { HERO_TEST } from "@/data/lab";
+import { looksLikeLaCounty, readLeadExtras } from "@/lib/lead-extras";
 
 export async function submitQuoteRequest(
   formData: FormData,
@@ -13,6 +14,8 @@ export async function submitQuoteRequest(
   const phone = (formData.get("phone") as string) || "";
   const message = (formData.get("message") as string) || "";
   const eventId = (formData.get("eventId") as string) || "";
+  const { zip, when } = readLeadExtras(formData);
+  const zipNote = zip ? `${zip}${looksLikeLaCounty(zip) ? "" : " (check: may be outside LA County)"}` : "";
 
   // Split full name into first and last name to match browser advanced matching
   const nameParts = rawName.trim().split(/\s+/);
@@ -51,6 +54,8 @@ export async function submitQuoteRequest(
       <p><strong>Name:</strong> ${rawName}</p>
       <p><strong>Phone:</strong> ${phone}</p>
       <p><strong>Message / Needed Cleaning:</strong> ${message}</p>
+      ${zipNote ? `<p><strong>ZIP:</strong> ${zipNote}</p>` : ""}
+      ${when ? `<p><strong>When works:</strong> ${when}</p>` : ""}
       <hr style="border:0; border-top:1px solid #eee; margin:20px 0;" />
       <h3 style="font-size: 14px; color: #666;">Campaign Attribution (UTM):</h3>
       <ul style="font-size: 13px; color: #555; padding-left: 20px;">
@@ -85,7 +90,7 @@ export async function submitQuoteRequest(
       firstName,
       lastName,
       phone,
-      message,
+      message: [message, zipNote && `ZIP: ${zipNote}`, when && `When works: ${when}`].filter(Boolean).join("\n"),
       eventId,
       utm: {
         source: utmSource,
@@ -96,7 +101,7 @@ export async function submitQuoteRequest(
       },
       fbc,
       fbp,
-      extraTags: abTag ? [abTag] : undefined,
+      extraTags: [...(abTag ? [abTag] : []), ...(when ? [`when: ${when.toLowerCase()}`] : [])],
     }),
   ]);
 

@@ -42,6 +42,7 @@ import {
 } from "@/lib/quote";
 import { submitPriceQuote } from "@/app/api/quote/actions";
 import { cn } from "@/lib/utils";
+import { LeadExtras, TextConsent } from "@/components/common/LeadExtras";
 
 // ---------- state (kept in the browser, so a refresh keeps the choices) ----------
 
@@ -854,6 +855,8 @@ function LockForm({
         )}
       </div>
 
+      <LeadExtras />
+
       <textarea
         name="notes"
         rows={2}
@@ -869,6 +872,7 @@ function LockForm({
         {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Lock className="h-5 w-5" />}
         {sending ? "Sending..." : `Lock my price: ${money(total)}`}
       </button>
+      <TextConsent />
       <button type="button" onClick={onCancel} className="w-full text-xs text-muted underline cursor-pointer">
         Back
       </button>

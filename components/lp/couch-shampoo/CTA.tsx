@@ -2,6 +2,7 @@
 // Copy for the new couch shampoo landing pages only (/lp/sofa-couch-shampoo and its video version).
 // Made on Dec 9, 2026 so the existing landing pages and the main page stay untouched.
 // Copied from components/lp/couch/CTA.tsx, with optional text settings added.
+import { LeadExtras, TextConsent } from "@/components/common/LeadExtras";
 import { Suspense, useState, ChangeEvent } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -176,6 +177,7 @@ function CTAForm({
                     placeholder="What do you need cleaned? (required)"
                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
                   />
+                  <LeadExtras inputClassName="w-full px-4 py-3 h-auto rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary outline-none" />
                   <button
                     type="submit"
                     disabled={status === "loading"}
@@ -191,13 +193,7 @@ function CTAForm({
                     </p>
                   )}
                 </form>
-                <div className="mt-4 text-xs text-muted text-center">
-                  By submitting, you agree to our{" "}
-                  <a href="/policy" className="underline hover:text-primary">
-                    Privacy Policy
-                  </a>{" "}
-                  and consent to receive communication from Angara Steamers.
-                </div>
+                <TextConsent className="mt-4" />
               </motion.div>
             )}
           </AnimatePresence>

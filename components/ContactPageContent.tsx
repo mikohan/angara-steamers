@@ -1,6 +1,7 @@
 // components/ContactPageContent.tsx
 "use client";
 
+import { LeadExtras, TextConsent } from "@/components/common/LeadExtras";
 import { useState, ChangeEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { submitQuoteRequest } from "@/app/api/email/actions";
@@ -157,6 +158,7 @@ export function ContactPageContent() {
                   }
                   className="w-full p-4 rounded-xl border border-primary/30 bg-background focus:ring-2 focus:ring-primary outline-none transition"
                 />
+                <LeadExtras inputClassName="w-full p-4 h-auto rounded-xl border border-primary/30 bg-background focus:ring-2 focus:ring-primary outline-none transition" />
                 <button
                   type="submit"
                   disabled={status === "loading"}
@@ -164,6 +166,7 @@ export function ContactPageContent() {
                 >
                   {status === "loading" ? "SENDING..." : "Send Message"}
                 </button>
+                <TextConsent />
               </motion.form>
             )}
           </AnimatePresence>

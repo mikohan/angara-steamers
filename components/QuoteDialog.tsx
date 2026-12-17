@@ -1,4 +1,5 @@
 "use client";
+import { LeadExtras, TextConsent } from "@/components/common/LeadExtras";
 import { Suspense, useState, ChangeEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
@@ -136,6 +137,7 @@ function QuoteDialogInner({ children }: { children: React.ReactNode }) {
               className="w-full px-4 py-3 rounded-lg bg-primary/5 border border-primary/10 focus:ring-2 focus:ring-primary outline-none transition-all text-foreground"
             />
 
+            <LeadExtras inputClassName="w-full px-4 py-3 h-auto rounded-lg bg-primary/5 border border-primary/10 focus:ring-2 focus:ring-primary outline-none transition-all text-foreground" />
             <button
               type="submit"
               disabled={status === "loading"}
@@ -145,13 +147,7 @@ function QuoteDialogInner({ children }: { children: React.ReactNode }) {
             </button>
           </form>
         )}
-        <div className="mt-4 text-xs text-muted text-center">
-          By submitting, you agree to our{" "}
-          <a href="/policy" className="underline hover:text-primary">
-            Privacy Policy
-          </a>{" "}
-          and consent to receive communication from Angara Steamers.
-        </div>
+        <TextConsent className="mt-4" />
       </DialogContent>
     </Dialog>
   );

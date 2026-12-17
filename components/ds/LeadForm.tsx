@@ -1,6 +1,7 @@
 "use client";
 // Lead form in the design system look. It sends the same way as QuoteDialog:
 // email + Meta CAPI + GHL through submitQuoteRequest, with the same event id.
+import { LeadExtras, TextConsent } from "@/components/common/LeadExtras";
 import { ChangeEvent, Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitQuoteRequest } from "@/app/api/email/actions";
@@ -145,6 +146,7 @@ function LeadFormInner({
         // No couch picker: fewer fields. The lead still says where it came from.
         <input type="hidden" name="message" value={message} />
       )}
+      <LeadExtras inputClassName="ds-field" />
       <button
         type="submit"
         disabled={status === "loading"}
@@ -152,18 +154,12 @@ function LeadFormInner({
       >
         {status === "loading" ? "Sending" : button}
       </button>
+      <TextConsent />
       {status === "error" && (
         <p className="ds-small text-danger" role="alert">
           The form did not send. Please try again or call us.
         </p>
       )}
-      <p className="ds-small">
-        By sending this form you agree to our{" "}
-        <a href="/policy" className="font-semibold text-primary-800 underline">
-          Privacy Policy
-        </a>{" "}
-        and to get texts from Angara Steamers about your request.
-      </p>
     </form>
   );
 }
