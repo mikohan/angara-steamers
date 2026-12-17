@@ -139,7 +139,7 @@ export default async function HomePage() {
       </section>
 
       <OwnerBlock />
-      <section className="ds-section">
+      <section className="ds-section ds-container">
         <GoogleMap lat={33.9792} lng={-118.4138} zoom={14} />
       </section>
 

@@ -239,3 +239,12 @@ button {
 }
 
 /* Hero A/B/C test CSS is in app/layout.tsx (inline <style>), so it ships with every page. */
+
+/* Google Maps draws a blue focus frame when the map is tapped. Vlad: "ugly borders" (Dec 17, 2026). */
+.gm-style iframe + div,
+.gm-style > div:focus,
+.gm-style div[tabindex]:focus,
+.gm-style div[tabindex]:focus-visible {
+  border: none !important;
+  outline: none !important;
+}

@@ -28,7 +28,7 @@ export const OwnerBlock = ({ className = "" }: { className?: string }) => (
         </div>
       </div>
       <div>
-        <h2 className="heading-h2">Hi, I&apos;m Vlad. I own Angara Steamers.</h2>
+        <h2 className="heading-h2 text-center md:text-left">Hi, I&apos;m Vlad. I own Angara Steamers.</h2>
         <ul className="mt-6 space-y-4">
           {LINES.map((line) => (
             <li key={line} className="flex gap-3 text-body">
