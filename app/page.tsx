@@ -113,6 +113,7 @@ export default async function HomePage() {
           abTest
           header={homeHero?.headline}
           subheader={homeHero?.subheader}
+          priceShortcut="price-calculator"
         />
       </section>
       <section className="my-8 md:my-16 bg-linear-180 from-transparent via-primary/12 to-transparent py-16 md:py-20">
@@ -122,9 +123,6 @@ export default async function HomePage() {
         <CarpetSliderPerks />
       </section>
       <TrustSection />
-      <section className="py-16 md:py-24">
-        <PriceCalculator />
-      </section>
 
       <section className="relative pt-32 pb-32">
         <div className="absolute top-0 left-0 -z-10 h-[30%] w-full bg-linear-180 from-primary/10 to-background"></div>
@@ -132,6 +130,12 @@ export default async function HomePage() {
         <WaveDivider position="top" fill="var(--color-background)" />
         <WaveDivider position="bottom" fill="var(--color-background)" />
         <Testimonials />
+      </section>
+
+      {/* Price calculator after the testimonials: trust, then real customers, then the price (Vlad, Dec 16, 2026).
+          The hero link "See your price in 30 seconds" jumps here. */}
+      <section className="py-16 md:py-24">
+        <PriceCalculator />
       </section>
 
       <OwnerBlock />

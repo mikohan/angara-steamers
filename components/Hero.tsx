@@ -4,7 +4,7 @@ import { useState } from "react";
 import { GoogleStars } from "./oldComponents/GoogleStars";
 import { AvatarGroup } from "./oldComponents/AvatarGroup";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
+import { ArrowDown, Calculator, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -36,6 +36,7 @@ interface IProps {
   showProcessButton?: boolean; // "Watch Our Process" button (image hero only)
   showTrustLine?: boolean; // trust badges next to the button and on the video/photo (main site pages; off on ad landing pages)
   abTest?: boolean; // home page only: show the headline test from data/lab.ts (HERO_TEST)
+  priceShortcut?: string; // id of the price calculator on this page: shows "See your price in 30 seconds" under the button
 }
 
 function Hero({
@@ -48,6 +49,7 @@ function Hero({
   showProcessButton = true,
   showTrustLine = false,
   abTest = false,
+  priceShortcut,
 }: IProps) {
   const [isOpen, setIsOpen] = useState(false);
   const googleReviews = useGoogleReviews();
@@ -146,6 +148,19 @@ function Hero({
                 </Dialog>
               )}
             </div>
+            {priceShortcut && (
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById(priceShortcut)?.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
+                className="mt-4 inline-flex items-center gap-2 self-center md:self-start text-base font-bold text-primary hover:underline cursor-pointer"
+              >
+                <Calculator className="h-5 w-5" />
+                See your price in 30 seconds
+                <ArrowDown className="h-4 w-4" />
+              </button>
+            )}
             {showTrustLine && (
               <TrustBadges className="mt-8 w-full max-w-xl self-center md:self-start" />
             )}
