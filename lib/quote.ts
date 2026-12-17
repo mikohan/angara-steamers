@@ -209,6 +209,30 @@ export function computeQuote(input: QuoteInput): Quote {
   };
 }
 
+// How long the job takes and who can do it: the same rules the DM agent books with.
+// - BIG JOB (4 h): 3+ carpet rooms plus any couch, 4+ carpet rooms, or 2+ couches.
+// - One small item and no couch or carpet (a rug, a chair, a mattress): 1.5 h.
+// - Everything else: 3.5 h.
+// - Wall-to-wall carpet: only Vasilii does it, so only a start time where nobody is booked.
+export interface JobPlan {
+  hours: number;
+  carpet: boolean;
+  items: string; // short list for the calendar, e.g. "Sofa, Armchair, Carpet 2 rooms"
+}
+
+export function jobPlan(input: QuoteInput): JobPlan {
+  const q = sanitizeQuote(input);
+  const quote = computeQuote(q);
+  const couches = CATALOG.filter((c) => c.group === "couch").reduce((s, c) => s + (q.items[c.id] || 0), 0);
+  const big = (q.carpetRooms >= 3 && couches > 0) || q.carpetRooms >= 4 || couches >= 2;
+  const small = couches === 0 && q.carpetRooms === 0 && quote.pieces === 1;
+  const items = quote.lines
+    .filter((l) => !l.name.startsWith("Minimum visit"))
+    .map((l) => `${l.name.replace(/^Carpet, /, "Carpet ")}${l.quantity > 1 ? ` x${l.quantity}` : ""}`)
+    .join(", ");
+  return { hours: big ? 4 : small ? 1.5 : 3.5, carpet: q.carpetRooms > 0, items };
+}
+
 // Plain text of a quote, for the email, the GHL note and Stripe metadata.
 export function quoteText(quote: Quote): string {
   const rows = quote.lines.map(

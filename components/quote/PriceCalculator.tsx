@@ -41,6 +41,7 @@ import {
   itemId,
 } from "@/lib/quote";
 import { submitPriceQuote } from "@/app/api/quote/actions";
+import { BookTime, Booker } from "@/components/quote/BookTime";
 import { cn } from "@/lib/utils";
 import { LeadExtras, TextConsent } from "@/components/common/LeadExtras";
 
@@ -551,6 +552,7 @@ function Summary({
   const [stage, setStage] = useState<Stage>("summary");
   const [paying, setPaying] = useState(false);
   const [sentTotal, setSentTotal] = useState(0);
+  const [sent, setSent] = useState<{ input: QuoteInput; who: Booker } | null>(null);
   const empty = quote.total === 0;
 
   const pay = async () => {
@@ -578,11 +580,15 @@ function Summary({
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-price-green">
           <Check className="h-7 w-7 text-price-green" />
         </div>
-        <h3 className="text-2xl font-black">Got it!</h3>
+        <h3 className="text-2xl font-black">Your price is locked</h3>
         <p className="text-muted">
-          Your price: <span className="font-black text-foreground">{money(sentTotal)}</span>. We will text you
-          soon to pick a day.
+          Your price: <span className="font-black text-foreground">{money(sentTotal)}</span>.
         </p>
+        {sent && (
+          <div className="border-t border-muted/20 pt-4">
+            <BookTime input={sent.input} total={sentTotal} who={sent.who} />
+          </div>
+        )}
         <button
           onClick={() => {
             onReset();
@@ -678,8 +684,9 @@ function Summary({
           sending={stage === "sending"}
           onCancel={() => setStage("summary")}
           onSending={() => setStage("sending")}
-          onDone={(t) => {
+          onDone={(t, who) => {
             setSentTotal(t);
+            setSent({ input, who });
             setStage("done");
           }}
           onFail={() => setStage("form")}
@@ -725,7 +732,7 @@ function LockForm({
   sending: boolean;
   onCancel: () => void;
   onSending: () => void;
-  onDone: (total: number) => void;
+  onDone: (total: number, who: Booker) => void;
   onFail: () => void;
 }) {
   const [phone, setPhone] = useState("");
@@ -778,7 +785,12 @@ function LockForm({
     try {
       const res = await submitPriceQuote(fd);
       if (res.success) {
-        onDone(res.total ?? total);
+        onDone(res.total ?? total, {
+          name: ((fd.get("name") as string) || "").trim(),
+          phone,
+          photos: photos.length,
+          notes: ((fd.get("notes") as string) || "").trim(),
+        });
         return;
       }
     } catch {}

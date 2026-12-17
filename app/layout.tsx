@@ -17,6 +17,7 @@ import { getGoogleReviews } from "@/lib/google-reviews";
 import { GoogleReviewsProvider } from "@/components/common/GoogleReviewsProvider";
 import { STATIC_PAGES } from "@/data/links";
 import ScrollToTop from "@/components/common/ScrollToTop";
+import { ChatWidget } from "@/components/common/ChatWidget";
 
 const GTM = process.env.NEXT_PUBLIC_GTM || "GTM-TJF7Q4JF";
 
@@ -106,6 +107,10 @@ export default async function RootLayout({
             </HideOnPaths>
             {/* On every page. Landing pages get it above their bottom bar. */}
             <ScrollToTop raisedOnPaths={NO_CHROME_PATHS} />
+            {/* Website chat: same sales agent as Instagram and texts. Main site only, not the ad landing pages. */}
+            <HideOnPaths paths={NO_CHROME_PATHS}>
+              <ChatWidget />
+            </HideOnPaths>
           </SmoothScroll>
           </GoogleReviewsProvider>
         </ThemeProvider>
