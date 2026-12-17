@@ -12,11 +12,12 @@ export async function sendEmail(
   to: string = process.env.NEXT_PUBLIC_COMPANY_MANAGER_EMAIL ||
     "angaralabllc@gmail.com",
   from: string = process.env.RESEND_FROM_EMAIL || "info@angaracleaning.com",
+  attachments?: { filename: string; content: Buffer }[], // e.g. couch photos from the price calculator
 ) {
   try {
     // 1. Prepare Email Task
     const emailPromise = DEBUG_CONFIG.SEND_EMAIL
-      ? resend.emails.send({ from, to, subject, html })
+      ? resend.emails.send({ from, to, subject, html, ...(attachments?.length ? { attachments } : {}) })
       : Promise.resolve({ data: { id: "DEBUG_SKIP" }, error: null });
 
     // 2. Prepare Meta Task

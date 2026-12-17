@@ -216,4 +216,9 @@ button {
   transform: scale(0.95);
 }
 
+/* Phones: hide the scroll-to-top button while the price calculator is on screen (it covers "Lock my price"). */
+@media (max-width: 1023px) {
+  html[data-calc-open] [data-scroll-top] { display: none; }
+}
+
 /* Hero A/B/C test CSS is in app/layout.tsx (inline <style>), so it ships with every page. */

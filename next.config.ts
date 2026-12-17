@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   allowedDevOrigins: ["192.168.4.166"],
+  // Price calculator sends up to 4 couch photos (shrunk in the browser) with the lead.
+  experimental: { serverActions: { bodySizeLimit: "8mb" } },
   async redirects() {
     return [
       {

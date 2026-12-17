@@ -10,6 +10,7 @@ import { SectionWrapper } from "@/components/common/SectionWrapper";
 import { Metadata } from "next";
 import { LogoTicker } from "@/components/LogoTicker";
 import { TrustSection } from "@/components/trust/TrustSection";
+import { PriceCalculator } from "@/components/quote/PriceCalculator";
 import { CarpetSliderPerks } from "@/components/games/CarpetSliderPerks";
 import { CTA } from "@/components/CTA";
 import { FAQSection } from "@/components/FAQSection";
@@ -121,6 +122,9 @@ export default async function HomePage() {
         <CarpetSliderPerks />
       </section>
       <TrustSection />
+      <section className="py-16 md:py-24">
+        <PriceCalculator />
+      </section>
 
       <section className="relative pt-32 pb-32">
         <div className="absolute top-0 left-0 -z-10 h-[30%] w-full bg-linear-180 from-primary/10 to-background"></div>

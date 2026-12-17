@@ -35,6 +35,9 @@ export interface GhlLead {
   fbc?: string;
   fbp?: string;
   extraTags?: string[]; // e.g. the hero test version "hero T-1: H-A"
+  value?: number; // $ value of the quote (price calculator); 0 when unknown
+  source?: string; // default "Website quote form"
+  email?: string;
 }
 
 function ghlHeaders(token: string) {
@@ -88,7 +91,8 @@ export async function sendLeadToGhl(lead: GhlLead): Promise<void> {
         firstName: lead.firstName,
         lastName: lead.lastName,
         phone: toE164(lead.phone),
-        source: "Website quote form",
+        ...(lead.email ? { email: lead.email } : {}),
+        source: lead.source ?? "Website quote form",
         tags: ["website lead", ...(lead.extraTags ?? [])],
         customFields,
       }),
@@ -105,7 +109,9 @@ export async function sendLeadToGhl(lead: GhlLead): Promise<void> {
       await fetch(`${GHL_API}/contacts/${contactId}/notes`, {
         method: "POST",
         headers,
-        body: JSON.stringify({ body: `Website quote request: ${lead.message}` }),
+        body: JSON.stringify({
+          body: lead.source ? `${lead.source}:\n${lead.message}` : `Website quote request: ${lead.message}`,
+        }),
       }).catch((e) => console.error("GHL: note failed", e));
     }
 
@@ -116,6 +122,18 @@ export async function sendLeadToGhl(lead: GhlLead): Promise<void> {
     const searchRes = await fetch(searchUrl, { headers });
     const search = await searchRes.json();
     const hasOpenCard = searchRes.ok && search?.opportunities?.length > 0;
+
+    // A new price-calculator quote on an open card: put the quote value on it.
+    if (hasOpenCard && lead.value) {
+      const oppId = search.opportunities[0]?.id;
+      if (oppId) {
+        await fetch(`${GHL_API}/opportunities/${oppId}`, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({ monetaryValue: lead.value }),
+        }).catch((e) => console.error("GHL: quote value update failed", e));
+      }
+    }
 
     if (!hasOpenCard) {
       const name = `${lead.firstName} ${lead.lastName}`.trim() || lead.phone;
@@ -129,8 +147,8 @@ export async function sendLeadToGhl(lead: GhlLead): Promise<void> {
           contactId,
           name: `${name} - website`,
           status: "open",
-          monetaryValue: 0,
-          source: "Website quote form",
+          monetaryValue: lead.value ?? 0,
+          source: lead.source ?? "Website quote form",
         }),
       });
       if (!oppRes.ok) {

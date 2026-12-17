@@ -48,6 +48,7 @@ export default function ScrollToTop({
           : "right-8 bottom-8 h-16 w-16"
       }`}
       aria-label="Scroll to top"
+      data-scroll-top
     >
       <ArrowUp className="h-6 w-6 stroke-[2.5]" />
     </button>
