@@ -75,6 +75,14 @@ export default async function RootLayout({
       <GoogleTagManager gtmId={GTM} />
       <body className="min-h-full flex flex-col">
         {HERO_TEST && (
+          <style
+            // Hero A/B/C test CSS lives here, not in globals.css, so it can never go missing from a stale CSS bundle.
+            dangerouslySetInnerHTML={{
+              __html: `.ab-v{display:none}html:not([data-ab]) .ab-A,${Object.keys(HERO_TEST.versions).map((l) => `html[data-ab="${l}"] .ab-${l}`).join(",")}{display:inline}`,
+            }}
+          />
+        )}
+        {HERO_TEST && (
           <script
             // Hero A/B/C test: pick a letter once, keep it 90 days, set it before the page paints.
             dangerouslySetInnerHTML={{

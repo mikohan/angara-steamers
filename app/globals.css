@@ -216,9 +216,4 @@ button {
   transform: scale(0.95);
 }
 
-/* Hero A/B/C test (data/lab.ts HERO_TEST). Default = A, for Google and visitors without JavaScript. */
-.ab-v { display: none; }
-html:not([data-ab]) .ab-A,
-html[data-ab="A"] .ab-A,
-html[data-ab="B"] .ab-B,
-html[data-ab="C"] .ab-C { display: inline; }
+/* Hero A/B/C test CSS is in app/layout.tsx (inline <style>), so it ships with every page. */
