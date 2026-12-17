@@ -78,6 +78,8 @@ export const BUNDLE_MIN_ROOMS = 2;
 
 export const FAST_DRY_PRICE = 49;
 export const PROTECTION_RATE = 0.3;
+// $120 minimum per visit on every job (Angara Steamers page, "Booking and scheduling").
+export const MIN_VISIT = 120;
 
 const addOnPrice = (name: string) => addOns.find((a) => a.item === name)?.price ?? 0;
 export const PET_HAIR_PRICE = addOnPrice("Pet hair removal");
@@ -187,6 +189,13 @@ export function computeQuote(input: QuoteInput): Quote {
     lines.push({ name: "Fabric protection (Scotchgard)", quantity: 1, unitPrice: protectionCost });
   }
 
+  // Minimum visit: a small order (one dining chair) is topped up to $120.
+  const subtotal = cleaningTotal + protectionCost;
+  const minTopUp = subtotal > 0 && subtotal < MIN_VISIT ? MIN_VISIT - subtotal : 0;
+  if (minTopUp > 0) {
+    lines.push({ name: `Minimum visit ($${MIN_VISIT})`, quantity: 1, unitPrice: minTopUp });
+  }
+
   const pieces = Object.values(q.items).reduce((a, b) => a + b, 0);
   return {
     lines,
@@ -196,7 +205,7 @@ export function computeQuote(input: QuoteInput): Quote {
     bundleOffer: hasCouch && !bundleOn ? half : 0,
     cleaningTotal,
     protectionCost,
-    total: cleaningTotal + protectionCost,
+    total: subtotal + minTopUp,
   };
 }
 
