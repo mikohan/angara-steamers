@@ -14,11 +14,15 @@ import { CarpetSliderPerks } from "@/components/games/CarpetSliderPerks";
 import { CTA } from "@/components/CTA";
 import { FAQSection } from "@/components/FAQSection";
 import { HOME_FAQ } from "@/data/faq-home";
+import { HERO_TEST, HOME_HEADLINE_ID, headlineById } from "@/data/lab";
 import {
   aggregateRatingSchema,
   getGoogleReviews,
   withReviews,
 } from "@/lib/google-reviews";
+
+// Home hero text from data/lab.ts. While a test runs (HERO_TEST), the Hero shows the test versions instead.
+const homeHero = HERO_TEST ? undefined : headlineById(HOME_HEADLINE_ID);
 
 export async function generateMetadata(): Promise<Metadata> {
   const reviews = await getGoogleReviews();
@@ -102,7 +106,13 @@ export default async function HomePage() {
         }}
       />
       <section className="px-4">
-        <Hero video={true} showTrustLine abTest />
+        <Hero
+          video={true}
+          showTrustLine
+          abTest
+          header={homeHero?.headline}
+          subheader={homeHero?.subheader}
+        />
       </section>
       <section className="my-8 md:my-16 bg-linear-180 from-transparent via-primary/12 to-transparent py-16 md:py-20">
         <LogoTicker />

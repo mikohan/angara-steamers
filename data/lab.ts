@@ -35,7 +35,8 @@ export const HEADLINES: HeadlineIdea[] = [
     headline:
       "Couch Cleaning at Your Home in Los Angeles. Looks New Again, or We Clean It Again Free.",
     motive: "Safety: the free re-clean",
-    status: "Testing",
+    status: "Idea",
+    result: "T-1 stopped Dec 16, 2026 before any data: too long, couch only. Vlad picked H-D.",
     test: "T-1",
     added: "2026-12-16",
   },
@@ -44,7 +45,8 @@ export const HEADLINES: HeadlineIdea[] = [
     headline:
       "We Clean Couches and Carpets at Your Home. You Pay After You See the Result.",
     motive: "No money risk: pay after",
-    status: "Testing",
+    status: "Idea",
+    result: "T-1 stopped Dec 16, 2026 before any data: too long, couch only. Vlad picked H-D.",
     test: "T-1",
     added: "2026-12-16",
   },
@@ -52,11 +54,23 @@ export const HEADLINES: HeadlineIdea[] = [
     id: "H-C",
     headline: "Your Couch Looks New Again. Fixed Price, Paid After You See It.",
     motive: "The result",
-    status: "Testing",
+    status: "Idea",
+    result: "T-1 stopped Dec 16, 2026 before any data: too long, couch only. Vlad picked H-D.",
     test: "T-1",
     added: "2026-12-16",
   },
+  {
+    id: "H-D",
+    headline: "Upholstery & Carpet Cleaning at Your Home in LA",
+    subheader: "Fixed price. Pay after. Free re\u2011clean if you're not happy.", // \u2011 = hyphen that never breaks the line
+    motive: "Vlad's pick: short, covers every service, all three promises in the subheader",
+    status: "Live now",
+    added: "2026-12-16",
+  },
 ];
+
+// The home page hero text (when no test runs).
+export const HOME_HEADLINE_ID = "H-D";
 
 export type MediaIdea = {
   id: string;
@@ -122,7 +136,8 @@ export const LAB_TESTS: LabTest[] = [
     versions: "H-A, H-B, H-C, one third of visitors each. H-A is the default (Google and anyone without JavaScript).",
     metric: "Leads per 100 visitors (forms, text clicks, call clicks). In ads: cost per lead.",
     stopWhen: "About 100 leads per version on the site. In ads: a clear winner on cost per lead.",
-    status: "Running",
+    status: "Done",
+    result: "Stopped Dec 16, 2026 before any data. Vlad picked H-D for the home page. Next test: write new versions here first.",
     started: "When Vlad pushes commit (Dec 16, 2026). Count leads in GHL by tag \"hero T-1: H-A\" (H-B, H-C).",
   },
   {
@@ -163,14 +178,11 @@ export const LAB_RULES = [
   "Write the result here, even when a version loses.",
 ];
 
-// The hero test running on the site now. Set to null to turn it off (the hero then shows H-A).
+// The hero test running on the site now. null = no test (the home page shows HOME_HEADLINE_ID).
 // Each visitor gets one letter at random and keeps it (cookie, 90 days). Leads get a GHL tag
 // "hero T-1: H-A" and the version goes to Google Tag Manager as ab_test / ab_variant.
-export const HERO_TEST: { id: string; cookie: string; versions: Record<string, string> } | null = {
-  id: "T-1",
-  cookie: "ab_t1",
-  versions: { A: "H-A", B: "H-B", C: "H-C" },
-};
+export const HERO_TEST: { id: string; cookie: string; versions: Record<string, string> } | null = null;
+// T-1 was: { id: "T-1", cookie: "ab_t1", versions: { A: "H-A", B: "H-B", C: "H-C" } }
 
 export function headlineById(id: string) {
   return HEADLINES.find((h) => h.id === id);
