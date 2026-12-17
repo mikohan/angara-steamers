@@ -42,7 +42,7 @@ export default function ScrollToTop({
   return (
     <button
       onClick={handleClick}
-      className={`fixed z-50 flex cursor-pointer items-center justify-center rounded-full bg-foreground text-background opacity-60 shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 ${
+      className={`fixed z-50 flex cursor-pointer items-center justify-center rounded-full bg-foreground text-background opacity-60 shadow-xl ring-1 ring-background/40 transition-all duration-300 hover:scale-105 active:scale-95 ${
         raised
           ? "right-4 bottom-24 h-12 w-12 md:right-8 md:bottom-8 md:h-16 md:w-16"
           : "right-8 bottom-8 h-16 w-16"

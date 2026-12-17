@@ -3,7 +3,6 @@ import { LocationPage, ServiceHub } from "@/types";
 import { fetchStrapiAll } from "@/lib/strapi";
 import { isLiveLocation } from "@/lib/live-locations";
 import { STATIC_PAGES } from "@/data/links";
-import { WaveDivider } from "./WaveDivider";
 
 // Main city pages (Los Angeles County only; Orange County gets its own pages later, Vlad Dec 16, 2026). Full list on /locations.
 // Only live cities are shown: a city with no published job is offline (404),
@@ -34,10 +33,9 @@ export async function Footer({ navItems }: FooterProps) {
   const areas = FOOTER_AREAS.filter((a) => live.has(a.slug));
 
   return (
-    <footer className="relative pt-16 md:pt-32 px-12 md:px-4">
-      <div className="absolute top-0 left-0 -z-10 h-[30%] w-full bg-linear-180 from-primary/20 to-background"></div>
-      <WaveDivider position="top" fill="var(--color-background)" />
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12">
+    // Dark on both themes (Vlad, Dec 17, 2026): the .dark tokens are set on the footer itself.
+    <footer className="dark bg-background text-foreground ds-section">
+      <div className="ds-container px-8 md:px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
         {/* Branding - Full width on mobile */}
         <div className="flex flex-col gap-3">
           <h2 className="font-bold text-xl tracking-tight">Angara Steamers</h2>
@@ -154,7 +152,7 @@ export async function Footer({ navItems }: FooterProps) {
       </div>
 
       {/* Copyright - Centered and spaced */}
-      <div className="max-w-6xl mx-auto mt-12 pt-8 border-t border-background/20 text-center text-xs text-background/40">
+      <div className="ds-container mt-12 pt-8 border-t border-line text-center ds-small">
         © {new Date().getFullYear()} Angara Steamers. All rights reserved.
       </div>
     </footer>

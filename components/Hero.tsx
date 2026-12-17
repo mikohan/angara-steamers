@@ -81,7 +81,7 @@ function Hero({
           </div>
 
           <div className="flex flex-col md:items-start text-center md:text-left">
-            <h1 className="mt-4 md:mt-12 text-3xl md:text-5xl leading-[1.15] font-bold tracking-tight text-balance">
+            <h1 className="mt-4 md:mt-12 text-display md:text-display-lg font-extrabold tracking-tight text-balance">
               {abTest && !header && HERO_TEST
                 ? // A/B/C test (data/lab.ts): every version is in the page, CSS shows the visitor's one
                   Object.entries(HERO_TEST.versions).map(([letter, id]) => (

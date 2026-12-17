@@ -22,16 +22,16 @@ const TestimonialsColumn = (props: {
         ease: "linear",
         repeatType: "loop",
       }}
-      className="flex flex-col gap-8 mt-8 pb-6"
+      className="flex flex-col gap-6 mt-8 pb-6"
     >
       {props.testimonials.map(({ text, image, userName }, i) => (
-        <div key={i} className="card font-blauerRegular">
+        <div key={i} className="ds-card">
           <div className="inline-flex gap-4 items-center mb-4">
             <Image width={40} height={40} src={image} alt={userName} />
-            <div className="font-blauerSemibold text-xl">{userName}</div>
+            <div className="text-lead font-semibold">{userName}</div>
           </div>
           <GoogleStars starsCount={5} inline text="" rating="" />
-          <div className=" text-couchShadow leading-5 mt-4">{text}</div>
+          <p className="ds-body mt-3">{text}</p>
         </div>
       ))}
     </motion.div>
@@ -51,13 +51,13 @@ function Testimonials({ only }: { only?: string[] } = {}) {
     process.env.NEXT_PUBLIC_COMPANY_GMB ||
     "https://share.google/oDULc3KpCXQC52z9f";
   return (
-    <div className="container px-8 mx-auto">
+    <div className="ds-container">
       {/* Header and subheader */}
       <div className="mt-8 text-center">
         <Tag text="Testimonials" />
       </div>
       <h2 className="heading-h2 mt-12 text-center">What our customers say</h2>
-      <h3 className="heading-sub text-center mt-2 px-8 mb-16 md:mb-32">
+      <h3 className="heading-sub text-center mt-2 px-8 mb-12 md:mb-16">
         Real reviews from our Google page, word for word.
         <a
           href={GMB}
@@ -69,7 +69,7 @@ function Testimonials({ only }: { only?: string[] } = {}) {
           Read them all.
         </a>
       </h3>
-      <div className="flex justify-center gap-6 mt-4 mask-[linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[868px] overflow-hidden">
+      <div className="flex justify-center gap-6 mt-4 px-4 md:px-0 mask-[linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[868px] overflow-hidden">
         <TestimonialsColumn
           testimonials={firstCol}
           duration={17}

@@ -72,6 +72,20 @@
     --price-green: oklch(0.579 0.179 145);
   }
 
+  /* The @theme colors are fixed at the page root. A .dark or .light part inside a page (dark footer,
+     light landing pages) must point them at its own tokens again, or it keeps the page's colors. */
+  .dark,
+  .light {
+    --color-primary: var(--primary);
+    --color-primary-800: var(--primary-800);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-surface: var(--surface);
+    --color-line: var(--line);
+    --color-price-green: var(--price-green);
+  }
+
   /* Design system pages (wrapped in .light) use the one brand blue: #3F91EE. */
   .light {
     --primary: #3f91ee;
