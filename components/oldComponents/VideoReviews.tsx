@@ -9,7 +9,7 @@ import { VIDEO_REVIEWS } from "@/data/video-reviews";
 export const VideoReviews = () => {
   return (
     <div>
-      <div className="container px-8 mx-auto">
+      <div className="ds-container">
         {/* Vertical flex for all boxes on the page. */}
         <div className="flex flex-col justify-center items-center mt-8">
           <Tag text="Safe for Pets and Children" className="hidden md:block" />

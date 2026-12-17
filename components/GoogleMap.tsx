@@ -41,7 +41,7 @@ export default function GoogleMap({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-3xl shadow-2xl ${className}`}
+      className={`relative overflow-hidden ${className}`}
     >
       <APIProvider apiKey={API_KEY}>
         <Map

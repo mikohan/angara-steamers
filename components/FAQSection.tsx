@@ -18,12 +18,12 @@ export function FAQSection() {
   const rightColumn = FAQ_DATA.slice(half);
 
   return (
-    <section className="relative py-20 md:py-60">
+    <section className="relative ds-section">
       <div className="absolute top-0 left-0 -z-10 h-[30%] w-full bg-linear-180 from-top-blur/50 to-background"></div>
       <WaveDivider position="top" fill="var(--color-background)" />
-      <div className="container mx-auto max-w-6xl px-6">
-        <div className="mb-16 w-full text-center">
-          <h2 className="text-3xl md:text-[2.5rem] leading-[1.15] text-balance font-bold tracking-tight">
+      <div className="ds-container">
+        <div className="mb-8 md:mb-12 w-full text-center">
+          <h2 className="text-display md:text-display-lg text-balance font-extrabold tracking-tight">
             Questions?
             <span className="text-foreground/70"> Answers.</span>
           </h2>
@@ -37,12 +37,12 @@ export function FAQSection() {
               <AccordionItem
                 key={`left-${index}`}
                 value={`left-item-${index}`}
-                className="border-b border-foreground/30 py-2"
+                className="border-b border-primary/50"
               >
-                <AccordionTrigger className="group font-blauerMedium py-6 text-left text-xl font-semibold transition-all hover:no-underline">
+                <AccordionTrigger className="group font-blauerMedium py-4 text-left text-lg md:text-xl font-semibold transition-all hover:no-underline">
                   <span className="flex-1 pr-4">{item.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="font-blauerRegular max-w-[95%] pb-8 text-lg leading-relaxed text-slate-500">
+                <AccordionContent className="font-blauerRegular max-w-[95%] pb-4 text-lg leading-relaxed text-slate-500">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -55,12 +55,12 @@ export function FAQSection() {
               <AccordionItem
                 key={`right-${index}`}
                 value={`right-item-${index}`}
-                className="border-b border-foreground/30 py-2 last:border-b md:last:border-b"
+                className="border-b border-primary/50"
               >
-                <AccordionTrigger className="group font-blauerMedium py-6 text-left text-xl font-semibold transition-all hover:no-underline">
+                <AccordionTrigger className="group font-blauerMedium py-4 text-left text-lg md:text-xl font-semibold transition-all hover:no-underline">
                   <span className="flex-1 pr-4">{item.question}</span>
                 </AccordionTrigger>
-                <AccordionContent className="font-blauerRegular max-w-[95%] pb-8 text-lg leading-relaxed text-slate-500">
+                <AccordionContent className="font-blauerRegular max-w-[95%] pb-4 text-lg leading-relaxed text-slate-500">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -68,7 +68,7 @@ export function FAQSection() {
           </Accordion>
         </div>
 
-        <div className="mt-4 pt-8">
+        <div className="mt-8">
           <p className="text-primary/60">
             Still have questions?{" "}
             <a

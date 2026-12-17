@@ -65,7 +65,7 @@ function Hero({
   return (
     <section
       className={cn(
-        "pt-8 md:pt-16 pb-16 bg-background mx-auto max-w-7xl px-4 md:px-0",
+        "pt-8 md:pt-16 pb-16 bg-background ds-container",
         className,
       )}
     >
@@ -168,7 +168,7 @@ function Hero({
         </div>
 
         {/* Hero Image or Hero Video */}
-        <div className="mt-16 md:mt-0 md:flex-1 flex justify-center">
+        <div className="mt-16 md:mt-0 md:flex-1 flex justify-center md:justify-end">
           {!video && (
             <div className="relative aspect-4/5 w-full max-w-sm h-auto">
               <Image

@@ -106,7 +106,7 @@ export default async function HomePage() {
           }),
         }}
       />
-      <section className="px-4">
+      <section>
         <Hero
           video={true}
           showTrustLine
@@ -139,7 +139,7 @@ export default async function HomePage() {
       </section>
 
       <OwnerBlock />
-      <section className="py-32 mx-auto max-w-7xl px-4">
+      <section className="ds-section">
         <GoogleMap lat={33.9792} lng={-118.4138} zoom={14} />
       </section>
 
@@ -153,7 +153,7 @@ export default async function HomePage() {
         <VideoReviews />
       </section>
       <FAQSection />
-      <section className="max-w-6xl mx-auto mb-16">
+      <section className="ds-container mb-4">
         <CTA showTrust />
       </section>
     </div>

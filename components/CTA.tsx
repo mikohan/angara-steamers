@@ -92,7 +92,7 @@ function CTAForm({
 
   return (
     <section
-      className={cn("px-4 md:px-8 bg-primary/10 rounded-2xl p-8", className)}
+      className={cn("bg-primary/10 rounded-2xl p-4 md:p-8", className)}
     >
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12">
         <div className="flex-1 w-full min-h-[400px] flex items-center justify-center">

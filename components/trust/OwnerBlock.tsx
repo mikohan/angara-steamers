@@ -15,7 +15,7 @@ const LINES = [
 export const OwnerBlock = ({ className = "" }: { className?: string }) => (
   <section className={`mx-auto max-w-6xl px-4 py-12 md:py-20 ${className}`}>
     <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-      <div className="relative mx-auto aspect-4/5 w-full max-w-sm overflow-hidden rounded-3xl shadow-xl">
+      <div className="relative mx-auto md:mx-0 aspect-4/5 w-full max-w-sm overflow-hidden rounded-3xl shadow-xl">
         <Image
           src={VladPhoto}
           alt="Vlad, the owner of Angara Steamers, cleaning a gray couch"

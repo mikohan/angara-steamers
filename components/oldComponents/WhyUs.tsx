@@ -9,7 +9,7 @@ import { PROMISE_RECLEAN } from "@/data/brand";
 
 export const WhyUs = () => {
   return (
-    <div className="container px-6 mx-auto">
+    <div className="ds-container">
       {/* Vertical flex for all boxes on the page. */}
       <div className="flex flex-col justify-center items-center mt-8">
         <Tag text="Safe for Pets and Children" />

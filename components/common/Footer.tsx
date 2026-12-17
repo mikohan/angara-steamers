@@ -35,7 +35,7 @@ export async function Footer({ navItems }: FooterProps) {
   return (
     // Dark on both themes (Vlad, Dec 17, 2026): the .dark tokens are set on the footer itself.
     <footer className="dark bg-background text-foreground ds-section">
-      <div className="ds-container px-8 md:px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
+      <div className="ds-container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
         {/* Branding - Full width on mobile */}
         <div className="flex flex-col gap-3">
           <h2 className="font-bold text-xl tracking-tight">Angara Steamers</h2>

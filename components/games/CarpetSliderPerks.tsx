@@ -172,7 +172,7 @@ export const CarpetSliderPerks = ({
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 p-8">
+    <div className="ds-container flex flex-col md:flex-row items-center gap-12 py-8">
       <div
         ref={containerRef}
         className="relative w-full md:w-1/2 touch-none select-none"
